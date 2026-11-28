@@ -43,3 +43,9 @@ def test_eol_apache_24_not_eol():
 
 def test_eol_unknown_product():
     assert _eol().lookup("Acme Widget", "1.0", SCAN) == (None, None)
+
+
+def test_snapshot_loads_fixture():
+    from salesintel.reference.snapshot import ReferenceSnapshot
+    snap = ReferenceSnapshot.load(REF, load_config())
+    assert "CVE-2019-0604" in snap.kev and snap.recog.dbs

@@ -1,0 +1,10 @@
+# Shodan mmh3 favicon hash -> identity. Extend from audits (Task 15).
+[hashes."-563462974"]
+vendor = "Carrier"
+product = "i-Vu"
+device_class = "ot"
+
+[hashes."868509217"]
+vendor = "Digital Watchdog"
+product = "DW Spectrum"
+device_class = "cctv"
