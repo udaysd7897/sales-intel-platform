@@ -1,0 +1,934 @@
+
+########## RECORD 1 (13533 bytes)
+data = HTTP/1.1 410 Gone
+Server: Tengine
+Date: Fri, 27 Nov 2026 01:01:58 GMT
+Content-Type: text/html; charset=utf-8
+Transfer-Encoding: chunked
+Connection: keep-alive
+cache-control: no-cache, no-store
+Pragma: no-cache
+
+
+opts = {}
+port = 8080
+hostnames = []
+timestamp = 2026-11-27T01:01:58.259114
+domains = []
+location.area_code = null
+location.city = Kuala Lumpur
+location.country_code = MY
+location.country_name = Malaysia
+location.latitude = 3.1412
+location.longitude = 101.68653
+location.region_code = 14
+org = Alibaba Cloud LLC
+isp = Alibaba (US) Technology Co., Ltd.
+os = null
+http.status = 410
+http.robots_hash = null
+http.redirects = []
+http.title_hash = 2112695968
+http.robots = null
+http.dom_hash = -431224993
+http.components_hash = 1673621694
+http.headers_hash = 2001189244
+http.host = 47.250.71.193
+http.html_hash = -1228868710
+http.securitytxt = null
+http.title = 阿里云 Web应用防火墙
+http.sitemap_hash = null
+http.server = Tengine
+http.headers.transfer-encoding = chunked
+http.headers.server = Tengine
+http.headers.connection = keep-alive
+http.headers.pragma = no-cache
+http.headers.cache-control = no-cache, no-store
+http.headers.date = Fri, 27 Nov 2026 01:01:58 GMT
+http.headers.content-type = text/html; charset=utf-8
+http.html = <!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <ti...[10697 chars]
+http.location = /
+http.components.Tengine.categories = ["Web servers"]
+http.securitytxt_hash = null
+http.sitemap = null
+http.server_hash = 1673621694
+tags = ["cloud"]
+ip = 804931521
+tcp.fp = t1_64_2880_-_MSNNNNNNNNNNNNNN_-
+tcp.raw = 4500003ca94500002e06f663a0120b40cb440000020405ac04020101010101010101010101010101
+_shodan.ptr = true
+_shodan.options = {}
+_shodan.module = http-simple-new
+_shodan.id = fa319a79-a1fc-46f4-9a6b-967c78fd1ee7
+_shodan.crawler = 7f43fd5d79803cb945bdded9cda35381c22ebcc3
+_shodan.region = eu
+cloud.region = null
+cloud.service = null
+cloud.provider = Alibaba Cloud
+link = DSL
+hash = -2014078478
+transport = tcp
+product = Tengine
+ip_str = 47.250.71.193
+asn = AS45102
+
+########## RECORD 2 (8462 bytes)
+data = HTTP/1.1 200 OK
+Content-Type: text/html
+Accept-Ranges: bytes
+ETag: "892704584"
+Last-Modified: Fri, 18 Dec 2020 00:51:30 GMT
+Content-Length: 1360
+Date: Fri, 27 Nov 2026 01:04:54 GMT
+Server: lighttpd/1.4.54
+
+
+opts = {}
+port = 443
+hostnames = []
+timestamp = 2026-11-27T01:04:54.420223
+domains = []
+location.area_code = null
+location.city = Incheon
+location.country_code = KR
+location.country_name = Korea, Republic of
+location.latitude = 37.45646
+location.longitude = 126.70515
+location.region_code = 28
+org = Korea Telecom
+isp = Korea Telecom
+os = null
+uptime = 121164
+http.status = 200
+http.robots_hash = null
+http.redirects = []
+http.title_hash = 1659421245
+http.robots = null
+http.dom_hash = 1291642178
+http.components_hash = 817171142
+http.headers_hash = -1271825058
+http.host = 59.16.0.1
+http.html_hash = 1901075043
+http.securitytxt = null
+http.title = CMS Web Viewer
+http.sitemap_hash = null
+http.server = lighttpd/1.4.54
+http.headers.content-length = 1360
+http.headers.accept-ranges = bytes
+http.headers.server = lighttpd/1.4.54
+http.headers.last-modified = Fri, 18 Dec 2020 00:51:30 GMT
+http.headers.etag = "892704584"
+http.headers.date = Fri, 27 Nov 2026 01:04:54 GMT
+http.headers.content-type = text/html
+http.html = <!DOCTYPE html>
+<html>
+<head>
+<title>CMS Web Viewer</title>
+<meta http-equiv="X-UA-Compatible" content="IE=9"/>
+<link href="CMS.css" rel="stylesheet" type="text/css">	
+<script language="javascri...[1360 chars]
+http.location = /
+http.components.lighttpd.categories = ["Web servers"]
+http.components.lighttpd.versions = ["1.4.54"]
+http.securitytxt_hash = null
+http.sitemap = null
+http.server_hash = -1477767370
+ip = 990904321
+cpe23 = ["cpe:2.3:a:lighttpd:lighttpd:1.4.54"]
+cpe = ["cpe:/a:lighttpd:lighttpd:1.4.54"]
+tcp.fp = t1_64_t20_6_MSTNW_df,id0
+tcp.raw = 4500003c000040003106bbf9a012712009900000020405b40402080a2b54db19cb56cdd501030306
+tcp.mptcp.supported = false
+_shodan.ptr = true
+_shodan.options = {}
+_shodan.module = https
+_shodan.id = 9d4d3386-9f1e-453a-9273-25e7636e2da0
+_shodan.crawler = f0a69a808ee1e7ed3468b22330f65929e8e0cde5
+_shodan.region = eu
+cpe23_hash = 1274653529
+ssl.chain_sha256 = ["10f5e7b6eece2dc29594ed451653b6dc0308ef4175ee7ffe7f9f403b78300533"]
+ssl.jarm = 2ad2ad16d2ad2ad22c2ad2ad2ad2adf50082320c4af9aca7c5a44e20ff6112
+ssl.tlsext[0].id = 0
+ssl.tlsext[0].name = server_name
+ssl.tlsext[1].id = 65281
+ssl.tlsext[1].name = renegotiation_info
+ssl.tlsext[2].id = 11
+ssl.tlsext[2].name = ec_point_formats
+ssl.tlsext[3].id = 35
+ssl.tlsext[3].name = session_ticket
+ssl.chain = ["-----BEGIN CERTIFICATE-----\nMIIDXTCCAkWgAwIBAgIJAKyaiSU9F4kzMA0GCSqGSIb3DQEBCwUAMEUxCzAJBgNV\nBAYTAktSMRMwEQYDVQQIDApTb21lLVN0YXRlMSEwHwYDVQQKDBhJbnRlcm5ldCBX\naWRnaXRzIFB0eSBMdGQwHhcNMTkwNTA2MDUxMDU5WhcNMjAwNTA1MDUxMDU5WjBF\nMQswCQYDVQQGEwJLUjETMBEGA1UECAwKU29tZS1TdGF0ZTEhMB8GA1UECgwYSW50\nZXJuZ...[1254 chars]
+ssl.versions = ["-SSLv2", "-SSLv3", "TLSv1", "TLSv1.1", "TLSv1.2", "-TLSv1.3"]
+ssl.dhparams.prime = b10b8f96a080e01dde92de5eae5d54ec52c99fbcfb06a3c69a6a9dca52d23b616073e28675a23d189838ef1e2ee652c013ecb4aea906112324975c3cd49b83bfaccbdd7d90c4bd7098488e9c219a73724effd6fae5644738faa31a4ff55bccc0a151af5f0dc8b4bd45bf37df365c1a65e68cfda76d4da708df1fb2bc2e4a4371
+ssl.dhparams.public_key = a90508dee7f04ae1d86cc2dd3552d9da17225a2c0f7b704f939417c8875d37fc2f39f615c62938770b86711651d941db4f26f877dfc8f53dda4decd956d1fb82a94e13a665107a2c6dd58c46ea530d30cdcf4b59b3404781bf6a6261af22108f068dc9b78337c6ec91a82f62ee71c077abfbe1e3ed75f0f1470455e32b781b61
+ssl.dhparams.bits = 1024
+ssl.dhparams.generator = a4d1cbd5c3fd34126765a442efb99905f8104dd258ac507fd6406cff14266d31266fea1e5c41564b777e690f5504f213160217b4b01b886a5e91547f9e2749f4d7fbd7d3b9a92ee1909d0d2263f80a76a6a24c087a091f531dbf0a0169b6a28ad662a4d18e73afa32d779d5918d08bc8858f4dcef97c2a24855e6eeb22b3b2e5
+ssl.dhparams.fingerprint = RFC5114/1024-bit MODP Group with 160-bit Prime Order Subgroup
+ssl.acceptable_cas = []
+ssl.ja3s = 758945630046fd37070521b8544d1fe8
+ssl.cert.issued = 20190506051059Z
+ssl.cert.expires = 20200505051059Z
+ssl.cert.fingerprint.sha256 = 10f5e7b6eece2dc29594ed451653b6dc0308ef4175ee7ffe7f9f403b78300533
+ssl.cert.fingerprint.sha1 = 4a1e4dbf926bbfb0ebed9b01c6ec6cccfe0a06d2
+ssl.cert.serial = 12437404113968793907
+ssl.cert.expired = true
+ssl.cert.subject.C = KR
+ssl.cert.subject.O = Internet Widgits Pty Ltd
+ssl.cert.subject.ST = Some-State
+ssl.cert.sig_alg = sha256WithRSAEncryption
+ssl.cert.version = 2
+ssl.cert.extensions[0].data = \x04\x14C#H\xb6\xd2\xcf\xd0\xf1<\xbayM\xd0d\x19\xb7\xcb\xbd\xb4\x13
+ssl.cert.extensions[0].name = subjectKeyIdentifier
+ssl.cert.extensions[1].data = 0\x16\x80\x14C#H\xb6\xd2\xcf\xd0\xf1<\xbayM\xd0d\x19\xb7\xcb\xbd\xb4\x13
+ssl.cert.extensions[1].name = authorityKeyIdentifier
+ssl.cert.extensions[2].data = 0\x03\x01\x01\xff
+ssl.cert.extensions[2].name = basicConstraints
+ssl.cert.issuer.C = KR
+ssl.cert.issuer.O = Internet Widgits Pty Ltd
+ssl.cert.issuer.ST = Some-State
+ssl.cert.pubkey.type = rsa
+ssl.cert.pubkey.bits = 2048
+ssl.cipher.version = TLSv1.2
+ssl.cipher.bits = 256
+ssl.cipher.name = ECDHE-RSA-AES256-GCM-SHA384
+ssl.trust.revoked = false
+ssl.trust.browser = null
+ssl.handshake_states = ["before SSL initialization", "SSLv3/TLS write client hello", "SSLv3/TLS read server hello", "SSLv3/TLS read server certificate", "SSLv3/TLS read server key exchange", "SSLv3/TLS read server done", "SSLv3/TLS write client key exchange", "SSLv3/TLS write change cipher spec", "SSLv3/TLS write finished...[447 chars]
+ssl.alpn = []
+ssl.ocsp = {}
+link = Ethernet or modem
+hash = 2007975549
+transport = tcp
+product = lighttpd
+version = 1.4.54
+ip_str = 59.16.0.1
+asn = AS4766
+vulns.CVE-2022-22707.cvss = 5.9
+vulns.CVE-2022-22707.cvss_version = 3.0
+vulns.CVE-2022-22707.cvss_v2 = 4.3
+vulns.CVE-2022-22707.references = ["https://redmine.lighttpd.net/issues/3134", "https://www.debian.org/security/2022/dsa-5040", "https://redmine.lighttpd.net/issues/3134", "https://www.debian.org/security/2022/dsa-5040"]
+vulns.CVE-2022-22707.summary = In lighttpd 1.4.46 through 1.4.63, the mod_extforward_Forwarded function of the mod_extforward plugin has a stack-based buffer overflow (4 bytes representing -1), as demonstrated by remote denial of service (daemon crash) in a non-default configuration. The non-default configuration requires handlin...[434 chars]
+vulns.CVE-2022-22707.verified = false
+vulns.CVE-2022-22707.epss = 0.09662
+vulns.CVE-2022-22707.ranking_epss = 0.95614
+
+########## RECORD 3 (40811 bytes)
+data = 220 ProFTPD 1.3.5a Server (ProFTPD) [87.106.250.85]
+530 Login incorrect.
+214-The following commands are recognized (* =>'s unimplemented):
+ CWD     XCWD    CDUP    XCUP    SMNT*   QUIT    PORT    PASV    
+ EPRT    EPSV    ALLO*   RNFR    RNTO    DELE    MDTM    RMD     
+ XRMD    MKD     XMKD    PW...[836 chars]
+opts = {}
+port = 21
+hostnames = ["s15363112.onlinehome-server.info"]
+timestamp = 2026-11-27T01:02:55.814585
+domains = ["onlinehome-server.info"]
+location.area_code = null
+location.city = Stuttgart
+location.country_code = DE
+location.country_name = Germany
+location.latitude = 48.78232
+location.longitude = 9.17702
+location.region_code = BW
+org = IONOS SE
+isp = IONOS SE
+os = Linux 2.6.x
+ftp.features.EPSV.parameters = []
+ftp.features.MLST.parameters = ["modify", "perm", "size", "type", "unique", "UNIX.group", "UNIX.mode", "UNIX.owner"]
+ftp.features.MFF.parameters = ["modify", "UNIX.group", "UNIX.mode"]
+ftp.features.PROT.parameters = []
+ftp.features.AUTH.parameters = ["TLS"]
+ftp.features.EPRT.parameters = []
+ftp.features.PBSZ.parameters = []
+ftp.features.CCC.parameters = []
+ftp.features.REST.parameters = ["STREAM"]
+ftp.features.MFMT.parameters = []
+ftp.features.TVFS.parameters = []
+ftp.features.SSCN.parameters = []
+ftp.features.MDTM.parameters = []
+ftp.features.SIZE.parameters = []
+ftp.anonymous = false
+ftp.features_hash = -1328412511
+uptime = 62817
+hash = 1269228505
+tags = ["starttls", "self-signed"]
+ip = 1466628693
+tcp.fp = t1_64_t4_7_MSTNW_df,id0
+tcp.raw = 4500003c000040003706f080a01216a0915c0000020405b40402080ae0a6c84ae643fe4201030307
+_shodan.ptr = true
+_shodan.options = {}
+_shodan.module = ftp
+_shodan.id = cfdc81cb-974f-4e6a-833a-516afebe2748
+_shodan.crawler = 240a12b6c2ac5dba30ed961e4ab8f056540fdaf0
+_shodan.region = eu
+ssl.chain_sha256 = ["7ac317d56452b3effb5520b74eb3a22bab21a1f281fe592ce7413a0675f31277"]
+ssl.tlsext[0].id = 65281
+ssl.tlsext[0].name = renegotiation_info
+ssl.chain = ["-----BEGIN CERTIFICATE-----\nMIIDeDCCAuGgAwIBAgIJAM7SKtv06WAjMA0GCSqGSIb3DQEBBQUAMIGFMQswCQYD\nVQQGEwJERTEQMA4GA1UECBMHR2VybWFueTEpMCcGA1UEAxMgczE1MzYzMTEyLm9u\nbGluZWhvbWUtc2VydmVyLmluZm8xOTA3BgkqhkiG9w0BCQEWKndlYm1hc3RlckBz\nMTUzNjMxMTIub25saW5laG9tZS1zZXJ2ZXIuaW5mbzAeFw0xMDA1MjAwMDQ2NTha\nFw0xM...[1290 chars]
+ssl.versions = []
+ssl.acceptable_cas = []
+ssl.ja3s = e1691a31bfe345d2692da75636ddfb00
+ssl.cert.issued = 20100520004658Z
+ssl.cert.expires = 20100719004658Z
+ssl.cert.fingerprint.sha256 = 7ac317d56452b3effb5520b74eb3a22bab21a1f281fe592ce7413a0675f31277
+ssl.cert.fingerprint.sha1 = d528dc15c467fd06431ad4e979da10feac223d78
+ssl.cert.serial = 14903021241117532195
+ssl.cert.expired = true
+ssl.cert.subject.C = DE
+ssl.cert.subject.emailAddress = webmaster@s15363112.onlinehome-server.info
+ssl.cert.subject.CN = s15363112.onlinehome-server.info
+ssl.cert.subject.ST = Germany
+ssl.cert.sig_alg = sha1WithRSAEncryption
+ssl.cert.version = 2
+ssl.cert.extensions[0].data = \x04\x14\x04\x1d\xb1-\xc5!\xd0\xb2\xa9Dd\xb7\xd8\xf6`\xe3`\xe5kf
+ssl.cert.extensions[0].name = subjectKeyIdentifier
+ssl.cert.extensions[1].data = 0\x81\xaf\x80\x14\x04\x1d\xb1-\xc5!\xd0\xb2\xa9Dd\xb7\xd8\xf6`\xe3`\xe5kf\xa1\x81\x8b\xa4\x81\x880\x81\x851\x0b0\t\x06\x03U\x04\x06\x13\x02DE1\x100\x0e\x06\x03U\x04\x08\x13\x07Germany1)0\'\x06\x03U\x0...[358 chars]
+ssl.cert.extensions[1].name = authorityKeyIdentifier
+ssl.cert.extensions[2].data = 0\x03\x01\x01\xff
+ssl.cert.extensions[2].name = basicConstraints
+ssl.cert.issuer.C = DE
+ssl.cert.issuer.emailAddress = webmaster@s15363112.onlinehome-server.info
+ssl.cert.issuer.CN = s15363112.onlinehome-server.info
+ssl.cert.issuer.ST = Germany
+ssl.cert.pubkey.type = rsa
+ssl.cert.pubkey.bits = 1024
+ssl.cipher.version = SSLv3
+ssl.cipher.bits = 256
+ssl.cipher.name = DHE-RSA-AES256-SHA
+ssl.trust.revoked = false
+ssl.trust.browser = null
+ssl.handshake_states = []
+ssl.alpn = []
+ssl.ocsp = {}
+link = Ethernet or modem
+transport = tcp
+product = ProFTPD
+version = 1.3.5a
+cpe = ["cpe:/a:proftpd:proftpd:1.3.5a"]
+cpe23 = ["cpe:2.3:a:proftpd:proftpd:1.3.5a"]
+ip_str = 87.106.250.85
+asn = AS8560
+vulns.CVE-2026-63090.cvss = 8.7
+vulns.CVE-2026-63090.cvss_version = 4.0
+vulns.CVE-2026-63090.cvss_v2 = null
+vulns.CVE-2026-63090.references = ["https://github.com/proftpd/proftpd/blob/master/RELEASE_NOTES", "https://github.com/proftpd/proftpd/commit/4ee8701bcf425f11b3b2116e634ff3e655d918b1", "https://github.com/proftpd/proftpd/issues/2190", "https://github.com/proftpd/proftpd/releases/tag/v1.3.10rc3-3", "https://github.com/proftpd/proftpd...[428 chars]
+vulns.CVE-2026-63090.summary = ProFTPD before 1.3.9c and 1.3.10rc3 contains a heap-based buffer overflow vulnerability in the mod_sftp module that allows authenticated low-privilege attackers to achieve arbitrary code execution by sending crafted SFTP packet fragments exceeding the 16 KB reassembly buffer in the fxp.c component. ...[574 chars]
+vulns.CVE-2026-63090.verified = false
+vulns.CVE-2026-63090.epss = 0.00929
+vulns.CVE-2026-63090.ranking_epss = 0.61459
+vulns.CVE-2026-63091.cvss = 7.1
+vulns.CVE-2026-63091.cvss_version = 4.0
+vulns.CVE-2026-63091.cvss_v2 = null
+vulns.CVE-2026-63091.references = ["https://github.com/proftpd/proftpd/blob/master/RELEASE_NOTES", "https://github.com/proftpd/proftpd/commit/b9b7dde1bcd74bc23366484d53856b67b8d6d95e", "https://github.com/proftpd/proftpd/pull/2201", "https://github.com/proftpd/proftpd/releases/tag/v1.3.10rc3-3", "https://github.com/proftpd/proftpd/r...[429 chars]
+vulns.CVE-2026-63091.summary = ProFTPD before 1.3.9c and 1.3.10rc3 contains a signed integer overflow vulnerability in the mod_sftp module's SCP size-record parser that allows authenticated low-privilege attackers to bypass ASLR by sending a crafted file size value of UINT64_MAX, which results in a negative off_t value. Attackers...[789 chars]
+vulns.CVE-2026-63091.verified = false
+vulns.CVE-2026-63091.epss = 0.00525
+vulns.CVE-2026-63091.ranking_epss = 0.45358
+vulns.CVE-2026-53994.cvss = 7.7
+vulns.CVE-2026-53994.cvss_version = 4.0
+vulns.CVE-2026-53994.cvss_v2 = null
+vulns.CVE-2026-53994.references = ["https://github.com/proftpd/proftpd", "https://github.com/proftpd/proftpd/commit/7342836fa98e36209660a4c5805c801476f63936", "https://www.vulncheck.com/advisories/proftpd-mod-sftp-heap-buffer-overflow-via-unsigned-integer-underflow-and-size-truncation"]
+vulns.CVE-2026-53994.summary = ProFTPD mod_sftp contains a heap-based buffer overflow reachable by an authenticated SFTP user. The fxp_packet_read() function accepts the attacker-supplied 32-bit big-endian SFTP packet length without a minimum sanity check. A value of 0 causes an unsigned subtraction elsewhere in the read path to ...[1242 chars]
+vulns.CVE-2026-53994.verified = false
+vulns.CVE-2026-53994.epss = 0.00448
+vulns.CVE-2026-53994.ranking_epss = 0.39734
+vulns.CVE-2026-35025.cvss = 8.6
+vulns.CVE-2026-35025.cvss_version = 4.0
+vulns.CVE-2026-35025.cvss_v2 = null
+vulns.CVE-2026-35025.references = ["http://www.proftpd.org/", "https://github.com/proftpd/proftpd/issues/2170", "https://www.vulncheck.com/advisories/proftpd-acl-bypass-via-proc-self-root-path-prefix-in-rnfr"]
+vulns.CVE-2026-35025.summary = ProFTPD through 1.3.9b and 1.3.10rc2 contains an access control bypass vulnerability that allows authenticated FTP users to circumvent Directory ACL restrictions by prefixing paths with /proc/self/root in the RNFR command handler. Attackers can exploit the unresolved symlink components in dir_canoni...[662 chars]
+vulns.CVE-2026-35025.verified = false
+vulns.CVE-2026-35025.epss = 0.00505
+vulns.CVE-2026-35025.ranking_epss = 0.4397
+vulns.CVE-2026-42167.cvss = 8.1
+vulns.CVE-2026-42167.cvss_version = 3.0
+vulns.CVE-2026-42167.cvss_v2 = null
+vulns.CVE-2026-42167.references = ["http://www.proftpd.org/docs/RELEASE_NOTES-1.3.10rc1", "https://github.com/ZeroPathAI/proftpd-CVE-2026-42167-poc", "https://github.com/proftpd/proftpd/issues/2052", "https://www.openwall.com/lists/oss-security/2026/05/01/4", "https://zeropath.com/blog/proftpd-cve-2026-42167-auth-bypass-privesc-rce"...[480 chars]
+vulns.CVE-2026-42167.summary = mod_sql in ProFTPD before 1.3.9a allows remote attackers to execute arbitrary code via a username, in scenarios where there is logging of USER requests with an expansion such as %U, and the SQL backend allows commands (e.g., COPY TO PROGRAM).
+vulns.CVE-2026-42167.verified = false
+vulns.CVE-2026-42167.epss = 0.07389
+vulns.CVE-2026-42167.ranking_epss = 0.94567
+vulns.CVE-2023-51713.cvss = 7.5
+vulns.CVE-2023-51713.cvss_version = 3.0
+vulns.CVE-2023-51713.cvss_v2 = null
+vulns.CVE-2023-51713.references = ["https://github.com/proftpd/proftpd/blob/1.3.8/NEWS", "https://github.com/proftpd/proftpd/issues/1683", "https://github.com/proftpd/proftpd/issues/1683#issuecomment-1712887554", "https://github.com/proftpd/proftpd/blob/1.3.8/NEWS", "https://github.com/proftpd/proftpd/issues/1683", "https://github.c...[426 chars]
+vulns.CVE-2023-51713.summary = make_ftp_cmd in main.c in ProFTPD before 1.3.8a has a one-byte out-of-bounds read, and daemon crash, because of mishandling of quote/backslash semantics.
+vulns.CVE-2023-51713.verified = false
+vulns.CVE-2023-51713.epss = 0.04249
+vulns.CVE-2023-51713.ranking_epss = 0.91283
+vulns.CVE-2023-48795.cvss = 5.9
+vulns.CVE-2023-48795.cvss_version = 3.0
+vulns.CVE-2023-48795.cvss_v2 = null
+vulns.CVE-2023-48795.references = ["http://packetstormsecurity.com/files/176280/Terrapin-SSH-Connection-Weakening.html", "http://seclists.org/fulldisclosure/2024/Mar/21", "http://www.openwall.com/lists/oss-security/2023/12/18/3", "http://www.openwall.com/lists/oss-security/2023/12/19/5", "http://www.openwall.com/lists/oss-security/2...[19547 chars]
+vulns.CVE-2023-48795.summary = The SSH transport protocol with certain OpenSSH extensions, found in OpenSSH before 9.6 and other products, allows remote attackers to bypass integrity checks such that some packets are omitted (from the extension negotiation message), and a client and server may consequently end up with a connectio...[1981 chars]
+vulns.CVE-2023-48795.verified = false
+vulns.CVE-2023-48795.epss = 0.93547
+vulns.CVE-2023-48795.ranking_epss = 0.99844
+vulns.CVE-2021-46854.cvss = 7.5
+vulns.CVE-2021-46854.cvss_version = 3.0
+vulns.CVE-2021-46854.cvss_v2 = null
+vulns.CVE-2021-46854.references = ["http://www.proftpd.org/docs/RELEASE_NOTES-1.3.7e", "https://bugs.gentoo.org/811495", "https://github.com/proftpd/proftpd/issues/1284", "https://github.com/proftpd/proftpd/pull/1285", "https://security.gentoo.org/glsa/202305-03", "http://www.proftpd.org/docs/RELEASE_NOTES-1.3.7e", "https://bugs.gen...[460 chars]
+vulns.CVE-2021-46854.summary = mod_radius in ProFTPD before 1.3.7c allows memory disclosure to RADIUS servers because it copies blocks of 16 characters.
+vulns.CVE-2021-46854.verified = false
+vulns.CVE-2021-46854.epss = 0.01554
+vulns.CVE-2021-46854.ranking_epss = 0.75784
+vulns.CVE-2020-9272.cvss = 7.5
+vulns.CVE-2020-9272.cvss_version = 3.0
+vulns.CVE-2020-9272.cvss_v2 = 5.0
+vulns.CVE-2020-9272.references = ["http://lists.opensuse.org/opensuse-security-announce/2020-03/msg00002.html", "https://cert-portal.siemens.com/productcert/pdf/ssa-679335.pdf", "https://github.com/proftpd/proftpd/blob/master/RELEASE_NOTES", "https://github.com/proftpd/proftpd/issues/902", "https://security.gentoo.org/glsa/202003-3...[606 chars]
+vulns.CVE-2020-9272.summary = ProFTPD 1.3.7 has an out-of-bounds (OOB) read vulnerability in mod_cap via the cap_text.c cap_to_text function.
+vulns.CVE-2020-9272.verified = false
+vulns.CVE-2020-9272.epss = 0.02053
+vulns.CVE-2020-9272.ranking_epss = 0.81748
+vulns.CVE-2019-19269.cvss = 4.9
+vulns.CVE-2019-19269.cvss_version = 3.0
+vulns.CVE-2019-19269.cvss_v2 = 4.0
+vulns.CVE-2019-19269.references = ["http://lists.opensuse.org/opensuse-security-announce/2020-01/msg00009.html", "https://github.com/proftpd/proftpd/issues/861", "https://lists.debian.org/debian-lts-announce/2019/11/msg00039.html", "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/OGBB...[1138 chars]
+vulns.CVE-2019-19269.summary = An issue was discovered in tls_verify_crl in ProFTPD through 1.3.6b. A dereference of a NULL pointer may occur. This pointer is returned by the OpenSSL sk_X509_REVOKED_value() function when encountering an empty CRL installed by a system administrator. The dereference occurs when validating the cert...[396 chars]
+vulns.CVE-2019-19269.verified = false
+vulns.CVE-2019-19269.epss = 0.01645
+vulns.CVE-2019-19269.ranking_epss = 0.77054
+vulns.CVE-2019-19271.cvss = 7.5
+vulns.CVE-2019-19271.cvss_version = 3.0
+vulns.CVE-2019-19271.cvss_v2 = 5.0
+vulns.CVE-2019-19271.references = ["https://github.com/proftpd/proftpd/issues/860", "https://github.com/proftpd/proftpd/issues/860"]
+vulns.CVE-2019-19271.summary = An issue was discovered in tls_verify_crl in ProFTPD before 1.3.6. A wrong iteration variable, used when checking a client certificate against CRL entries (installed by a system administrator), can cause some CRL entries to be ignored, and can allow clients whose certificates have been revoked to pr...[338 chars]
+vulns.CVE-2019-19271.verified = false
+vulns.CVE-2019-19271.epss = 0.01257
+vulns.CVE-2019-19271.ranking_epss = 0.70281
+vulns.CVE-2019-19272.cvss = 7.5
+vulns.CVE-2019-19272.cvss_version = 3.0
+vulns.CVE-2019-19272.cvss_v2 = 5.0
+vulns.CVE-2019-19272.references = ["https://github.com/proftpd/proftpd/issues/858", "https://github.com/proftpd/proftpd/issues/858"]
+vulns.CVE-2019-19272.summary = An issue was discovered in tls_verify_crl in ProFTPD before 1.3.6. Direct dereference of a NULL pointer (a variable initialized to NULL) leads to a crash when validating the certificate of a client connecting to the server in a TLS client/server mutual-authentication setup.
+vulns.CVE-2019-19272.verified = false
+vulns.CVE-2019-19272.epss = 0.00947
+vulns.CVE-2019-19272.ranking_epss = 0.62024
+vulns.CVE-2019-12815.cvss = 9.8
+vulns.CVE-2019-12815.cvss_version = 3.0
+vulns.CVE-2019-12815.cvss_v2 = 7.5
+vulns.CVE-2019-12815.references = ["http://bugs.proftpd.org/show_bug.cgi?id=4372", "http://lists.opensuse.org/opensuse-security-announce/2019-08/msg00004.html", "http://lists.opensuse.org/opensuse-security-announce/2019-08/msg00022.html", "http://lists.opensuse.org/opensuse-security-announce/2020-01/msg00009.html", "http://www.secur...[1972 chars]
+vulns.CVE-2019-12815.summary = An arbitrary file copy vulnerability in mod_copy in ProFTPD up to 1.3.5b allows for remote code execution and information disclosure without authentication, a related issue to CVE-2015-3306.
+vulns.CVE-2019-12815.verified = false
+vulns.CVE-2019-12815.epss = 0.57333
+vulns.CVE-2019-12815.ranking_epss = 0.99097
+
+########## RECORD 4 (1177 bytes)
+data = 220 sabsystem.com ESMTP Postfix (Ubuntu)
+250-sabsystem.com
+250-PIPELINING
+250-SIZE 10240000
+250-VRFY
+250-ETRN
+250-STARTTLS
+250-ENHANCEDSTATUSCODES
+250-8BITMIME
+250 DSN
+
+opts = {}
+port = 25
+hostnames = ["000026.magiclegendre.fr.21.3.193.in-addr.arpa"]
+timestamp = 2026-11-27T01:04:17.445766
+domains = ["193.in-addr.arpa"]
+location.area_code = null
+location.city = Chatou
+location.country_code = FR
+location.country_name = France
+location.latitude = 48.8898
+location.longitude = 2.15863
+location.region_code = IDF
+org = SAB SYSTEM SASU
+isp = SAB_SYSTEM SAB SYSTEM SASU
+os = null
+hash = -2025847727
+tcp.fp = t1_64_t20_7_MSTNW_df,id0
+tcp.raw = 4500003c000040003a06ad88a0127120e5f90000020405b40402080ab571047f74c7eff001030307
+link = Ethernet or modem
+transport = tcp
+uptime = 202938
+ip = 3238204696
+_shodan.ptr = true
+_shodan.options = {}
+_shodan.module = smtp
+_shodan.id = ff263704-78df-411e-b7a2-8a7ec7c7328d
+_shodan.crawler = 487814a778c983e2dcef234806292d88c5cbf3ec
+_shodan.region = eu
+product = Postfix smtpd
+cpe = ["cpe:/a:postfix:postfix"]
+cpe23 = ["cpe:2.3:a:postfix:postfix"]
+ip_str = 193.3.21.24
+asn = AS210684
+
+########## RECORD 5 (17501 bytes)
+data = HTTP/1.1 403 Forbidden
+Date: Fri, 27 Nov 2026 01:02:38 GMT
+Server: Apache
+Last-Modified: Thu, 16 Oct 2014 13:20:58 GMT
+ETag: "1321-5058a1e728280"
+Accept-Ranges: bytes
+Content-Length: 4897
+Content-Type: text/html; charset=UTF-8
+
+
+opts = {}
+port = 8443
+hostnames = ["internal.watchmegrow.com"]
+timestamp = 2026-11-27T01:02:38.428362
+domains = ["watchmegrow.com"]
+location.area_code = null
+location.city = Orland Park
+location.country_code = US
+location.country_name = United States
+location.latitude = 41.63031
+location.longitude = -87.85394
+location.region_code = IL
+org = Comcast Cable Communications, LLC
+isp = Comcast Cable Communications, LLC
+os = null
+uptime = 2454
+http.status = 403
+http.robots_hash = 1691217111
+http.redirects = []
+http.title_hash = 1301633858
+http.robots = User-agent: *
+User-agent: *
+Allow: /index.php*
+Allow: /calendar.php*
+Allow: /programs.php*
+Allow: /help.php*
+Allow: /menu.php*
+Disallow: /index.php?op1*
+http.dom_hash = -1560891734
+http.components_hash = -921400643
+http.headers_hash = 1119926580
+http.host = 50.244.26.81
+http.html_hash = 423226475
+http.securitytxt = null
+http.title = Apache HTTP Server Test Page powered by CentOS
+http.sitemap_hash = null
+http.server = Apache
+http.headers.content-length = 4897
+http.headers.accept-ranges = bytes
+http.headers.server = Apache
+http.headers.last-modified = Thu, 16 Oct 2014 13:20:58 GMT
+http.headers.etag = "1321-5058a1e728280"
+http.headers.date = Fri, 27 Nov 2026 01:02:38 GMT
+http.headers.content-type = text/html; charset=UTF-8
+http.html = <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd"><html><head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+		<title>Apache HTTP S...[4897 chars]
+http.location = /
+http.components.Bootstrap.categories = ["UI frameworks"]
+http.components.Apache HTTP Server.categories = ["Web servers"]
+http.securitytxt_hash = null
+http.sitemap = null
+http.server_hash = 869690771
+ip = 854858321
+cpe23 = ["cpe:2.3:a:apache:http_server", "cpe:2.3:a:getbootstrap:bootstrap"]
+cpe = ["cpe:/a:apache:http_server", "cpe:/a:getbootstrap:bootstrap"]
+tcp.fp = t1_64_t20_7_MSTNW_df,id0
+tcp.raw = 4500003c0000400035065b04a012712081dc0000020405b40402080a08c721584086de4101030307
+_shodan.ptr = true
+_shodan.options = {}
+_shodan.module = https
+_shodan.id = 0287a43a-5eb7-4d54-b7fc-7322b124f7dd
+_shodan.crawler = 78039f81a0245caa8ab71c98182f0eff0ce52aab
+_shodan.region = eu
+cpe23_hash = -109827094
+ssl.chain_sha256 = ["feec6909a60cb22efc557760ef42d0129022eaee4438a24d8eecefc1ac024850", "973a41276ffd01e027a2aad49e34c37846d3e976ff6a620b6712e33832041aa6", "45140b3247eb9cc8c5b4f0d7b53091f73292089e6e5a63e2749dd3aca9198eda"]
+ssl.jarm = 05d02d20d21d20d05c05d02d05d20d74fcf6501ae7a92319e575bfafd2a827
+ssl.tlsext[0].id = 65281
+ssl.tlsext[0].name = renegotiation_info
+ssl.tlsext[1].id = 11
+ssl.tlsext[1].name = ec_point_formats
+ssl.tlsext[2].id = 35
+ssl.tlsext[2].name = session_ticket
+ssl.chain = ["-----BEGIN CERTIFICATE-----\nMIIGszCCBZugAwIBAgIJAP74okQCfHZGMA0GCSqGSIb3DQEBCwUAMIG0MQswCQYD\nVQQGEwJVUzEQMA4GA1UECBMHQXJpem9uYTETMBEGA1UEBxMKU2NvdHRzZGFsZTEa\nMBgGA1UEChMRR29EYWRkeS5jb20sIEluYy4xLTArBgNVBAsTJGh0dHA6Ly9jZXJ0\ncy5nb2RhZGR5LmNvbS9yZXBvc2l0b3J5LzEzMDEGA1UEAxMqR28gRGFkZHkgU2Vj\ndXJlI...[5578 chars]
+ssl.versions = []
+ssl.acceptable_cas = []
+ssl.ja3s = e35df3e00ca4ef31d42b34bebaa2f86e
+ssl.cert.issued = 20251203220241Z
+ssl.cert.expires = 20261203220241Z
+ssl.cert.fingerprint.sha256 = feec6909a60cb22efc557760ef42d0129022eaee4438a24d8eecefc1ac024850
+ssl.cert.fingerprint.sha1 = 8147111fe783b3192313c4cee9d63598c03a50b3
+ssl.cert.serial = 18372613092841125446
+ssl.cert.expired = false
+ssl.cert.subject.CN = *.internal.watchmegrow.com
+ssl.cert.sig_alg = sha256WithRSAEncryption
+ssl.cert.version = 2
+ssl.cert.extensions[0].critical = true
+ssl.cert.extensions[0].data = 0\x00
+ssl.cert.extensions[0].name = basicConstraints
+ssl.cert.extensions[1].data = 0\x14\x06\x08+\x06\x01\x05\x05\x07\x03\x01\x06\x08+\x06\x01\x05\x05\x07\x03\x02
+ssl.cert.extensions[1].name = extendedKeyUsage
+ssl.cert.extensions[2].critical = true
+ssl.cert.extensions[2].data = \x03\x02\x05\xa0
+ssl.cert.extensions[2].name = keyUsage
+ssl.cert.extensions[3].data = 000.\xa0,\xa0*\x86(http://crl.godaddy.com/gdig2s1-70468.crl
+ssl.cert.extensions[3].name = crlDistributionPoints
+ssl.cert.extensions[4].data = 0T0\x08\x06\x06g\x81\x0c\x01\x02\x010H\x06\x0b`\x86H\x01\x86\xfdm\x01\x07\x17\x010907\x06\x08+\x06\x01\x05\x05\x07\x02\x01\x16+http://certificates.godaddy.com/repository/
+ssl.cert.extensions[4].name = certificatePolicies
+ssl.cert.extensions[5].data = 0h0$\x06\x08+\x06\x01\x05\x05\x070\x01\x86\x18http://ocsp.godaddy.com/0@\x06\x08+\x06\x01\x05\x05\x070\x02\x864http://certificates.godaddy.com/repository/gdig2.crt
+ssl.cert.extensions[5].name = authorityInfoAccess
+ssl.cert.extensions[6].data = 0\x16\x80\x14@\xc2\xbd\'\x8e\xcc4\x830\xa23\xd7\xfbl\xb3\xf0\xb4,\x80\xce
+ssl.cert.extensions[6].name = authorityKeyIdentifier
+ssl.cert.extensions[7].data = 06\x82\x1a*.internal.watchmegrow.com\x82\x18internal.watchmegrow.com
+ssl.cert.extensions[7].name = subjectAltName
+ssl.cert.extensions[8].data = \x04\x14I^T\xcdx\x1e\xe85\xffH\xe6\x07\xb8\x11:\xb9W\xde\xd8\x7f
+ssl.cert.extensions[8].name = subjectKeyIdentifier
+ssl.cert.extensions[9].data = \x04\x82\x01h\x01f\x00v\x00\xd7m}\x10\xd1\xa7\xf5w\xc2\xc7\xe9_\xd7\x00\xbf\xf9\x82\xc93Ze\xe1\xd0\xb3\x01s\x17\xc0\xc8\xc5iw\x00\x00\x01\x9a\xe6=5\xa1\x00\x00\x04\x03\x00G0E\x02!\x00\xce\xb6\xd3b\x9f...[1058 chars]
+ssl.cert.extensions[9].name = ct_precert_scts
+ssl.cert.issuer.C = US
+ssl.cert.issuer.CN = Go Daddy Secure Certificate Authority - G2
+ssl.cert.issuer.L = Scottsdale
+ssl.cert.issuer.O = GoDaddy.com, Inc.
+ssl.cert.issuer.ST = Arizona
+ssl.cert.issuer.OU = http://certs.godaddy.com/repository/
+ssl.cert.pubkey.type = rsa
+ssl.cert.pubkey.bits = 2048
+ssl.cipher.version = TLSv1.2
+ssl.cipher.bits = 256
+ssl.cipher.name = ECDHE-RSA-AES256-GCM-SHA384
+ssl.trust.revoked = false
+ssl.trust.browser.mozilla = true
+ssl.trust.browser.apple = true
+ssl.trust.browser.microsoft = true
+ssl.handshake_states = ["before SSL initialization", "SSLv3/TLS write client hello", "SSLv3/TLS read server hello", "SSLv3/TLS read server certificate", "SSLv3/TLS read server key exchange", "SSLv3/TLS read server done", "SSLv3/TLS write client key exchange", "SSLv3/TLS write change cipher spec", "SSLv3/TLS write finished...[447 chars]
+ssl.alpn = []
+ssl.ocsp = {}
+link = Ethernet or modem
+hash = 630853492
+transport = tcp
+product = Apache httpd
+ip_str = 50.244.26.81
+asn = AS33491
+
+########## RECORD 6 (25230 bytes)
+data = HTTP/1.1 302 Moved Temporarily
+Server: nginx/1.22.1
+Date: Fri, 27 Nov 2026 01:03:21 GMT
+Content-Type: text/html
+Content-Length: 145
+Connection: close
+Location: https://8.149.165.238:443/
+
+<html>
+<head><title>302 Found</title></head>
+<body>
+<center><h1>302 Found</h1></center>
+<hr><center>...[341 chars]
+opts = {}
+port = 8443
+hostnames = []
+timestamp = 2026-11-27T01:03:22.053584
+domains = []
+location.area_code = null
+location.city = Hangzhou
+location.country_code = CN
+location.country_name = China
+location.latitude = 30.29365
+location.longitude = 120.16142
+location.region_code = ZJ
+org = Aliyun Computing Co.LTD
+isp = Hangzhou Alibaba Advertising Co.,Ltd.
+os = null
+product = nginx
+hash = 1943998398
+tags = ["cloud", "honeypot"]
+tcp.fp = t1_128_8192_-_-_tos04
+tcp.raw = 45040028060000005606126c50122000a06d0000
+cloud.region = null
+cloud.service = null
+cloud.provider = Alibaba Cloud
+cpe23 = ["cpe:2.3:a:f5:nginx:1.22.1"]
+cpe = ["cpe:/a:f5:nginx:1.22.1"]
+cpe23_hash = 1346937322
+version = 1.22.1
+transport = tcp
+ip = 144025070
+_shodan.ptr = true
+_shodan.options = {}
+_shodan.module = https
+_shodan.id = 7f693fa7-a108-4278-a9c4-a2a269a4ad2a
+_shodan.crawler = cdd92e2d835a37d2798fa6c7105171f4d214012f
+_shodan.region = eu
+ip_str = 8.149.165.238
+asn = AS37963
+vulns.CVE-2025-23419.cvss = 5.3
+vulns.CVE-2025-23419.cvss_version = 4.0
+vulns.CVE-2025-23419.cvss_v2 = null
+vulns.CVE-2025-23419.references = ["https://my.f5.com/manage/s/article/K000149173", "http://www.openwall.com/lists/oss-security/2025/02/05/8", "https://lists.debian.org/debian-lts-announce/2025/03/msg00017.html"]
+vulns.CVE-2025-23419.summary = When multiple server blocks are configured to share the same IP address and port, an attacker can use session resumption to bypass client certificate authentication requirements on these servers. This vulnerability arises when  TLS Session Tickets https://nginx.org/en/docs/http/ngx_http_ssl_module.h...[641 chars]
+vulns.CVE-2025-23419.verified = false
+vulns.CVE-2025-23419.epss = 0.02737
+vulns.CVE-2025-23419.ranking_epss = 0.86478
+vulns.CVE-2023-44487.cvss = 7.5
+vulns.CVE-2023-44487.cvss_version = 3.0
+vulns.CVE-2023-44487.cvss_v2 = null
+vulns.CVE-2023-44487.references = ["http://www.openwall.com/lists/oss-security/2023/10/10/6", "http://www.openwall.com/lists/oss-security/2023/10/10/7", "http://www.openwall.com/lists/oss-security/2023/10/13/4", "http://www.openwall.com/lists/oss-security/2023/10/13/9", "http://www.openwall.com/lists/oss-security/2023/10/18/4", "htt...[22459 chars]
+vulns.CVE-2023-44487.summary = The HTTP/2 protocol allows a denial of service (server resource consumption) because request cancellation can reset many streams quickly, as exploited in the wild in August through October 2023.
+vulns.CVE-2023-44487.verified = false
+vulns.CVE-2023-44487.epss = 0.99999
+vulns.CVE-2023-44487.ranking_epss = 0.99998
+vulns.CVE-2023-44487.kev = true
+vulns.CVE-2023-44487.ransomware_campaign = Unknown
+
+########## RECORD 7 (4423 bytes)
+data = AMQP:
+  Protocol Version: 0-9
+  Product: RabbitMQ
+  Product Version: 3.11.13
+  Platform: Erlang/OTP 25.0.4
+  Capabilities:
+    Exchange Exchange Bindings: True
+    Connection.blocked: True
+    Authentication Failure Close: True
+    Direct Reply To: True
+    Basic.nack: True
+    Per Consumer Qos: Tru...[393 chars]
+opts.raw = 010000000001f4000a000a0009000001cf0c6361706162696c697469657346000000c7127075626c69736865725f636f6e6669726d7374011a65786368616e67655f65786368616e67655f62696e64696e677374010a62617369632e6e61636b740116636f6e73756d65725f63616e63656c5f6e6f74696679740112636f6e6e656374696f6e2e626c6f636b6564740113636f6e7375...[1016 chars]
+port = 5672
+hostnames = ["vmi541858.contaboserver.net"]
+timestamp = 2026-11-27T00:59:42.863569
+domains = ["contaboserver.net"]
+location.area_code = null
+location.city = Frankfurt am Main
+location.country_code = DE
+location.country_name = Germany
+location.latitude = 50.11552
+location.longitude = 8.68417
+location.region_code = HE
+org = Contabo GmbH
+isp = Contabo GmbH
+os = null
+product = RabbitMQ
+hash = -1782692422
+amqp.server_properties.information = Licensed under the MPL 2.0. Website: https://rabbitmq.com
+amqp.server_properties.product = RabbitMQ
+amqp.server_properties.copyright = Copyright (c) 2007-2023 VMware, Inc. or its affiliates.
+amqp.server_properties.capabilities.exchange_exchange_bindings = true
+amqp.server_properties.capabilities.connection.blocked = true
+amqp.server_properties.capabilities.authentication_failure_close = true
+amqp.server_properties.capabilities.direct_reply_to = true
+amqp.server_properties.capabilities.basic.nack = true
+amqp.server_properties.capabilities.per_consumer_qos = true
+amqp.server_properties.capabilities.consumer_priorities = true
+amqp.server_properties.capabilities.consumer_cancel_notify = true
+amqp.server_properties.capabilities.publisher_confirms = true
+amqp.server_properties.cluster_name = rabbit@univa
+amqp.server_properties.platform = Erlang/OTP 25.0.4
+amqp.server_properties.version = 3.11.13
+amqp.version_minor = 9
+amqp.mechanisms = AMQPLAIN PLAIN
+amqp.locales = en_US
+amqp.version_major = 0
+tags = ["eol-product"]
+ip = 2755946342
+uptime = 11237
+cpe = ["cpe:/a:broadcom:rabbitmq_server:3.11.13"]
+tcp.fp = t1_64_t45_7_MSTNW_df,id0
+tcp.raw = 4500003c0000400038069934a012fe8883920000020405b40402080a283060bc78af127e01030307
+_shodan.ptr = true
+_shodan.options = {}
+_shodan.module = amqp
+_shodan.id = 7b1bb93d-fa4e-455c-92e2-d6e7a7c88e1f
+_shodan.crawler = cdd92e2d835a37d2798fa6c7105171f4d214012f
+_shodan.region = eu
+cpe23_hash = -1425001164
+platform = Erlang/OTP 25.0.4
+version = 3.11.13
+link = Ethernet or modem
+cpe23 = ["cpe:2.3:a:broadcom:rabbitmq_server:3.11.13"]
+transport = tcp
+ip_str = 164.68.103.102
+asn = AS51167
+vulns.CVE-2026-44839.cvss = 5.6
+vulns.CVE-2026-44839.cvss_version = 4.0
+vulns.CVE-2026-44839.cvss_v2 = null
+vulns.CVE-2026-44839.references = ["https://github.com/rabbitmq/rabbitmq-server/commit/7f54319279d1ece161ae0b4cdc6f0e58a4045eb5", "https://github.com/rabbitmq/rabbitmq-server/security/advisories/GHSA-fh5r-jpm3-fjwp"]
+vulns.CVE-2026-44839.summary = RabbitMQ is a messaging and streaming broker. From 3.7.0 to before 4.1.2 and 4.0.13,  This vulnerability is fixed in 4.1.2 and 4.0.13.
+vulns.CVE-2026-44839.verified = false
+vulns.CVE-2026-44839.epss = 0.00183
+vulns.CVE-2026-44839.ranking_epss = 0.07948
+vulns.CVE-2025-50200.cvss = 6.7
+vulns.CVE-2025-50200.cvss_version = 4.0
+vulns.CVE-2025-50200.cvss_v2 = null
+vulns.CVE-2025-50200.references = ["https://github.com/rabbitmq/rabbitmq-server/security/advisories/GHSA-gh3x-4x42-fvq8"]
+vulns.CVE-2025-50200.summary = RabbitMQ is a messaging and streaming broker. In versions 3.13.7 and prior, RabbitMQ is logging authorization headers in plaintext encoded in base64. When querying RabbitMQ api with HTTP/s with basic authentication it creates logs with all headers in request, including authorization headers which sh...[492 chars]
+vulns.CVE-2025-50200.verified = false
+vulns.CVE-2025-50200.epss = 0.00225
+vulns.CVE-2025-50200.ranking_epss = 0.13293
+
+########## RECORD 8 (1193 bytes)
+data = 220 j7.optio.link ESMTP MailEnable Service, Version: 10.62-- ready at 11/27/26 04:04:35
+250-j7.optio.link [224.119.173.226], this server offers 4 extensions
+250-AUTH LOGIN
+250-SIZE 40960000
+250-HELP
+250 AUTH=LOGIN
+
+opts = {}
+port = 587
+hostnames = ["j7.optio.link"]
+timestamp = 2026-11-27T01:04:37.080458
+domains = ["optio.link"]
+location.area_code = null
+location.city = Saint Petersburg
+location.country_code = RU
+location.country_name = Russian Federation
+location.latitude = 59.93863
+location.longitude = 30.31413
+location.region_code = SPE
+org = JSC "TIMEWEB"
+isp = JSC "TIMEWEB"
+os = Windows
+hash = -288666495
+tcp.fp = t1_128_65535_8_MNWNNS_df,tos28
+tcp.raw = 45280034df2740006a06244e8012ffffe70c0000020405b40103030801010402
+link = Ethernet or modem
+transport = tcp
+ip = 1592032992
+_shodan.ptr = true
+_shodan.options = {}
+_shodan.module = smtp
+_shodan.id = 86506361-2359-47ca-87aa-fc1f9852aeb7
+_shodan.crawler = 1de044e93b0fafa32107dc79dfdbf9b773977bd2
+_shodan.region = na
+product = MailEnable smptd
+version = 10.62--
+cpe = ["cpe:/o:microsoft:windows"]
+cpe23 = ["cpe:2.3:o:microsoft:windows"]
+ip_str = 94.228.126.224
+asn = AS9123
+
+########## RECORD 9 (1211 bytes)
+data = SSH-2.0-OpenSSH_8.2p1 Ubuntu-4ubuntu0.3
+opts.raw = 5353482d322e302d4f70656e5353485f382e327031205562756e74752d347562756e7475302e33
+port = 502
+hostnames = []
+timestamp = 2026-11-27T01:03:11.732911
+domains = []
+location.area_code = null
+location.city = Shenzhen
+location.country_code = CN
+location.country_name = China
+location.latitude = 22.54554
+location.longitude = 114.0683
+location.region_code = GD
+org = Aliyun Computing Co.LTD
+isp = Hangzhou Alibaba Advertising Co.,Ltd.
+os = Linux
+hash = -441419608
+tags = ["cloud", "honeypot"]
+tcp.fp = t1_128_8192_-_-_-
+tcp.raw = 450000280600000056065521501220005d950000
+cloud.region = null
+cloud.service = null
+cloud.provider = Alibaba Cloud
+transport = tcp
+ip = 143118784
+_shodan.ptr = true
+_shodan.options = {}
+_shodan.module = auto
+_shodan.id = 7f97d113-cc1a-4af7-b882-6557114ce80b
+_shodan.crawler = e69d8d673faaa42bde0e9c7ce075d3c7146e67d0
+_shodan.region = na
+product = OpenSSH
+version = 8.2p1 Ubuntu 4ubuntu0.3
+info = protocol 2.0
+cpe = ["cpe:/a:openbsd:openssh:8.2p1", "cpe:/o:canonical:ubuntu_linux"]
+cpe23 = ["cpe:2.3:a:openbsd:openssh:8.2p1", "cpe:2.3:o:canonical:ubuntu_linux"]
+ip_str = 8.135.209.192
+asn = AS37963
+
+########## RECORD 10 (12796 bytes)
+data = HTTP/1.1 200 OK
+CONNECTION: keep-alive
+Date: Thu, 26 Nov 2026 19:06:36 GMT
+Last-Modified: Tue, 06 Aug 2024 04:15:35 GMT
+Etag: "1722917735:2002"
+CONTENT-LENGTH: 8194
+CACHE-CONTROL: max-age=0
+P3P: CP=CAO PSA OUR
+X-Frame-Options: SAMEORIGIN
+X-XSS-Protection: 1;mode=block
+Content-Security-Poli...[413 chars]
+opts = {}
+port = 80
+hostnames = ["iadsl-mex-estrella-16-l167.uninet.net.mx"]
+timestamp = 2026-11-27T01:05:40.592375
+domains = ["uninet.net.mx"]
+location.area_code = null
+location.city = Zamora
+location.country_code = MX
+location.country_name = Mexico
+location.latitude = 19.9855
+location.longitude = -102.28387
+location.region_code = MIC
+org = Gestión de direccionamiento UniNet
+isp = UNINET
+os = null
+cpe23_hash = 542590871
+uptime = 4674
+http.status = 200
+http.robots_hash = null
+http.redirects = []
+http.title_hash = -247174460
+http.robots = null
+http.dom_hash = -2080179697
+http.components_hash = -558252043
+http.headers_hash = -1197708745
+http.host = 189.179.0.1
+http.favicon.hash = 1653394551
+http.favicon.data = AAABAAEAEBAAAAEAIABoBAAAFgAAACgAAAAQAAAAIAAAAAEAIAAAAAAAQAQAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAxcXFK8XFxZDFxcXYxcXF+sXFxfTFxcXUxcXFkMXFxSwAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAADHx8cGx8fHlMvLy/3j4+...[1557 chars]
+http.favicon.location = http://189.179.0.1:80/favicon.ico
+http.html_hash = 35693753
+http.securitytxt = null
+http.title = WEB
+http.sitemap_hash = null
+http.server = null
+http.headers.content-length = 8194
+http.headers.x-xss-protection = 1;mode=block
+http.headers.x-content-type-options = nosniff
+http.headers.content-security-policy = script-src 'self' 'unsafe-inline' 'unsafe-eval'
+http.headers.last-modified = Tue, 06 Aug 2024 04:15:35 GMT
+http.headers.connection = keep-alive
+http.headers.etag = "1722917735:2002"
+http.headers.cache-control = max-age=0
+http.headers.date = Thu, 26 Nov 2026 19:06:36 GMT
+http.headers.p3p = CP=CAO PSA OUR
+http.headers.content-type = text/html
+http.headers.x-frame-options = SAMEORIGIN
+http.html = <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,shrink-to-fit=no"><meta name="theme-color" content="#000000"><meta http-equ...[8194 chars]
+http.location = /
+http.components.Prototype.categories = ["JavaScript frameworks"]
+http.components.Less.categories = ["Miscellaneous"]
+http.securitytxt_hash = null
+http.sitemap = null
+http.server_hash = null
+ip = 3182624769
+cpe23 = ["cpe:2.3:a:prototypejs:prototype"]
+cpe = ["cpe:/a:prototypejs:prototype"]
+tcp.fp = t1_64_t20_5_MSTNW_df,id0
+tcp.raw = 4500003c000040003106b8bca0127120f4b60000020405b40402080a01abf4710d120d7c01030305
+_shodan.ptr = true
+_shodan.options = {}
+_shodan.module = http
+_shodan.id = d2607ad9-d0e0-4e0a-8cdb-6945b86f8438
+_shodan.crawler = 3236b3c035ee7c860908ea10b5fd5a14d78bbb13
+_shodan.region = na
+product = Dahua-based DVR
+link = Ethernet or modem
+hash = 1132731479
+transport = tcp
+ip_str = 189.179.0.1
+asn = AS8151

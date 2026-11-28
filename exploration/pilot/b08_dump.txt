@@ -1,0 +1,806 @@
+
+===== RECORD 1 (15018 bytes) =====
+data = HTTP/1.1 200 OK
+Pragma: no-cache
+Content-type: text/html
+Expires: 0
+X-Frame-Options: SAMEORIGIN
+Content-length: 11891
+Connection: close
+
+
+opts = {}
+port = 8480
+hostnames = []
+timestamp = 2026-11-27T01:00:04.597473
+domains = []
+location.area_code = null
+location.city = Rotterdam
+location.country_code = NL
+location.country_name = Netherlands
+location.latitude = 51.9225
+location.longitude = 4.47917
+location.region_code = ZH
+org = servinga GmbH
+isp = servinga GmbH
+os = null
+uptime = 9819
+http.status = 200
+http.robots_hash = null
+http.redirects[0].host = 79.132.128.87
+http.redirects[0].data = HTTP/1.1 302 Found
+Pragma: no-cache
+Location: /weblogin.htm
+Content-type: text/html
+
+
+http.redirects[0].location = /
+http.title_hash = -1486103398
+http.robots = null
+http.dom_hash = -934546481
+http.components_hash = 0
+http.headers_hash = 931277028
+http.host = 79.132.128.87
+http.favicon.hash = 601536689
+http.favicon.data = AAABAAEAEBAAAAEACABoBQAAFgAAACgAAAAQAAAAIAAAAAEACAAAAAAAAAAA...<864 chars>
+http.favicon.location = http://79.132.128.87:8480/images/favicon.ico
+http.html_hash = 595447317
+http.securitytxt = null
+http.title = Vigor Login Page
+http.sitemap_hash = null
+http.server = null
+http.headers.content-length = 11891
+http.headers.expires = 0
+http.headers.connection = close
+http.headers.pragma = no-cache
+http.headers.x-frame-options = SAMEORIGIN
+http.headers.content-type = text/html
+http.html = <html><head><title>Vigor Login Page</title><LINK / href=../images/favicon.ico rel="shortcut icon" type=image/x-icon><meta content="text/html; charset=iso-8859-1" http-equiv=Content-Type><script> function TR(str){return str;}</script><style>
+input {height:24px;}
+select {height:24px;}
+td.userpwd {...<11891 chars>
+http.location = /weblogin.htm
+http.components = {}
+http.securitytxt_hash = null
+http.sitemap = null
+http.server_hash = null
+ip = 1334083671
+product = DrayTek Vigor Router
+tcp.fp = t1_64_65160_8_MSTNW_df,id0,tos28
+tcp.raw = 4528003c000040003006b751a012fe88a9f700000204051c0402080a231dc2afabe871c101030308
+_shodan.options = {}
+_shodan.module = auto
+_shodan.id = c481b868-09ee-4687-acd9-6016d41071ee
+_shodan.crawler = c4a1c68a139ae1a35b7fac13d0f8d67ac84192ff
+_shodan.region = na
+draytek_vigor.build_time = Jul 16 2018 17:49:46
+hash = -1543494523
+transport = tcp
+ip_str = 79.132.128.87
+asn = AS58329
+
+===== RECORD 2 (21754 bytes) =====
+data = HTTP/1.1 200 OK
+Server: CJServer/1.1
+Set-Cookie: JSESSIONID=F31AD6E5DA899B9886C0789C5D050021; Path=/; Secure; HttpOnly
+Cache-Control: no-cache
+Expires: Wed, 01 Jan 2003 12:00:00 GMT
+Content-Type: text/html;charset=UTF-8
+Transfer-Encoding: chunked
+Vary: Accept-Encoding
+Date: Fri, 27 Nov 2026 ...<316 chars>
+opts = {}
+port = 443
+hostnames = []
+timestamp = 2026-11-27T01:00:49.656960
+domains = []
+location.area_code = null
+location.city = Denver
+location.country_code = US
+location.country_name = United States
+location.latitude = 39.73915
+location.longitude = -104.9847
+location.region_code = CO
+org = CenturyLink Communications, LLC
+isp = CenturyLink Communications, LLC
+os = Linux 3.x
+uptime = 159857
+http.status = 200
+http.robots_hash = -1022729730
+http.redirects = []
+http.title_hash = -598721059
+http.robots = User-agent: *
+Disallow: /
+
+http.dom_hash = 1022509728
+http.components_hash = 0
+http.headers_hash = -306907172
+http.host = 63.231.92.59
+http.favicon.hash = -563462974
+http.favicon.data = AAABAAIAEBAAAAEAIABoBAAAJgAAACAgAAABACAAqBAAAI4EAAAoAAAAEAAA...<7336 chars>
+http.favicon.location = https://63.231.92.59:443/favicon.ico
+http.html_hash = -1524822700
+http.securitytxt = null
+http.title = Login Page
+http.sitemap_hash = null
+http.server = CJServer/1.1
+http.headers.transfer-encoding = chunked
+http.headers.set-cookie = JSESSIONID=F31AD6E5DA899B9886C0789C5D050021; Path=/; Secure; HttpOnly
+http.headers.expires = Wed, 01 Jan 2003 12:00:00 GMT
+http.headers.vary = Accept-Encoding
+http.headers.server = CJServer/1.1
+http.headers.cache-control = no-cache
+http.headers.date = Fri, 27 Nov 2026 00:04:44 GMT
+http.headers.content-type = text/html;charset=UTF-8
+http.html = <!DOCTYPE html>
+<meta http-equiv="X-UA-Compatible" content="IE=Edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=2.0"/>
+<meta name="format-detection" content="telephone=no">
+
+<STYLE>
+html {}
+</STYLE>
+<LINK REL=STYLESHEET TYPE="text/css" HRE...<8417 chars>
+http.location = /
+http.components = {}
+http.securitytxt_hash = null
+http.sitemap = null
+http.server_hash = -1848501724
+tags = ["self-signed"]
+ip = 1072127035
+tcp.fp = t1_64_14480_7_MSTNW_df,id0
+tcp.raw = 4500003c0000400033063642a01238909ede0000020405ac0402080a8eec7fe3659dced801030307
+tcp.mptcp.supported = false
+_shodan.ptr = true
+_shodan.options = {}
+_shodan.module = https
+_shodan.id = 7adf9608-3c34-4fce-88df-905a6b51701c
+_shodan.crawler = 7f43fd5d79803cb945bdded9cda35381c22ebcc3
+_shodan.region = eu
+ssl.chain_sha256 = ["73112370976ffbfc8ee8cf17236dda56dfd75f54cd6b969f84f38cd2522d20bb"]
+ssl.jarm = 29d29d00029d29d21c29d29d29d29d2bb1101b28b790bf5d9d4dcad463fdc2
+ssl.tlsext[0].id = 65281
+ssl.tlsext[0].name = renegotiation_info
+ssl.chain = ["-----BEGIN CERTIFICATE-----\nMIID0zCCArugAwIBAgIEAqa29jANBgkqhkiG9w0BAQsFADCBmTETMBEGA1UEBhMK\nY1Z1Q291bnRyeTERMA8GA1UECBMIY1Z1U3RhdGUxEDAOBgNVBAcTB2NWdUNpdHkx\nEDAOBgNVBAoTB2NWdVVuaXQxDzANBgNVBAsTBmNWdU9yZzEVMBMGA1UEAxMMMjA1\nLjE3MS4zLjY1MRUwEwYDVQQDEww2My4yMzEuOTIuNTkxDDAKBgNVBAMTA2l2dTAe\nFw0xO...<1414 chars>
+ssl.versions = ["-SSLv2", "-SSLv3", "-TLSv1", "TLSv1.1", "TLSv1.2", "-TLSv1.3"]
+ssl.dhparams = null
+ssl.acceptable_cas = []
+ssl.ja3s = fbe78c619e7ea20046131294ad087f05
+ssl.cert.issued = 20181118063848Z
+ssl.cert.expires = 20281117063848Z
+ssl.cert.fingerprint.sha256 = 73112370976ffbfc8ee8cf17236dda56dfd75f54cd6b969f84f38cd2522d20bb
+ssl.cert.fingerprint.sha1 = 5de4549ac5f26c43c4c98c4ab5323e0fa7bdbb44
+ssl.cert.serial = 44480246
+ssl.cert.expired = false
+ssl.cert.subject.C = cVuCountry
+ssl.cert.subject.CN = ivu
+ssl.cert.subject.L = cVuCity
+ssl.cert.subject.O = cVuUnit
+ssl.cert.subject.ST = cVuState
+ssl.cert.subject.OU = cVuOrg
+ssl.cert.sig_alg = sha256WithRSAEncryption
+ssl.cert.version = 2
+ssl.cert.extensions[0].data = \x04\x14\x1c\xceQ[y\x91\xe7zC\x0e\xae\'\xf3\x03\x84\xcd-\xa4\xfcS
+ssl.cert.extensions[0].name = subjectKeyIdentifier
+ssl.cert.issuer.C = cVuCountry
+ssl.cert.issuer.CN = ivu
+ssl.cert.issuer.L = cVuCity
+ssl.cert.issuer.O = cVuUnit
+ssl.cert.issuer.ST = cVuState
+ssl.cert.issuer.OU = cVuOrg
+ssl.cert.pubkey.type = rsa
+ssl.cert.pubkey.bits = 2048
+ssl.cipher.version = TLSv1.2
+ssl.cipher.bits = 128
+ssl.cipher.name = ECDHE-RSA-AES128-GCM-SHA256
+ssl.trust.revoked = false
+ssl.trust.browser = null
+ssl.handshake_states = ["before SSL initialization", "SSLv3/TLS write client hello", "SSLv3/TLS read server hello", "SSLv3/TLS read server certificate", "SSLv3/TLS read server key exchange", "SSLv3/TLS read server done", "SSLv3/TLS write client key exchange", "SSLv3/TLS write change cipher spec", "SSLv3/TLS write finished...<407 chars>
+ssl.alpn = []
+ssl.ocsp = {}
+link = DSL
+hash = -936605910
+transport = tcp
+product = CJServer
+version = 1.1
+cpe = ["cpe:/a:oracle:jre"]
+cpe23 = ["cpe:2.3:a:oracle:jre"]
+ip_str = 63.231.92.59
+asn = AS209
+
+===== RECORD 3 (1163 bytes) =====
+data = Dahua DH-XVR4104HS-X:
+  Firmware Version: 4.000.0000001.6
+  Serial Number: 4E06CA9PAZF64CF
+opts.raw = b400006810000000080000000000000000000000000000000000000000000000342e3030302e303030303030312e3600
+port = 37777
+hostnames = ["cablemodem-200-59-112-193.rawson.sinectis.com.ar"]
+timestamp = 2026-11-27T01:03:52.543868
+domains = ["sinectis.com.ar"]
+location.area_code = null
+location.city = Rawson
+location.country_code = AR
+location.country_name = Argentina
+location.latitude = -43.30016
+location.longitude = -65.10228
+location.region_code = U
+org = Sinectis S.A.
+isp = SION S.A
+os = null
+product = Dahua DH-XVR4104HS-X
+hash = 1358742580
+ip = 3359338689
+dahua.serial_number = 4E06CA9PAZF64CF
+tcp.fp = t1_64_t20_5_MSTNW_df,id0
+tcp.raw = 4500003c000040002d067923a01271204fe40000020405b40402080a0b5fd4a16bd3040b01030305
+_shodan.ptr = true
+_shodan.options = {}
+_shodan.module = dahua-dvr
+_shodan.id = 684272a9-aa6a-4737-af31-af9e27ff4b19
+_shodan.crawler = 1fbfdc1b0315df33fa363e4b960720395dff69c6
+_shodan.region = na
+version = 4.000.0000001.6
+link = Ethernet or modem
+transport = tcp
+ip_str = 200.59.112.193
+asn = AS10617
+
+===== RECORD 4 (9759 bytes) =====
+data = 220 hermes.mbp.kg ESMTP OpenSMTPD
+250-hermes.mbp.kg Hello 0lozgaih2tpjn.org [224.112.45.20], pleased to meet you
+250-8BITMIME
+250-ENHANCEDSTATUSCODES
+250-SIZE 36700160
+250-DSN
+250-STARTTLS
+250 HELP
+
+opts = {}
+port = 587
+hostnames = ["hermes.mbp.kg"]
+timestamp = 2026-11-27T01:00:53.023123
+domains = ["mbp.kg"]
+location.area_code = null
+location.city = Amsterdam
+location.country_code = NL
+location.country_name = Netherlands
+location.latitude = 52.37403
+location.longitude = 4.88969
+location.region_code = NH
+org = OpenBSD Amsterdam (s8)
+isp = High5! B.V.
+os = null
+hash = 662197445
+tags = ["starttls"]
+ip = 773282528
+tcp.fp = t1_64_16384_6_MNNSNWNNT_df,tos28
+tcp.raw = 4528004071fd40002f068d2fb0124000904e00000204059c01010402010303060101080a65acf45794e6175a
+_shodan.options = {}
+_shodan.module = smtp
+_shodan.id = 5582d122-05a9-48e9-a390-8a5094af51d7
+_shodan.crawler = fdaad882f8a471cb097e14103f21131c697292fd
+_shodan.region = na
+ssl.chain_sha256 = ["371a924c99d6e072d06c82c592525f1bdf0110e49b28a6e0a25d9507428902fc", "238b85a0099c65b970477d5724f1a1d475ce5058cffe4efa8733899bdb863c47", "072639d0b140d5bffae16ad9c3f6cc6086040621f51ee61a6d46a8915c07cf76"]
+ssl.tlsext[0].id = 51
+ssl.tlsext[0].name = key_share
+ssl.tlsext[1].id = 43
+ssl.tlsext[1].name = supported_versions
+ssl.chain = ["-----BEGIN CERTIFICATE-----\nMIIE9DCCA9ygAwIBAgISBuIQ2ZIpmw+YR2O/qfK014WhMA0GCSqGSIb3DQEBCwUA\nMDMxCzAJBgNVBAYTAlVTMRYwFAYDVQQKEw1MZXQncyBFbmNyeXB0MQwwCgYDVQQD\nEwNZUjIwHhcNMjYxMTEyMDIzNzMxWhcNMjcwMjEwMDIzNzMwWjAYMRYwFAYDVQQD\nEw1oZXJtZXMubWJwLmtnMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA\nx1JqD...<5750 chars>
+ssl.versions = []
+ssl.acceptable_cas = []
+ssl.ja3s = 66e33336e3e99f75410126f42d44cc81
+ssl.cert.issued = 20261112023731Z
+ssl.cert.expires = 20270210023730Z
+ssl.cert.fingerprint.sha256 = 371a924c99d6e072d06c82c592525f1bdf0110e49b28a6e0a25d9507428902fc
+ssl.cert.fingerprint.sha1 = d7912bd7bf8d151c9d2814ff196119b1b51a38af
+ssl.cert.serial = 5.9959992785557256e+41
+ssl.cert.expired = false
+ssl.cert.subject.CN = hermes.mbp.kg
+ssl.cert.sig_alg = sha256WithRSAEncryption
+ssl.cert.version = 2
+ssl.cert.extensions[0].critical = true
+ssl.cert.extensions[0].data = \x03\x02\x05\xa0
+ssl.cert.extensions[0].name = keyUsage
+ssl.cert.extensions[1].data = 0\n\x06\x08+\x06\x01\x05\x05\x07\x03\x01
+ssl.cert.extensions[1].name = extendedKeyUsage
+ssl.cert.extensions[2].critical = true
+ssl.cert.extensions[2].data = 0\x00
+ssl.cert.extensions[2].name = basicConstraints
+ssl.cert.extensions[3].data = \x04\x14\xdb\x0b<\xb7\xf9\x83\xbb\xd5\x86\xec\x84\xfc\xe32?)\xc1e\xe8e
+ssl.cert.extensions[3].name = subjectKeyIdentifier
+ssl.cert.extensions[4].data = 0\x16\x80\x14@\x15-&y\xed2 \x9e\xdf\x9ar\x1d\xd62\x1f\x81\x0c\x81\x0c
+ssl.cert.extensions[4].name = authorityKeyIdentifier
+ssl.cert.extensions[5].data = 0%0#\x06\x08+\x06\x01\x05\x05\x070\x02\x86\x17http://yr2.i.lencr.org/
+ssl.cert.extensions[5].name = authorityInfoAccess
+ssl.cert.extensions[6].data = 0\x0f\x82\rhermes.mbp.kg
+ssl.cert.extensions[6].name = subjectAltName
+ssl.cert.extensions[7].data = 0\n0\x08\x06\x06g\x81\x0c\x01\x02\x01
+ssl.cert.extensions[7].name = certificatePolicies
+ssl.cert.extensions[8].data = 0%0#\xa0!\xa0\x1f\x86\x1dhttp://yr2.c.lencr.org/34.crl
+ssl.cert.extensions[8].name = crlDistributionPoints
+ssl.cert.extensions[9].data = \x04\x81\xfa\x00\xf8\x00~\x00\x8e\xcaG\x0b\xac\xdej\xf3\xa2\x06\xb0\xa4z\x84\xb7F\xfe\x1f\xc6\xbf\x95>%\xe6\x9bN\xe4\x02H\xf3\xc6\xe8\x00\x00\x01\xa1\xcd\xd3\xa4\'\x00\x08\x00\x00\x05\x00D\xfb*\xce\x04\x03\x00G0E\x02!\x00\xa8\x18\xb8\xd6a\xe1\\j\x9d\xf0\xe0\x82l\x9c\x1c\x9c\x12%Ne\x19\xd9upO\xd8oN\x...<770 chars>
+ssl.cert.extensions[9].name = ct_precert_scts
+ssl.cert.issuer.C = US
+ssl.cert.issuer.CN = YR2
+ssl.cert.issuer.O = Let's Encrypt
+ssl.cert.pubkey.type = rsa
+ssl.cert.pubkey.bits = 2048
+ssl.cipher.version = TLSv1.3
+ssl.cipher.bits = 256
+ssl.cipher.name = TLS_AES_256_GCM_SHA384
+ssl.trust.revoked = false
+ssl.trust.browser = null
+ssl.handshake_states = []
+ssl.alpn = []
+ssl.ocsp = {}
+link = IPSec or GRE
+transport = tcp
+product = OpenSMTPD
+ip_str = 46.23.90.224
+asn = AS60131
+
+===== RECORD 5 (3732 bytes) =====
+data = SSH-2.0-OpenSSH_9.2p1 Debian-2+deb12u10
+Key type: ecdsa-sha2-nistp256
+Key: AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBD/rP6hORwUOaHkIrvKnAT4p
+F1+EaEAkdtCdbuBw/ATSG+l2ogGMhI3AeeEddcGhMwsU7zFBOSGCerV/HVJ0XSo=
+Fingerprint: b0:31:dd:7e:2e:72:ce:51:3e:d7:59:c1:ab:b0:e4:64
+
+Kex Algorithms:
+	sntr...<1145 chars>
+opts = {}
+port = 22
+hostnames = []
+timestamp = 2026-11-27T01:04:10.595869
+domains = []
+location.area_code = null
+location.city = Brasília
+location.country_code = BR
+location.country_name = Brazil
+location.latitude = -15.77972
+location.longitude = -47.92972
+location.region_code = DF
+org = UPHOST SOLUTIONS LIMITED
+isp = Kochedykov Egor Aleksandrovich
+os = Linux
+uptime = 15438
+hash = -238581942
+ip = 2969828500
+tcp.fp = t1_64_t45_7_MSTNW_df,id0,tos28
+tcp.raw = 4528003c000040002806c814a012fe88fc580000020405b40402080a372fd19b2058048c01030307
+_shodan.ptr = true
+_shodan.options = {}
+_shodan.module = ssh
+_shodan.id = 96baac3e-e511-416b-a16a-a4f9d4385d67
+_shodan.crawler = 8c108d59c81b65bba32b3225a760bb40705b85da
+_shodan.region = na
+link = Ethernet or modem
+ssh.hassh = 425d29fe50d8e4f5e37efb6e24bcf660
+ssh.fingerprint = b0:31:dd:7e:2e:72:ce:51:3e:d7:59:c1:ab:b0:e4:64
+ssh.mac = hmac-sha2-256
+ssh.cipher = aes128-ctr
+ssh.key = AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBD/rP6hORwUOaHkIrvKnAT4p
+F1+EaEAkdtCdbuBw/ATSG+l2ogGMhI3AeeEddcGhMwsU7zFBOSGCerV/HVJ0XSo=
+
+ssh.kex.languages = [""]
+ssh.kex.unused = 0
+ssh.kex.kex_algorithms = ["sntrup761x25519-sha512", "sntrup761x25519-sha512@openssh.com", "curve25519-sha256", "curve25519-sha256@libssh.org", "ecdh-sha2-nistp256", "ecdh-sha2-nistp384", "ecdh-sha2-nistp521", "diffie-hellman-group-exchange-sha256", "diffie-hellman-group16-sha512", "diffie-hellman-group18-sha512", "diffie-he...<354 chars>
+ssh.kex.server_host_key_algorithms = ["rsa-sha2-512", "rsa-sha2-256", "ecdsa-sha2-nistp256", "ssh-ed25519"]
+ssh.kex.compression_algorithms = ["none", "zlib@openssh.com"]
+ssh.kex.kex_follows = false
+ssh.kex.encryption_algorithms = ["chacha20-poly1305@openssh.com", "aes128-ctr", "aes192-ctr", "aes256-ctr", "aes128-gcm@openssh.com", "aes256-gcm@openssh.com"]
+ssh.kex.mac_algorithms = ["umac-64-etm@openssh.com", "umac-128-etm@openssh.com", "hmac-sha2-256-etm@openssh.com", "hmac-sha2-512-etm@openssh.com", "hmac-sha1-etm@openssh.com", "umac-64@openssh.com", "umac-128@openssh.com", "hmac-sha2-256", "hmac-sha2-512", "hmac-sha1"]
+ssh.type = ecdsa-sha2-nistp256
+transport = tcp
+product = OpenSSH
+version = 9.2p1 Debian 2+deb12u10
+info = protocol 2.0
+cpe = ["cpe:/a:openbsd:openssh:9.2p1", "cpe:/o:debian:debian_linux", "cpe:/o:linux:linux_kernel"]
+cpe23 = ["cpe:2.3:a:openbsd:openssh:9.2p1", "cpe:2.3:o:debian:debian_linux", "cpe:2.3:o:linux:linux_kernel"]
+ip_str = 177.3.252.148
+asn = AS219357
+
+===== RECORD 6 (2137 bytes) =====
+data = HTTP/1.1 301 Moved Permanently
+Server: cloudflare
+Date: Fri, 27 Nov 2026 01:06:07 GMT
+Content-Type: text/html
+Content-Length: 167
+Connection: keep-alive
+Location: https://1.0.0.1/
+CF-RAY: a60d3a7b8e71aaa0-YYZ
+
+
+opts = {}
+port = 80
+hostnames = ["one.one.one.one"]
+timestamp = 2026-11-27T01:06:07.491569
+domains = ["one.one"]
+location.area_code = null
+location.city = Brisbane
+location.country_code = AU
+location.country_name = Australia
+location.latitude = -27.48159
+location.longitude = 153.0175
+location.region_code = QLD
+org = APNIC Research and Development
+isp = Cloudflare, Inc.
+os = null
+http.status = 301
+http.robots_hash = null
+http.redirects = []
+http.title_hash = 1522695184
+http.robots = null
+http.dom_hash = 1239617585
+http.components_hash = -2130033940
+http.headers_hash = 1774840268
+http.host = 1.0.0.1
+http.html_hash = -1903558660
+http.securitytxt = null
+http.title = 301 Moved Permanently
+http.sitemap_hash = null
+http.waf = Cloudflare (Cloudflare Inc.)
+http.server = cloudflare
+http.headers.content-length = 167
+http.headers.server = cloudflare
+http.headers.connection = keep-alive
+http.headers.location = https://1.0.0.1/
+http.headers.date = Fri, 27 Nov 2026 01:06:07 GMT
+http.headers.cf-ray = a60d3a7b8e71aaa0-YYZ
+http.headers.content-type = text/html
+http.html = <html>
+<head><title>301 Moved Permanently</title></head>
+<body>
+<center><h1>301 Moved Permanently</h1></center>
+<hr><center>cloudflare</center>
+</body>
+</html>
+
+http.location = /
+http.components.Cloudflare.categories = ["CDN"]
+http.securitytxt_hash = null
+http.sitemap = null
+http.server_hash = 958142897
+ip = 16777217
+cpe23 = ["cpe:2.3:a:cloudflare:cloudflare"]
+cpe = ["cpe:/a:cloudflare:cloudflare"]
+tcp.fp = t1_64_65535_13_MSTNW_df,id0
+tcp.raw = 4500003c000040003a0623f2a012ffffd45a0000020405b40402080aa66c90d9fb6689670103030d
+_shodan.ptr = true
+_shodan.options = {}
+_shodan.module = http
+_shodan.id = 82a3aa43-665f-46fc-82e9-06d00302e2ff
+_shodan.crawler = aae39d1b094d4d9c7d50b03c9430f8947d98e661
+_shodan.region = na
+cpe23_hash = 1167526951
+link = Ethernet or modem
+hash = -1190577009
+transport = tcp
+product = CloudFlare
+ip_str = 1.0.0.1
+asn = AS13335
+
+===== RECORD 7 (1518 bytes) =====
+data = HTTP/1.1 404 Not Found
+Server: Tengine
+Date: Fri, 27 Nov 2026 01:06:01 GMT
+Content-Length: 0
+Connection: close
+
+
+opts = {}
+port = 443
+hostnames = []
+timestamp = 2026-11-27T01:06:01.362752
+domains = []
+location.area_code = null
+location.city = Hangzhou
+location.country_code = CN
+location.country_name = China
+location.latitude = 30.29365
+location.longitude = 120.16142
+location.region_code = ZJ
+org = Aliyun Computing Co., LTD
+isp = Hangzhou Alibaba Advertising Co.,Ltd.
+os = null
+http.status = 404
+http.robots_hash = null
+http.redirects = []
+http.title_hash = null
+http.robots = null
+http.dom_hash = 0
+http.components_hash = 1673621694
+http.headers_hash = 1384108051
+http.host = 47.110.0.1
+http.html_hash = 0
+http.securitytxt = null
+http.title = null
+http.sitemap_hash = null
+http.server = Tengine
+http.headers.date = Fri, 27 Nov 2026 01:06:01 GMT
+http.headers.content-length = 0
+http.headers.connection = close
+http.headers.server = Tengine
+http.html = 
+http.location = /
+http.components.Tengine.categories = ["Web servers"]
+http.securitytxt_hash = null
+http.sitemap = null
+http.server_hash = 1673621694
+ip = 795738113
+tcp.fp = t1_128_11520_-_MSNNNNNNNNNNNNNN_-
+tcp.raw = 4500003c440200005106782da0122d002a330000020405a404020101010101010101010101010101
+_shodan.ptr = true
+_shodan.options = {}
+_shodan.module = https
+_shodan.id = 15f1add1-fd3b-4838-a0c8-c44937224eeb
+_shodan.crawler = 6d5195c331613d103027c23dc52e6d32fd2a74af
+_shodan.region = na
+hash = -1167570984
+transport = tcp
+product = Tengine
+ip_str = 47.110.0.1
+asn = AS37963
+
+===== RECORD 8 (10414 bytes) =====
+data = HTTP/1.1 401 Unauthorized
+Date: Fri, 27 Nov 2026 00:59:42 GMT
+Server: Kestrel
+Content-Length: 0
+WWW-Authenticate: Bearer
+
+
+opts = {}
+port = 443
+hostnames = ["api-cuanticus-dev.koud.cloud", "50-116-20-198.ip.linodeusercontent.com"]
+timestamp = 2026-11-27T00:59:43.774256
+domains = ["koud.cloud", "linodeusercontent.com"]
+location.area_code = null
+location.city = Richardson
+location.country_code = US
+location.country_name = United States
+location.latitude = 32.94818
+location.longitude = -96.72972
+location.region_code = TX
+org = Linode
+isp = Akamai Connected Cloud
+os = null
+uptime = 31437
+http.status = 401
+http.robots_hash = null
+http.redirects = []
+http.title_hash = null
+http.robots = null
+http.dom_hash = 0
+http.components_hash = -1023889162
+http.headers_hash = -1832196196
+http.host = 50.116.20.198
+http.html_hash = 0
+http.securitytxt = null
+http.title = null
+http.sitemap_hash = null
+http.server = Kestrel
+http.headers.date = Fri, 27 Nov 2026 00:59:42 GMT
+http.headers.content-length = 0
+http.headers.www-authenticate = Bearer
+http.headers.server = Kestrel
+http.html = 
+http.location = /
+http.components.Kestrel.categories = ["Web servers"]
+http.components.Microsoft ASP.NET.categories = ["Web frameworks"]
+http.securitytxt_hash = null
+http.sitemap = null
+http.server_hash = -1734924932
+tags = ["cloud"]
+ip = 846468294
+cpe23 = ["cpe:2.3:a:microsoft:asp.net"]
+cpe = ["cpe:/a:microsoft:asp.net"]
+tcp.fp = t1_64_t22_7_MSTNW_df,id0
+tcp.raw = 4500003c000040003006735ea0127c70544a0000020405b40402080a7060fadac7ce3c6f01030307
+tcp.mptcp.supported = false
+_shodan.ptr = true
+_shodan.options = {}
+_shodan.module = https
+_shodan.id = 1bf27538-6371-47c8-89f8-58a1194d8498
+_shodan.crawler = 3ef1c9c3e19275ff8681372c71e65f4535fc5760
+_shodan.region = eu
+cpe23_hash = -435933792
+ssl.chain_sha256 = ["abc7728e3b22b517eb220411a2f2d4d532aca1ce871dd7a8c3a639c7720e0ab7", "97658de8c68dfa98ace1e5028a63d54a1aae911b3e21471076c6850cd08cbab4", "0fc0901cca2bae9e9fdbb02d50d02f1094f7b36672086991b9e897626dc485f0", "ee5f7abd6981bb0255632cd8f49283451b4b18844d12040b44ee00f07b8fe2c6"]
+ssl.jarm = 27d40d40d00040d00042d43d000000b5ce48eb9aaa95d750e8df42b900e12b
+ssl.tlsext[0].id = 43
+ssl.tlsext[0].name = supported_versions
+ssl.tlsext[1].id = 51
+ssl.tlsext[1].name = key_share
+ssl.chain = ["-----BEGIN CERTIFICATE-----\nMIIDpjCCAy2gAwIBAgISBnXd4UXtYybxrphy2pSLa5VCMAoGCCqGSM49BAMDMDMx\nCzAJBgNVBAYTAlVTMRYwFAYDVQQKEw1MZXQncyBFbmNyeXB0MQwwCgYDVQQDEwNZ\nRTIwHhcNMjYxMDE3MDMwODE5WhcNMjcwMTE1MDMwODE4WjAnMSUwIwYDVQQDExxh\ncGktY3VhbnRpY3VzLWRldi5rb3VkLmNsb3VkMFkwEwYHKoZIzj0CAQYIKoZIzj0D\nAQcDQ...<4946 chars>
+ssl.versions = ["-SSLv2", "-SSLv3", "-TLSv1", "-TLSv1.1", "TLSv1.2", "TLSv1.3"]
+ssl.kex_groups = []
+ssl.dhparams = null
+ssl.acceptable_cas = []
+ssl.ja3s = 6c2811f7ba8e88604ea41a2bf9fa5ad7
+ssl.cert.issued = 20261017030819Z
+ssl.cert.expires = 20270115030818Z
+ssl.cert.fingerprint.sha256 = abc7728e3b22b517eb220411a2f2d4d532aca1ce871dd7a8c3a639c7720e0ab7
+ssl.cert.fingerprint.sha1 = 3c82bccbb7a8f5f3f2a55de0b39f4b19fd6c1cae
+ssl.cert.serial = 5.627816815924669e+41
+ssl.cert.expired = false
+ssl.cert.subject.CN = api-cuanticus-dev.koud.cloud
+ssl.cert.sig_alg = ecdsa-with-SHA384
+ssl.cert.version = 2
+ssl.cert.extensions[0].critical = true
+ssl.cert.extensions[0].data = \x03\x02\x07\x80
+ssl.cert.extensions[0].name = keyUsage
+ssl.cert.extensions[1].data = 0\n\x06\x08+\x06\x01\x05\x05\x07\x03\x01
+ssl.cert.extensions[1].name = extendedKeyUsage
+ssl.cert.extensions[2].critical = true
+ssl.cert.extensions[2].data = 0\x00
+ssl.cert.extensions[2].name = basicConstraints
+ssl.cert.extensions[3].data = \x04\x14~\x96\t\x93\xfb\x7f$=\xe0\xd7\xac\xbd\xf7\x17J\xcc[\xe7\x82y
+ssl.cert.extensions[3].name = subjectKeyIdentifier
+ssl.cert.extensions[4].data = 0\x16\x80\x14\xb9Y\xf2\x8e\xcf"\xf0\x86\xd37H\xffv\x14\x18\xba\x82\xd8U\x87
+ssl.cert.extensions[4].name = authorityKeyIdentifier
+ssl.cert.extensions[5].data = 0%0#\x06\x08+\x06\x01\x05\x05\x070\x02\x86\x17http://ye2.i.lencr.org/
+ssl.cert.extensions[5].name = authorityInfoAccess
+ssl.cert.extensions[6].data = 0\x1e\x82\x1capi-cuanticus-dev.koud.cloud
+ssl.cert.extensions[6].name = subjectAltName
+ssl.cert.extensions[7].data = 0\n0\x08\x06\x06g\x81\x0c\x01\x02\x01
+ssl.cert.extensions[7].name = certificatePolicies
+ssl.cert.extensions[8].data = 0%0#\xa0!\xa0\x1f\x86\x1dhttp://ye2.c.lencr.org/67.crl
+ssl.cert.extensions[8].name = crlDistributionPoints
+ssl.cert.extensions[9].data = \x04\x81\xfb\x00\xf9\x00w\x00\x1c\x9fh,\xe9\xfa\xf0EiP\xf8\x1b\x96\x8a\x87\xdd\xdb2\x10\xd8L\xe6\xc8\xb2\xe3\x82RJ\xc4\xcfY\x9f\x00\x00\x01\xa1H\n\x80/\x00\x00\x04\x03\x00H0F\x02!\x00\xc6\xccz\x88\xc0\xdc\x93\x7f?\xed\xd5Z\x01\x10\n\xe0|C\xea\xeb\x80\xc2p\xf0um\xf1y(\xf28\r\x02!\x00\xea\xcc\xc0\xd4S...<757 chars>
+ssl.cert.extensions[9].name = ct_precert_scts
+ssl.cert.issuer.C = US
+ssl.cert.issuer.CN = YE2
+ssl.cert.issuer.O = Let's Encrypt
+ssl.cert.pubkey.type = dsa
+ssl.cert.pubkey.bits = 256
+ssl.cipher.version = TLSv1.3
+ssl.cipher.bits = 256
+ssl.cipher.name = TLS_AES_256_GCM_SHA384
+ssl.trust.revoked = false
+ssl.trust.browser = null
+ssl.handshake_states = ["before SSL initialization", "SSLv3/TLS write client hello", "SSLv3/TLS read server hello", "TLSv1.3 read encrypted extensions", "SSLv3/TLS read server certificate", "TLSv1.3 read server certificate verify", "SSLv3/TLS read finished", "SSLv3/TLS write change cipher spec", "SSLv3/TLS write finished"...<342 chars>
+ssl.alpn = []
+ssl.ocsp = {}
+cloud.region = us-tx
+cloud.service = null
+cloud.provider = Linode
+link = Ethernet or modem
+hash = 1367016076
+transport = tcp
+product = Kestrel
+ip_str = 50.116.20.198
+asn = AS63949
+
+===== RECORD 9 (90016 bytes) =====
+data = Remote Desktop Protocol
+\x03\x00\x00\x13\x0e\xd0\x00\x00\x124\x00\x02\x1f\x08\x00\x02\x00\x00\x00
+Remote Desktop Protocol NTLM Info:
+  OS: Windows 10 (version 1809)/Windows Server 2019 (version 1809)
+  OS Build: 10.0.17763
+  Target Name: HY-08258
+  NetBIOS Domain Name: HY-08258
+  NetBIOS Computer Na...<392 chars>
+opts.raw = 030000130ed00000123400021f080002000000
+port = 3389
+hostnames = []
+timestamp = 2026-11-27T01:02:55.310239
+domains = []
+location.area_code = null
+location.city = London
+location.country_code = GB
+location.country_name = United Kingdom
+location.latitude = 51.50853
+location.longitude = -0.12574
+location.region_code = ENG
+org = Hyonix
+isp = Hyonix
+os = Windows (build 10.0.17763)
+product = Remote Desktop Protocol
+hash = 1015365614
+screenshot.mime = image/jpeg
+screenshot.data = /9j/4AAQSkZJRgABAQIAJwAnAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJ...<84287 chars>
+screenshot.hash = -1707820265
+screenshot.text = ; Administrator
+SES
+screenshot.labels = ["windows", "desktop", "login"]
+tags = ["self-signed"]
+ip = 100444108
+ntlm.os = ["Windows 10 (version 1809)", "Windows Server 2019 (version 1809)"]
+ntlm.os_build = 10.0.17763
+ntlm.target_realm = HY-08258
+ntlm.netbios_domain_name = HY-08258
+ntlm.netbios_computer_name = HY-08258
+ntlm.dns_domain_name = HY-08258.317797
+ntlm.fqdn = HY-08258.317797
+ntlm.timestamp = 134402149753039475
+tcp.fp = t1_128_64000_0_MNWNNS_df,tosa0
+tcp.raw = 45a000343f4d4000790683e78012fa0025770000020405b40103030001010402
+_shodan.ptr = true
+_shodan.options = {}
+_shodan.module = rdp
+_shodan.id = 3dcf378a-ee54-4f66-96bd-3c0907e98d56
+_shodan.crawler = bf213bc419cc8491376c12af31e32623c1b6f467
+_shodan.region = eu
+rdp_encryption.rdp_version = 10.6
+rdp_encryption.levels = []
+rdp_encryption.methods = []
+rdp_encryption.protocols = ["Hybrid (TLS + CredSSP EX) Security", "TLS 1.0, 1.1 or 1.2 Security", "Hybrid (TLS + CredSSP) Security"]
+ssl.chain_sha256 = ["70d593a46b8588e20b195b4052fb632cd23c395ce510edd5468f78e59ac423ab"]
+ssl.jarm = 2ad2ad16d2ad2ad22c2ad2ad2ad2adfd9c9d14e4f4f67f94f0359f8b28f532
+ssl.tlsext[0].id = 23
+ssl.tlsext[0].name = extended_master_secret
+ssl.tlsext[1].id = 65281
+ssl.tlsext[1].name = renegotiation_info
+ssl.chain = ["-----BEGIN CERTIFICATE-----\nMIIC4jCCAcqgAwIBAgIQEWd7ND7sI79AeYiGH1DnvDANBgkqhkiG9w0BAQsFADAa\nMRgwFgYDVQQDEw9IWS0wODI1OC4zMTc3OTcwHhcNMjYxMTEwMDUxNzQwWhcNMjcw\nNTEyMDUxNzQwWjAaMRgwFgYDVQQDEw9IWS0wODI1OC4zMTc3OTcwggEiMA0GCSqG\nSIb3DQEBAQUAA4IBDwAwggEKAoIBAQC0sIi4X6uxxeV11UWoWS9gjfURZKBIYF/d\n8zHIY...<1084 chars>
+ssl.versions = []
+ssl.acceptable_cas = []
+ssl.ja3s = ae4edc6faf64d08308082ad26be60767
+ssl.cert.issued = 20261110051740Z
+ssl.cert.expires = 20270512051740Z
+ssl.cert.fingerprint.sha256 = 70d593a46b8588e20b195b4052fb632cd23c395ce510edd5468f78e59ac423ab
+ssl.cert.fingerprint.sha1 = 374c9a47c0076b84e202332f44a2de29f9e8f1fb
+ssl.cert.serial = 23134181380491902895464421385384814524
+ssl.cert.expired = false
+ssl.cert.subject.CN = HY-08258.317797
+ssl.cert.sig_alg = sha256WithRSAEncryption
+ssl.cert.version = 2
+ssl.cert.extensions[0].data = 0\n\x06\x08+\x06\x01\x05\x05\x07\x03\x01
+ssl.cert.extensions[0].name = extendedKeyUsage
+ssl.cert.extensions[1].data = \x03\x02\x040
+ssl.cert.extensions[1].name = keyUsage
+ssl.cert.issuer.CN = HY-08258.317797
+ssl.cert.pubkey.type = rsa
+ssl.cert.pubkey.bits = 2048
+ssl.cipher.version = TLSv1.2
+ssl.cipher.bits = 256
+ssl.cipher.name = ECDHE-RSA-AES256-GCM-SHA384
+ssl.trust.revoked = false
+ssl.trust.browser = null
+ssl.handshake_states = ["before SSL initialization", "SSLv3/TLS write client hello", "SSLv3/TLS read server hello", "SSLv3/TLS read server certificate", "SSLv3/TLS read server key exchange", "SSLv3/TLS read server done", "SSLv3/TLS write client key exchange", "SSLv3/TLS write change cipher spec", "SSLv3/TLS write finished...<407 chars>
+ssl.alpn = []
+ssl.ocsp = {}
+version = 10.0.17763
+link = Ethernet or modem
+transport = tcp
+ip_str = 5.252.167.204
+asn = AS931
+
+===== RECORD 10 (1534 bytes) =====
+data = HTTP/1.0 407 Proxy Authentication Required
+Proxy-Authenticate: Basic realm="proxy"
+Connection: close
+Content-type: text/html; charset=utf-8
+
+<html><head><title>407 Proxy Authentication Required</title></head>
+<body><h2>407 Proxy Authentication Required</h2><h3>Access to requested resource disa...<401 chars>
+opts = {}
+port = 31337
+hostnames = []
+timestamp = 2026-11-27T01:00:01.789010
+domains = []
+location.area_code = null
+location.city = Casablanca
+location.country_code = MA
+location.country_name = Morocco
+location.latitude = 33.58831
+location.longitude = -7.61138
+location.region_code = 06
+org = Office National des Postes et Telecommunications ONPT (Maroc Telecom) / IAM - Office National des Postes et Telecommunications ONPT (Maroc Telecom) / IAM
+isp = Office National des Postes et Telecommunications ONPT (Maroc Telecom) / IAM - Office National des Postes et Telecommunications ONPT (Maroc Telecom) / IAM
+os = null
+hash = 179249877
+tags = ["proxy"]
+tcp.fp = t1_64_t45_10_MSTNW_df,id0
+tcp.raw = 4500003c0000400039068069a012fd20e66d0000020405ac0402080aa070e715282658b10103030a
+link = DSL
+transport = tcp
+ip = 1714797994
+_shodan.ptr = true
+_shodan.options = {}
+_shodan.module = https-simple-new
+_shodan.id = 2d81739f-6ea2-418a-b9c1-ea8cb433cb6d
+_shodan.crawler = 78039f81a0245caa8ab71c98182f0eff0ce52aab
+_shodan.region = eu
+product = 3Proxy http proxy
+ip_str = 102.53.189.170
+asn = AS36903

@@ -1,0 +1,14 @@
+b2_download_file_by_id
+data/
+!data/labels/
+exploration/vendor/
+exploration/sample/
+exploration/total_rows.txt
+*.parquet
+*.duckdb
+.env
+__pycache__/
+.venv/
+.superpowers/
+*.egg-info/
+.pytest_cache/
