@@ -66,3 +66,24 @@ def test_cached_names_applied_outside_naming_window(pilot_out, tmp_path):
     c = duckdb.connect(str(tmp_path / "b.duckdb"), read_only=True)
     assert len(f2.keys) == 0
     assert c.sql("select count(*) from accounts where llm_name is not null").fetchall() == [(2,)]
+
+
+def test_rule_sector_applied_without_llm(tmp_path):
+    import json as _json
+    import pyarrow as pa, pyarrow.parquet as pq
+    clue = _json.dumps([{"kind": "cert_domain", "value": "smalltown.edu", "strength": "strong", "field": "cn"},
+                        {"kind": "ntlm_domain", "value": "smalltown.edu", "strength": "strong", "field": "ntlm"}])
+    sig = _json.dumps({"exposure_class": {"value": "remote_access", "evidence": "rdp"}})
+    row = dict(file_id="t", host_id="5.5.5.5:3389/tcp", ip="5.5.5.5", port=3389, transport="tcp",
+               scan_ts="2026-11-27T00:00:00", country="US", city="X", asn="AS9", org="Smalltown College",
+               isp="Some ISP", vendor=None, product=None, version=None, os=None, device_class="remote_access",
+               fw_build_date=None, signals=sig, attribution_clues=clue, account_key="smalltown.edu", evidence="{}")
+    obs = tmp_path / "obs"
+    obs.mkdir()
+    pq.write_table(pa.Table.from_pylist([row]), obs / "o.parquet")
+    pq.write_table(pa.Table.from_pylist([{"file_id": "t", "reason": "infra", "count": 1, "sample_host_ids": []}]),
+                   tmp_path / "d.parquet")
+    db = tmp_path / "app.duckdb"
+    run_reduce(str(obs / "*.parquet"), str(tmp_path / "d.parquet"), FIX / "ref", db, llm=False)
+    c = duckdb.connect(str(db), read_only=True)
+    assert c.sql("select sector from accounts where account_key='smalltown.edu'").fetchall() == [("education",)]

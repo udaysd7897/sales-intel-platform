@@ -14,6 +14,7 @@ import duckdb
 import pandas as pd
 
 from salesintel.accounts.resolve import resolve_accounts
+from salesintel.accounts.sector import rule_sector
 from salesintel.accounts.score import FitEvidence, HostView, score_account, talking_points
 from salesintel.config import Config, load_config
 from salesintel.models import Signal
@@ -99,7 +100,7 @@ def run_reduce(obs_glob: str, drops_glob: str, ref_dir: Path, out_db: Path, llm:
     accounts = con.execute("select * from accounts").df()
     hosts = con.execute("select * from account_hosts").df()
 
-    sectors: dict[str, str] = {}
+    sectors: dict[str, str] = {k: s for k in accounts["account_key"] if (s := rule_sector(k))}
     names: dict[str, dict] = {}
     if llm:
         from salesintel.llm.ledger import Ledger
@@ -107,7 +108,7 @@ def run_reduce(obs_glob: str, drops_glob: str, ref_dir: Path, out_db: Path, llm:
         import anthropic
         store_con = duckdb.connect(str(llm_store or Path(out_db).parent / "llm_store.duckdb"))
         namer = AccountNamer(llm_client or anthropic.Anthropic(), Ledger(store_con), cfg)
-        prelim = pd.DataFrame(_score_all(accounts, hosts, {}, cfg))
+        prelim = pd.DataFrame(_score_all(accounts, hosts, sectors, cfg))
         order = _llm_order(prelim, sample_keys or [])[: int(cfg.scoring["llm"].get("max_accounts", 2500))]
         by_key = dict(tuple(hosts.groupby("account_key")))
         disp = dict(zip(accounts["account_key"], accounts["display_name"]))
