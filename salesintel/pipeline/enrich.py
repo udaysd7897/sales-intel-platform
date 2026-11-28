@@ -51,6 +51,8 @@ def _precondition_holds(cond: str, row: dict, ident: Identity) -> bool:
         lo, hi = (tuple(int(x) for x in v.split(".")) for v in cond.split(":", 1)[1].split("-"))
         m = APACHE_VER.search(_server(row))
         return bool(m) and lo <= tuple(int(x) for x in m.groups()) <= hi
+    if cond.startswith("server_matches:"):
+        return bool(re.search(cond.split(":", 1)[1], _server(row), re.I))
     if cond == "no_distro_backport":
         return not DISTRO_BUILD.search(_server(row))
     if cond.startswith("page_contains:"):

@@ -30,3 +30,20 @@ note = "CentOS Web Panel flaw, only when the page is CWP (Shodan matches plain A
 [rules."CVE-2020-11023"]
 require = "never"
 note = "jQuery client-side XSS: a web-hygiene issue, not a server compromise path"
+
+# ---- added from the top-50 agent audit, round 2 (2026-11-28) ----
+[rules."CVE-2019-0190"]
+require = "apache_version:2.4.37-2.4.37;no_distro_backport"
+note = "mod_ssl renegotiation loop only in Apache 2.4.37"
+
+[rules."CVE-2015-1635"]
+require = "server_matches:Microsoft-IIS/(7\\.5|8\\.0|8\\.5)\\b"
+note = "MS15-034 HTTP.sys: Windows 7/2008R2/8/2012/2012R2 (IIS 7.5-8.5), not IIS 10"
+
+[rules."CVE-2024-4577"]
+require = "server_matches:(win32|win64|microsoft-iis)"
+note = "PHP-CGI argument injection only on Windows"
+
+[rules."CVE-2021-23017"]
+require = "never"
+note = "nginx resolver bug needs the resolver directive: not verifiable passively"

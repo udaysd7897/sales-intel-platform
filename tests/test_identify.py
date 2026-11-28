@@ -67,3 +67,15 @@ def test_unknown_row_does_not_crash(ctx):
 
 def test_ipsec_vpn_is_edge(ctx, pilot_by_ip):
     assert ident(ctx, pilot_by_ip, "64.27.67.79").device_class == DeviceClass.EDGE_SECURITY
+
+
+def test_database_keyword_on_website_is_web(ctx):
+    recog, cfg = ctx
+    row = {"port": 443, "timestamp": "2026-11-27T00:00:00", "http": {"title": "MySQL backup portal", "server": "nginx"}}
+    assert identify(row, recog, cfg).device_class == DeviceClass.WEB
+
+
+def test_database_on_db_port_kept(ctx):
+    recog, cfg = ctx
+    row = {"port": 3306, "timestamp": "2026-11-27T00:00:00", "product": "MySQL", "data": "5.7.33"}
+    assert identify(row, recog, cfg).device_class == DeviceClass.DATABASE

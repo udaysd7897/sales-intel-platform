@@ -109,6 +109,10 @@ def identify(row: dict, recog, cfg: Config) -> Identity:
         device_class = DeviceClass(fav["device_class"])
     else:
         device_class = _device_class(haystack, row.get("port"), cfg)
+        protocol_only = (DeviceClass.DATABASE, DeviceClass.REMOTE_ACCESS)
+        if (device_class in protocol_only and http
+                and row.get("port") not in cfg.device_classes.get("ports", {}).get(device_class.value, [])):
+            device_class = DeviceClass.WEB   # a web page mentioning MySQL/VNC is not an exposed database/remote desktop
         if device_class == DeviceClass.UNKNOWN and http:
             device_class = DeviceClass.WEB
 

@@ -122,3 +122,22 @@ def test_musl_sshd_cve_never_scored(ctx):
 
 def test_cwp_cve_needs_cwp_page(ctx):
     assert _apache(ctx, "Apache/2.4.6 (CentOS)", cve="CVE-2026-109619").relevant is False
+
+
+def test_0190_only_apache_2437(ctx):
+    assert _apache(ctx, "Apache/2.4.41", cve="CVE-2019-0190").relevant is False
+    assert _apache(ctx, "Apache/2.4.37", cve="CVE-2019-0190").relevant is True
+
+
+def test_ms15_034_not_on_iis10(ctx):
+    assert _apache(ctx, "Microsoft-IIS/10.0", cve="CVE-2015-1635").relevant is False
+    assert _apache(ctx, "Microsoft-IIS/8.5", cve="CVE-2015-1635").relevant is True
+
+
+def test_php_cgi_needs_windows(ctx):
+    assert _apache(ctx, "Apache/2.4.58 (Unix) PHP/8.1.2", cve="CVE-2024-4577").relevant is False
+    assert _apache(ctx, "Apache/2.4.58 (Win64) PHP/8.1.2", cve="CVE-2024-4577").relevant is True
+
+
+def test_nginx_resolver_never(ctx):
+    assert _apache(ctx, "nginx/1.18.0", cve="CVE-2021-23017").relevant is False
