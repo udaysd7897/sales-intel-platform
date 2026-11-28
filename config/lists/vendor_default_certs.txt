@@ -1,0 +1,13 @@
+# substrings of cert subject O/CN that mean a vendor factory/default cert
+fortinet
+draytek
+192.168.168.168
+sonicwall
+cvuunit
+ivu
+localhost
+synology
+qnap
+hikvision
+dahua
+ubiquiti

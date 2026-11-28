@@ -1,0 +1,13 @@
+# regexes, case-insensitive; matched against org, isp, hostnames
+\bb2c\b
+dynamic
+\bdyn\b
+\bdsl\b
+adsl
+\bcable\b
+\bpool\b
+abo\.wanadoo
+home
+broadband
+residential
+\bftt[xh]\b

@@ -105,7 +105,7 @@ Scores are recomputed by joining stored observations with today's reference snap
 - Truncate HTML to the title plus ~4 KB.
 - Keep `tcp.fp`, headers, certificate fields, `ntlm`, `netbios`, `snmp`, `opts` and `vulns` (top fields only).
 
-**② Filter noise.** The order is fixed, and each drop records a reason.
+**② Filter noise.** The order is fixed, and each drop records a reason. *(Amended 2026-11-28 in planning: the honeypot check runs before the infra check, so honeypots hosted on clouds are counted as honeypots.)*
 1. Sanctioned country.
 2. Infra provider: the ASN/org is on the infra list (CDN, hyperscaler, big SaaS such as Exchange Online, Umbrella, iCloud) **and** there is no customer-owned attribution clue (customer cert O/CN domain, NTLM domain). Customer workloads on a cloud with their own cert are kept.
 3. Honeypot or decoy, any of:
@@ -184,7 +184,7 @@ Scores are recomputed by joining stored observations with today's reference snap
 
 | Category | Cap | Starting contributions |
 |---|---|---|
-| Exploitable | 35 | relevant ransomware KEV 35; relevant KEV 25; relevant EPSS ≥ 0.5: 15 |
+| Exploitable | 35 | relevant ransomware KEV 35; relevant KEV 25; relevant EPSS ≥ 0.5: 15; *kev_family* 10 (a product family with KEV history whose version is unknown; amended in planning) |
 | Exposure | 25 | OT/building/ICS 25; edge admin/VPN login 20; remote desktop (NLA off +5) 20; database/broker 20; CCTV 15; collaboration server 10 |
 | Staleness | 15 | EOL OS/software 15; firmware > 3 y 10; > 1.5 y 5 |
 | Neglect | 15 | factory/self-signed cert 5; expired cert 5; clock skew > 15 min 5; default page 5 |

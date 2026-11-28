@@ -1,0 +1,12 @@
+# substrings of product/title/data that mean a consumer device
+hue
+spotify connect
+gameconsole
+playstation
+xbox
+chromecast
+roku
+sonos
+satisfactory
+minecraft
+light bulb

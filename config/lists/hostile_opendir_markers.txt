@@ -1,0 +1,11 @@
+# filenames in open directories that indicate offensive tooling
+run_cmd
+waf_bisect
+webconfig
+webshell
+shell.asp
+cmd.asp
+exploit
+payload
+mimikatz
+beacon
