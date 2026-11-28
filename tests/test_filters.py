@@ -1,0 +1,56 @@
+from pathlib import Path
+
+import pytest
+
+from salesintel.config import load_config
+from salesintel.io import slim
+from salesintel.models import DropReason
+from salesintel.pipeline.filters import classify_noise
+from salesintel.pipeline.identify import identify
+from salesintel.reference.recog import RecogDB
+
+XML = Path(__file__).parent / "fixtures" / "ref" / "recog" / "xml"
+
+
+@pytest.fixture(scope="module")
+def ctx():
+    return RecogDB.load(XML), load_config()
+
+
+def drop(ctx, pilot_by_ip, ip, has_customer_clue):
+    recog, cfg = ctx
+    row = slim(pilot_by_ip[ip])
+    return classify_noise(row, identify(row, recog, cfg), cfg, has_customer_clue)
+
+
+CASES = [
+    ("1.0.0.1", False, DropReason.INFRA),
+    ("212.92.83.73", False, DropReason.CONSUMER),
+    ("90.39.144.183", False, DropReason.CONSUMER),
+    ("2.181.48.4", False, DropReason.SANCTIONED),
+    ("85.221.196.190", False, DropReason.RESIDENTIAL),
+    ("139.9.44.223", False, DropReason.HONEYPOT),
+    ("3.11.68.121", False, DropReason.HONEYPOT),
+    ("192.236.187.90", False, DropReason.HOSTILE),
+    ("186.86.124.125", False, None),   # business device overrides residential-looking line
+    ("208.68.191.7", True, None),
+    ("162.44.60.14", True, None),
+]
+
+
+@pytest.mark.parametrize("ip,clue,expected", CASES)
+def test_pilot_scenarios(ctx, pilot_by_ip, ip, clue, expected):
+    assert drop(ctx, pilot_by_ip, ip, clue) == expected
+
+
+def test_isp_contradiction_not_honeypot(ctx, pilot_by_ip):
+    # Shodan says Linksys, Recog says OpenSSH, but on an ISP (RailTel), not a cloud: Shodan is just wrong.
+    assert drop(ctx, pilot_by_ip, "36.255.14.35", False) != DropReason.HONEYPOT
+
+
+def test_honeypot_tag(ctx, pilot_by_ip):
+    assert drop(ctx, pilot_by_ip, "60.205.134.118", False) == DropReason.HONEYPOT
+
+
+def test_customer_clue_keeps_cloud_workload(ctx, pilot_by_ip):
+    assert drop(ctx, pilot_by_ip, "1.0.0.1", True) is None
