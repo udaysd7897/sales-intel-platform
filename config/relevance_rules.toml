@@ -1,0 +1,18 @@
+# CVE -> precondition that must hold on the observed host, else the CVE is suppressed.
+# Conditions: h2_offered | html_contains:<text> | os_not:<text> | service_is:ssh
+# CVEs listed here are exempt from the generic KEV product-mismatch rule.
+[rules."CVE-2023-44487"]
+require = "h2_offered"
+note = "HTTP/2 Rapid Reset only matters if HTTP/2 is offered (ssl.alpn has h2)"
+
+[rules."CVE-2024-9264"]
+require = "html_contains:sqlExpressions"
+note = "Grafana SQL Expressions RCE needs the sqlExpressions feature toggle"
+
+[rules."CVE-2026-123158"]
+require = "os_not:centos"
+note = "sshd bug only with musl libc without PAM; CentOS is glibc+PAM"
+
+[rules."CVE-2023-48795"]
+require = "service_is:ssh"
+note = "Terrapin only applies to SSH services"
