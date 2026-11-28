@@ -68,3 +68,11 @@ def test_streamlit_app_renders_without_exceptions(pilot_out, tmp_path, monkeypat
     at = AppTest.from_file(str(Path(__file__).parents[1] / "app" / "streamlit_app.py"), default_timeout=60).run()
     assert not at.exception
     assert any("Exposure-led" in t.value for t in at.title)
+
+
+def test_app_db_is_compact(con):
+    tables = {r[0] for r in con.execute("show tables").fetchall()}
+    assert tables == {"accounts", "account_scores", "account_hosts", "unattributed_hosts", "funnel", "metrics",
+                      "llm_ledger", "llm_cache"}
+    assert "signals" not in set(con.execute("select * from account_hosts limit 0").df().columns)
+    assert con.execute("select count(*) from account_scores where need = 0").fetchall() == [(0,)]

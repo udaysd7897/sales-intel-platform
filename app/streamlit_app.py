@@ -92,7 +92,7 @@ with tab_detail:
         if h.empty:
             empty("No hosts with risk signals.")
         else:
-            st.dataframe(h.drop(columns=["signals", "evidence"]), use_container_width=True, hide_index=True)
+            st.dataframe(h.drop(columns=["signals", "evidence"], errors="ignore"), use_container_width=True, hide_index=True)
         st.markdown("**Attribution evidence**")
         st.json(d["clues"])
 

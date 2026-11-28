@@ -52,6 +52,9 @@ business_device = 0.2
 attributed_domain = 0.2
 priority_sector = 0.1
 cap = 1.0
+# SMB/mid-market focus (spec §11b): very large internet footprints are enterprises/universities/telcos
+large_footprint_hosts = 100
+large_footprint_penalty = 0.5
 
 [thresholds]
 clock_skew_minutes = 15
@@ -67,6 +70,8 @@ budget_usd = 20.0
 price_in_per_mtok = 4.00
 price_out_per_mtok = 20.00
 max_tokens = 2048
+max_accounts = 2500   # name at most this many accounts per run (top by rank first)
+concurrency = 8
 
 [sectors]
 priority = ["healthcare", "government", "education", "finance", "manufacturing", "legal"]

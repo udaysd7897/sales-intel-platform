@@ -187,9 +187,15 @@ def run_map(path: Path, out_dir: Path, ref_dir: Path, workers: int | None = None
             buf = []
 
     workers = workers or os.cpu_count() or 1
-    ctx = mp.get_context("spawn")
-    with ctx.Pool(workers, initializer=_init_worker, initargs=(str(ref_dir), file_id)) as pool:
-        for n, malformed, obs, d, smp in pool.imap_unordered(_process_batch, _batches(path, chunk_lines, limit)):
+    if workers == 1:   # inline: no pool (tests, small files)
+        _init_worker(str(ref_dir), file_id)
+        results = map(_process_batch, _batches(path, chunk_lines, limit))
+        pool = None
+    else:
+        pool = mp.get_context("spawn").Pool(workers, initializer=_init_worker, initargs=(str(ref_dir), file_id))
+        results = pool.imap_unordered(_process_batch, _batches(path, chunk_lines, limit))
+    try:
+        for n, malformed, obs, d, smp in results:
             stats.rows += n
             stats.malformed += malformed
             stats.kept += len(obs)
@@ -202,6 +208,10 @@ def run_map(path: Path, out_dir: Path, ref_dir: Path, workers: int | None = None
             if progress and stats.rows % 1_000_000 < chunk_lines:
                 el = time.time() - t0
                 print(f"{stats.rows:,} rows  {stats.rows / el:,.0f} rows/s  kept {stats.kept:,}", flush=True)
+    finally:
+        if pool:
+            pool.close()
+            pool.join()
     flush()
     stats.drops = dict(drops)
     pq.write_table(pa.Table.from_pylist(

@@ -50,6 +50,7 @@ def _fit_evidence(key: str, rows: pd.DataFrame, sector: str | None, cfg: Config)
         business_device=bool(set(rows["device_class"]) & BUSINESS_DEVICE),
         attributed_domain="." in key and " " not in key,
         priority_sector=bool(sector) and sector in cfg.scoring["sectors"]["priority"],
+        large_footprint=len(rows) > cfg.scoring["fit"]["large_footprint_hosts"],
     )
 
 
@@ -87,9 +88,11 @@ def run_reduce(obs_glob: str, drops_glob: str, ref_dir: Path, out_db: Path, llm:
                llm_client=None, sample_keys: list[str] | None = None, cfg: Config | None = None) -> None:
     cfg = cfg or load_config()
     out_db = Path(out_db)
-    if out_db.exists():
-        out_db.unlink()
-    con = duckdb.connect(str(out_db))
+    work_db = out_db.with_suffix(".work.duckdb")
+    for p in (out_db, work_db):
+        if p.exists():
+            p.unlink()
+    con = duckdb.connect(str(work_db))
     resolve_accounts(con, obs_glob)
     accounts = con.execute("select * from accounts").df()
     hosts = con.execute("select * from account_hosts").df()
@@ -102,16 +105,19 @@ def run_reduce(obs_glob: str, drops_glob: str, ref_dir: Path, out_db: Path, llm:
         import anthropic
         namer = AccountNamer(llm_client or anthropic.Anthropic(), Ledger(con), cfg)
         prelim = pd.DataFrame(_score_all(accounts, hosts, {}, cfg))
-        order = _llm_order(accounts, hosts, prelim, sample_keys or [])
+        order = _llm_order(prelim, sample_keys or [])[: int(cfg.scoring["llm"].get("max_accounts", 2500))]
         by_key = dict(tuple(hosts.groupby("account_key")))
         disp = dict(zip(accounts["account_key"], accounts["display_name"]))
-        for key in order:
-            g = namer.name(key, _llm_evidence(key, disp[key], by_key[key]))
-            if g is None and namer.ledger.spent_usd() >= namer.budget * 0.999:
-                break
-            if g:
-                sectors[key] = g.sector
-                names[key] = g.model_dump()
+
+        def _one(key):
+            return key, namer.name(key, _llm_evidence(key, disp[key], by_key[key]))
+
+        from concurrent.futures import ThreadPoolExecutor
+        with ThreadPoolExecutor(int(cfg.scoring["llm"].get("concurrency", 8))) as ex:
+            for key, g in ex.map(_one, order):
+                if g:
+                    sectors[key] = g.sector
+                    names[key] = g.model_dump()
     else:
         from salesintel.llm.ledger import Ledger
         Ledger(con)
@@ -136,21 +142,34 @@ def run_reduce(obs_glob: str, drops_glob: str, ref_dir: Path, out_db: Path, llm:
     _unattributed_scores(con, cfg)
     _funnel(con, drops_glob)
     con.execute("create table if not exists metrics(name varchar, value double, detail varchar)")
-    con.execute("drop table if exists obs")
+    _export_compact(con, out_db)
     con.close()
+    work_db.unlink()
 
 
-def _llm_order(accounts, hosts, prelim, sample_keys) -> list[str]:
-    weak_text = set()
-    for r in hosts.itertuples():
-        if '"html_text"' in (r.attribution_clues or "") or '"netbios"' in (r.attribution_clues or ""):
-            weak_text.add(r.account_key)
-    conf = dict(zip(accounts["account_key"], accounts["attribution_confidence"]))
-    ranked = prelim.sort_values("rank_score", ascending=False)
-    ranked = ranked[ranked["need"] > 0]["account_key"].tolist()
-    first = [k for k in sample_keys if k in conf]
-    second = [k for k in ranked if conf.get(k) in ("low", "medium") and k in weak_text]
-    return list(dict.fromkeys(first + second + ranked))
+UNATTRIBUTED_MAX = 50_000
+
+
+def _export_compact(con, out_db: Path) -> None:
+    """Copy only what the app reads into a fresh file (DuckDB never shrinks a file after drops)."""
+    con.execute(f"attach '{out_db}' as appout")
+    keep = "(select account_key from account_scores where need > 0)"
+    con.execute(f"create table appout.account_scores as select * from account_scores where need > 0")
+    con.execute(f"create table appout.accounts as select * from accounts where account_key in {keep}")
+    con.execute(f"create table appout.account_hosts as select * exclude (signals) from account_hosts "
+                f"where account_key in {keep}")
+    con.execute(f"create table appout.unattributed_hosts as select * from unattributed_hosts "
+                f"order by need desc limit {UNATTRIBUTED_MAX}")
+    for t in ("funnel", "metrics", "llm_ledger", "llm_cache"):
+        con.execute(f"create table appout.{t} as select * from {t}")
+    con.execute("detach appout")
+
+
+def _llm_order(prelim, sample_keys) -> list[str]:
+    """Measurement sample first, then accounts by preliminary rank (only accounts with need > 0)."""
+    ranked = prelim[prelim["need"] > 0].sort_values(["rank_score", "need"], ascending=False)["account_key"].tolist()
+    known = set(prelim["account_key"])
+    return list(dict.fromkeys([k for k in sample_keys if k in known] + ranked))
 
 
 def _unattributed_scores(con, cfg: Config) -> None:

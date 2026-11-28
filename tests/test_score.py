@@ -84,3 +84,15 @@ def test_talking_points_top3():
                              tls_legacy=True)], FIT_NEWARK, CFG)
     tps = talking_points(sc)
     assert len(tps) == 3 and "ransomware" in tps[0].lower()
+
+
+def test_large_footprint_penalised():
+    fit = FitEvidence(own_asn=False, org_ne_isp=True, ov_ev_cert=False, business_device=True,
+                      attributed_domain=True, priority_sector=False, large_footprint=True)
+    sc = score_account([host(1, "collaboration", exposure_class="collaboration")], fit, CFG)
+    assert sc.fit == 0.05
+
+
+def test_fit_never_negative():
+    fit = FitEvidence(False, False, False, False, False, False, large_footprint=True)
+    assert score_account([host(1, "web")], fit, CFG).fit == 0

@@ -37,7 +37,7 @@ def test_golden_pilot_rows(ctx, pilot_rows, g):
 
 
 def test_run_map_on_fixture(tmp_path):
-    stats = run_map(FIX / "pilot100.jsonl", tmp_path, FIX / "ref", workers=2, chunk_lines=17, file_id="pilot")
+    stats = run_map(FIX / "pilot100.jsonl", tmp_path, FIX / "ref", workers=1, chunk_lines=17, file_id="pilot")
     assert stats.rows == 100
     assert stats.kept + sum(stats.drops.values()) + stats.malformed == 100
     n = duckdb.sql(f"select count(*) from read_parquet('{tmp_path}/observations/pilot/*.parquet')").fetchall()[0][0]
@@ -63,3 +63,14 @@ def test_malformed_lines_counted(tmp_path):
     stats = run_map(p, tmp_path / "out", FIX / "ref", workers=1, file_id="bad")
     assert stats.malformed == 1 and stats.rows == 2
     assert stats.drops.get("malformed") == 1  # parsed but no IP
+
+
+def test_run_map_cli_parallel(tmp_path):
+    """The multi-process path, run as production runs it: a separate process via the CLI."""
+    import subprocess, sys
+    out = subprocess.run([sys.executable, "-m", "salesintel.pipeline.map_run", "--input", str(FIX / "pilot100.jsonl"),
+                          "--out", str(tmp_path), "--ref", str(FIX / "ref"), "--workers", "2", "--file-id", "pilot"],
+                         capture_output=True, text=True, timeout=120)
+    assert out.returncode == 0, out.stderr
+    stats = json.loads(out.stdout[out.stdout.index("{"):])
+    assert stats["rows"] == 100 and stats["kept"] + sum(stats["drops"].values()) == 100

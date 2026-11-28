@@ -24,6 +24,7 @@ class FitEvidence:
     business_device: bool
     attributed_domain: bool
     priority_sector: bool
+    large_footprint: bool = False
 
 
 def _val(h: HostView, name: str):
@@ -127,7 +128,9 @@ def score_account(hosts: list[HostView], fit_evidence: FitEvidence, cfg: Config,
         ("ov_ev_cert", fit_evidence.ov_ev_cert), ("business_device", fit_evidence.business_device),
         ("attributed_domain", fit_evidence.attributed_domain), ("priority_sector", fit_evidence.priority_sector),
     ) if on))
-    fit = round(fit, 4)
+    if fit_evidence.large_footprint:
+        fit -= f["large_footprint_penalty"]
+    fit = round(max(0.0, fit), 4)
     return AccountScore(account_key=account_key, need=need, fit=fit, rank_score=round(need * fit, 2),
                         confidence=confidence, reasons=tuple(reasons))
 
