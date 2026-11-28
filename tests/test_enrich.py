@@ -82,3 +82,43 @@ def test_enrich_cache_hits(ctx):
     enr.enrich({"port": 1}, ident, SCAN)
     enr.enrich({"port": 2}, ident, SCAN)
     assert enr.eol_cache_info().hits >= 1
+
+
+def _apache(ctx, server, cve="CVE-2021-40438"):
+    _, _, enr = ctx
+    row = {"port": 80, "http": {"server": server, "headers": {"server": server}},
+           "vulns": {cve: {"epss": 0.99, "kev": True}}}
+    ident = Identity("apache", "HTTPD", None, None, DeviceClass.WEB)
+    return finding(enr.enrich(row, ident, SCAN), cve)
+
+
+def test_40438_not_on_apache_22(ctx):
+    assert _apache(ctx, "Apache/2.2.15 (CentOS)").relevant is False
+
+
+def test_40438_not_on_distro_backport(ctx):
+    assert _apache(ctx, "Apache/2.4.37 (Rocky Linux)").relevant is False
+    assert _apache(ctx, "Apache/2.4.41 (Ubuntu)").relevant is False
+
+
+def test_40438_applies_to_unpatched_vanilla(ctx):
+    assert _apache(ctx, "Apache/2.4.43 (Win64) OpenSSL/1.1.1g").relevant is True
+
+
+def test_40438_not_after_fix(ctx):
+    assert _apache(ctx, "Apache/2.4.49 (Win64)").relevant is False
+
+
+def test_jquery_client_side_cve_never_scored(ctx):
+    assert _apache(ctx, "nginx", cve="CVE-2020-11023").relevant is False
+
+
+def test_musl_sshd_cve_never_scored(ctx):
+    _, _, enr = ctx
+    row = {"port": 22, "data": "SSH-2.0-OpenSSH_9.2p1 Debian-2", "vulns": {"CVE-2026-123158": {"epss": 0.9, "kev": True}}}
+    ident = Identity("openbsd", "OpenSSH", "9.2p1", "Debian", DeviceClass.UNKNOWN)
+    assert finding(enr.enrich(row, ident, SCAN), "CVE-2026-123158").relevant is False
+
+
+def test_cwp_cve_needs_cwp_page(ctx):
+    assert _apache(ctx, "Apache/2.4.6 (CentOS)", cve="CVE-2026-109619").relevant is False

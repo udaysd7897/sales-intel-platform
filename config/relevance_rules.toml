@@ -9,10 +9,24 @@ note = "HTTP/2 Rapid Reset only matters if HTTP/2 is offered (ssl.alpn has h2)"
 require = "html_contains:sqlExpressions"
 note = "Grafana SQL Expressions RCE needs the sqlExpressions feature toggle"
 
-[rules."CVE-2026-123158"]
-require = "os_not:centos"
-note = "sshd bug only with musl libc without PAM; CentOS is glibc+PAM"
 
 [rules."CVE-2023-48795"]
 require = "service_is:ssh"
 note = "Terrapin only applies to SSH services"
+
+# ---- added from the top-50 agent audit (2026-11-28) ----
+[rules."CVE-2021-40438"]
+require = "apache_version:2.4.7-2.4.48;no_distro_backport"
+note = "mod_proxy SSRF: only vanilla Apache 2.4.7-2.4.48; Shodan attaches it to 2.2.x and distro builds that ship backported fixes"
+
+[rules."CVE-2026-123158"]
+require = "never"
+note = "needs musl libc without PAM: cannot be verified passively; matched across OpenSSH 4.5-10.6"
+
+[rules."CVE-2026-109619"]
+require = "page_contains:centos web panel"
+note = "CentOS Web Panel flaw, only when the page is CWP (Shodan matches plain Apache on CentOS)"
+
+[rules."CVE-2020-11023"]
+require = "never"
+note = "jQuery client-side XSS: a web-hygiene issue, not a server compromise path"

@@ -32,7 +32,31 @@ def _service_is_ssh(row: dict) -> bool:
         or (row.get("data") or "").startswith("SSH-")
 
 
+APACHE_VER = re.compile(r"Apache/(\d+)\.(\d+)\.(\d+)")
+DISTRO_BUILD = re.compile(r"\((Red Hat|CentOS|Rocky|AlmaLinux|Ubuntu|Debian|SUSE|Oracle|Amazon|Fedora|Raspbian)",
+                          re.I)
+
+
+def _server(row: dict) -> str:
+    http = row.get("http") or {}
+    return http.get("server") or (http.get("headers") or {}).get("server") or ""
+
+
 def _precondition_holds(cond: str, row: dict, ident: Identity) -> bool:
+    if ";" in cond:
+        return all(_precondition_holds(c.strip(), row, ident) for c in cond.split(";"))
+    if cond == "never":
+        return False
+    if cond.startswith("apache_version:"):
+        lo, hi = (tuple(int(x) for x in v.split(".")) for v in cond.split(":", 1)[1].split("-"))
+        m = APACHE_VER.search(_server(row))
+        return bool(m) and lo <= tuple(int(x) for x in m.groups()) <= hi
+    if cond == "no_distro_backport":
+        return not DISTRO_BUILD.search(_server(row))
+    if cond.startswith("page_contains:"):
+        http = row.get("http") or {}
+        hay = f"{http.get('title') or ''} {http.get('html') or ''}".lower()
+        return cond.split(":", 1)[1].lower() in hay
     if cond == "h2_offered":
         return "h2" in ((row.get("ssl") or {}).get("alpn") or [])
     if cond.startswith("html_contains:"):
