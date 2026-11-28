@@ -90,3 +90,14 @@ dahuaddns.com
 live.com
 aws-border.com
 nazwa.pl
+# found by LLM naming (2026-11-28): dynamic DNS / self-host / vendor domains
+dyndns.tv
+us.to
+selfhost.co
+selfhost.eu
+barracuda.com
+dynu.net
+freedns.afraid.org
+mooo.com
+ddnss.de
+myqnapcloud.com

@@ -39,7 +39,8 @@ def _clue_list(js: str) -> list[dict]:
         return []
 
 
-def _fit_evidence(key: str, rows: pd.DataFrame, sector: str | None, cfg: Config) -> FitEvidence:
+def _fit_evidence(key: str, rows: pd.DataFrame, sector: str | None, cfg: Config,
+                  not_business: bool = False) -> FitEvidence:
     kinds = Counter()
     for js in rows["attribution_clues"]:
         for c in _clue_list(js):
@@ -53,6 +54,7 @@ def _fit_evidence(key: str, rows: pd.DataFrame, sector: str | None, cfg: Config)
         priority_sector=bool(sector) and sector in cfg.scoring["sectors"]["priority"],
         large_footprint=len(rows) > cfg.scoring["fit"]["large_footprint_hosts"],
         provider_sector=bool(sector) and sector in cfg.scoring["fit"].get("provider_sectors", []),
+        not_business=not_business,
     )
 
 
@@ -71,13 +73,15 @@ def _llm_evidence(key: str, display: str, rows: pd.DataFrame) -> dict:
             "org": mode(rows["org"]), "products": sorted({p for p in rows["product"].dropna()})[:5]}
 
 
-def _score_all(accounts: pd.DataFrame, hosts: pd.DataFrame, sectors: dict, cfg: Config) -> list[dict]:
+def _score_all(accounts: pd.DataFrame, hosts: pd.DataFrame, sectors: dict, cfg: Config,
+               not_business: set | None = None) -> list[dict]:
     out = []
     by_key = dict(tuple(hosts.groupby("account_key")))
     for a in accounts.itertuples():
         rows = by_key[a.account_key]
         hv = [HostView(r.host_id, r.device_class, _signals(r.signals)) for r in rows.itertuples()]
-        sc = score_account(hv, _fit_evidence(a.account_key, rows, sectors.get(a.account_key), cfg), cfg,
+        nb = a.account_key in (not_business or set())
+        sc = score_account(hv, _fit_evidence(a.account_key, rows, sectors.get(a.account_key), cfg, nb), cfg,
                            account_key=a.account_key, confidence=a.attribution_confidence)
         out.append({"account_key": a.account_key, "need": sc.need, "fit": sc.fit, "rank_score": sc.rank_score,
                     "confidence": sc.confidence,
@@ -137,7 +141,8 @@ def run_reduce(obs_glob: str, drops_glob: str, ref_dir: Path, out_db: Path, llm:
         from salesintel.llm.ledger import Ledger
         Ledger(con)
 
-    scores = pd.DataFrame(_score_all(accounts, hosts, sectors, cfg),
+    not_biz = {k for k, g in names.items() if g.get("is_business") is False}
+    scores = pd.DataFrame(_score_all(accounts, hosts, sectors, cfg, not_biz),
                           columns=["account_key", "need", "fit", "rank_score", "confidence", "reasons_json",
                                    "talking_points_json"])
     geo = hosts.groupby("account_key").agg(

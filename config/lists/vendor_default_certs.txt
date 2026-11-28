@@ -11,3 +11,7 @@ qnap
 hikvision
 dahua
 ubiquiti
+internet widgits
+barracuda
+default company
+some-state

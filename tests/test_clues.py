@@ -85,3 +85,10 @@ def test_vendor_default_and_ddns_domains_not_clues():
         row = {"ip_str": "9.9.9.9", "asn": "AS1", "org": "x", "isp": "y",
                "ssl": {"cert": {"subject": {"CN": cn}, "issuer": {"CN": "ca", "O": "Some CA"}}}}
         assert not [c for c in extract_clues(row, load_config()) if c.kind == "cert_domain"], cn
+
+
+def test_openssl_placeholder_org_not_a_clue():
+    row = {"ip_str": "9.9.9.9", "asn": "AS1", "org": "x", "isp": "y",
+           "ssl": {"cert": {"subject": {"O": "Internet Widgits Pty Ltd", "CN": "box.selfhost.co"},
+                            "issuer": {"CN": "ca", "O": "Some CA"}}}}
+    assert not [c for c in extract_clues(row, load_config()) if c.kind in ("cert_org", "cert_domain")]

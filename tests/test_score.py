@@ -106,3 +106,8 @@ def test_provider_sector_penalised():
 
 def test_footprint_threshold_is_30_hosts():
     assert CFG.scoring["fit"]["large_footprint_hosts"] == 30
+
+
+def test_llm_not_business_zero_fit():
+    fit = FitEvidence(True, True, True, True, True, True, not_business=True)
+    assert score_account([host(1, "web")], fit, CFG).fit == 0
