@@ -1,0 +1,68 @@
+# Identified product/OS text (regex, case-insensitive) -> endoflife.date slug [+ fixed cycle].
+# Without "cycle", the cycle is the longest releaseCycle that is a dotted prefix of the version.
+[[map]]
+match = 'windows server 2008 r2'
+slug = "windows-server"
+cycle = "2008-r2-sp1"
+
+[[map]]
+match = 'windows server 2012 r2'
+slug = "windows-server"
+cycle = "2012-r2"
+
+[[map]]
+match = 'windows server 2016'
+slug = "windows-server"
+cycle = "2016"
+
+[[map]]
+match = 'centos'
+slug = "centos"
+
+[[map]]
+match = 'grafana'
+slug = "grafana"
+
+[[map]]
+match = '^(apache|httpd|apache httpd|apache http server)$'
+slug = "apache-http-server"
+
+[[map]]
+match = '^nginx$'
+slug = "nginx"
+
+[[map]]
+match = '^php$'
+slug = "php"
+
+[[map]]
+match = 'fortios'
+slug = "fortios"
+
+[[map]]
+match = 'sharepoint'
+slug = "sharepoint"
+
+[[map]]
+match = 'mariadb'
+slug = "mariadb"
+
+[[map]]
+match = 'rabbitmq'
+slug = "rabbitmq"
+
+[[map]]
+match = 'tomcat'
+slug = "tomcat"
+
+[[map]]
+match = 'debian'
+slug = "debian"
+
+[[map]]
+match = 'ubuntu'
+slug = "ubuntu"
+
+[[map]]
+match = 'freebsd'
+slug = "freebsd"
