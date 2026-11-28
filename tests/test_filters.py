@@ -5,6 +5,7 @@ import pytest
 from salesintel.config import load_config
 from salesintel.io import slim
 from salesintel.models import DropReason
+from salesintel.pipeline.clues import extract_clues, has_customer_clue
 from salesintel.pipeline.filters import classify_noise
 from salesintel.pipeline.identify import identify
 from salesintel.reference.recog import RecogDB
@@ -17,10 +18,12 @@ def ctx():
     return RecogDB.load(XML), load_config()
 
 
-def drop(ctx, pilot_by_ip, ip, has_customer_clue):
+def drop(ctx, pilot_by_ip, ip, clue=None):
     recog, cfg = ctx
     row = slim(pilot_by_ip[ip])
-    return classify_noise(row, identify(row, recog, cfg), cfg, has_customer_clue)
+    if clue is None:
+        clue = has_customer_clue(extract_clues(row, cfg))
+    return classify_noise(row, identify(row, recog, cfg), cfg, clue)
 
 
 CASES = [
@@ -38,9 +41,9 @@ CASES = [
 ]
 
 
-@pytest.mark.parametrize("ip,clue,expected", CASES)
-def test_pilot_scenarios(ctx, pilot_by_ip, ip, clue, expected):
-    assert drop(ctx, pilot_by_ip, ip, clue) == expected
+@pytest.mark.parametrize("ip,_clue,expected", CASES)
+def test_pilot_scenarios(ctx, pilot_by_ip, ip, _clue, expected):
+    assert drop(ctx, pilot_by_ip, ip) == expected
 
 
 def test_isp_contradiction_not_honeypot(ctx, pilot_by_ip):

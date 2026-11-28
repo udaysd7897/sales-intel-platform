@@ -1,0 +1,23 @@
+# registrable domains of providers; reverse DNS on these is never a customer clue
+amazonaws.com
+googleusercontent.com
+hwclouds-dns.com
+your-server.de
+cloudflare.com
+akamaitechnologies.com
+linode.com
+linodeusercontent.com
+ip.linodeusercontent.com
+digitalocean.com
+ovh.net
+aliyun.com
+alibabacloud.com
+tencentcloud.com
+azure.com
+cloudapp.net
+contaboserver.net
+vultr.com
+hetzner.com
+ionos.com
+one.one
+1e100.net
