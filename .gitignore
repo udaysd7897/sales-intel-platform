@@ -1,6 +1,5 @@
 b2_download_file_by_id
-data/
-!data/labels/
+data/*
 exploration/vendor/
 exploration/sample/
 exploration/total_rows.txt
@@ -12,3 +11,6 @@ __pycache__/
 .superpowers/
 *.egg-info/
 .pytest_cache/
+!data/labels/
+data/labels/*
+!data/labels/labels.csv
