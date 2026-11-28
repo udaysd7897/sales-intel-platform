@@ -1,0 +1,88 @@
+from pathlib import Path
+
+import pytest
+
+from salesintel.config import load_config
+from salesintel.io import slim
+from salesintel.pipeline.enrich import Enricher
+from salesintel.pipeline.identify import identify, scan_date
+from salesintel.pipeline.signals import row_signals
+from salesintel.reference.snapshot import ReferenceSnapshot
+
+REF = Path(__file__).parent / "fixtures" / "ref"
+
+
+@pytest.fixture(scope="module")
+def ctx():
+    cfg = load_config()
+    ref = ReferenceSnapshot.load(REF, cfg)
+    return ref, cfg, Enricher(ref, cfg)
+
+
+def sig(ctx, pilot_by_ip, ip):
+    ref, cfg, enr = ctx
+    row = slim(pilot_by_ip[ip])
+    ident = identify(row, ref.recog, cfg)
+    return row_signals(row, ident, enr.enrich(row, ident, scan_date(row)), cfg)
+
+
+def test_ivu_clock_skew(ctx, pilot_by_ip):
+    assert 55 <= sig(ctx, pilot_by_ip, "63.231.92.59")["clock_skew_minutes"].value <= 57
+
+
+def test_fortigate_clock_skew(ctx, pilot_by_ip):
+    assert 24 <= sig(ctx, pilot_by_ip, "186.86.124.125")["clock_skew_minutes"].value <= 26
+
+
+def test_iqvia_cert_expiring(ctx, pilot_by_ip):
+    assert sig(ctx, pilot_by_ip, "162.44.60.14")["cert_days_to_expiry"].value == 27
+
+
+def test_iqvia_internal_ip_leak(ctx, pilot_by_ip):
+    s = sig(ctx, pilot_by_ip, "162.44.60.14")["internal_ip_leak"]
+    assert s.value is True and "172.22.96.27" in s.evidence
+
+
+def test_newark_signals(ctx, pilot_by_ip):
+    s = sig(ctx, pilot_by_ip, "208.68.191.7")
+    assert s["ransomware_kev"].value is True
+    assert s["eol"].value is True
+    assert s["uptime_days"].value == 149
+    assert "CVE-2019-0604" in s["ransomware_kev"].evidence
+
+
+def test_ivu_factory_cert(ctx, pilot_by_ip):
+    assert sig(ctx, pilot_by_ip, "63.231.92.59")["cert_factory_or_self_signed"].value is True
+
+
+def test_tls_legacy_ignores_minus_prefixed(ctx, pilot_by_ip):
+    s = sig(ctx, pilot_by_ip, "210.61.15.29")["tls_legacy"]
+    assert s.value is True and "SSLv3" not in s.evidence
+
+
+def test_rdp_nla_off(ctx, pilot_by_ip):
+    assert sig(ctx, pilot_by_ip, "5.252.167.204")["rdp_nla_off"].value is True
+
+
+def test_smbv1(ctx, pilot_by_ip):
+    assert sig(ctx, pilot_by_ip, "114.33.196.152")["smbv1"].value is True
+
+
+def test_ike_aggressive(ctx, pilot_by_ip):
+    assert sig(ctx, pilot_by_ip, "64.27.67.79")["ike_aggressive"].value is True
+
+
+def test_fortigate_firmware_age_and_exposure(ctx, pilot_by_ip):
+    s = sig(ctx, pilot_by_ip, "186.86.124.125")
+    assert 2.4 < s["firmware_age_years"].value < 2.7
+    assert s["exposure_class"].value == "edge_security"
+    assert s["kev_family"].value is True
+
+
+def test_every_signal_has_evidence(ctx, pilot_rows):
+    ref, cfg, enr = ctx
+    for r in pilot_rows:
+        row = slim(r)
+        ident = identify(row, ref.recog, cfg)
+        for s in row_signals(row, ident, enr.enrich(row, ident, scan_date(row)), cfg).values():
+            assert s.evidence and len(s.evidence) <= 300
