@@ -9,7 +9,7 @@ import time
 from typing import Literal
 
 import anthropic
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ValidationError, field_validator
 
 from salesintel.config import Config
 from salesintel.llm.ledger import Ledger
@@ -35,7 +35,12 @@ class AccountGuess(BaseModel):
     sector: Sector
     is_business: bool
     confidence: Literal["high", "medium", "low"]
-    rationale: str = Field(max_length=200)
+    rationale: str
+
+    @field_validator("rationale", mode="before")
+    @classmethod
+    def _truncate(cls, v):
+        return str(v)[:200]
 
 
 class AccountNamer:
@@ -75,6 +80,10 @@ class AccountNamer:
             status = f"api_error_{e.status_code}"
         except anthropic.APIConnectionError:
             status = "connection_error"
+        except ValidationError:
+            status = "invalid_output"
+        except Exception as e:  # a batch job must never die on one account
+            status = f"error_{type(e).__name__}"
         else:
             ms = int((time.time() - t0) * 1000)
             usd = self._cost(resp.usage.input_tokens, resp.usage.output_tokens)

@@ -1,201 +1,201 @@
 row_id,ip,port,label_class,owner_domain,sector,risky,labeller,reviewed_by,notes
-41263,136.81.203.233,12443,,,,,,,
-58151,34.120.215.141,2248,,,,,,,
-67275,107.154.141.36,2083,,,,,,,
-120236,107.154.168.250,9197,,,,,,,
-201029,199.83.128.168,587,,,,,,,
-365338,34.110.144.83,14104,,,,,,,
-536216,114.80.26.89,801,,,,,,,
-577515,136.82.77.82,18047,,,,,,,
-668780,2.59.42.11,80,,,,,,,
-860898,107.154.113.243,5230,,,,,,,
-949853,107.170.6.119,5001,,,,,,,
-991008,136.81.197.6,7474,,,,,,,
-1159580,45.79.103.128,10008,,,,,,,
-1165164,9.232.153.71,64919,,,,,,,
-1254421,4.152.160.184,80,,,,,,,
-1281864,169.210.26.243,9000,,,,,,,
-1317103,144.168.96.62,443,,,,,,,
-1362699,192.230.122.103,886,,,,,,,
-1386056,107.154.218.100,6700,,,,,,,
-1535959,43.169.108.122,16076,,,,,,,
-1577521,157.185.186.72,17778,,,,,,,
-1814075,34.149.160.111,8130,,,,,,,
-1853697,45.60.149.114,5903,,,,,,,
-1873607,107.154.234.6,5140,,,,,,,
-1975488,45.223.102.114,7088,,,,,,,
-2181006,34.104.27.149,6633,,,,,,,
-2263659,106.70.115.116,7547,,,,,,,
-2419066,131.183.52.119,443,,,,,,,
-2454794,45.60.151.18,15831,,,,,,,
-2711134,35.241.45.106,4444,,,,,,,
-2866600,34.54.243.161,12546,,,,,,,
-2867031,35.232.99.135,22,,,,,,,
-2870675,107.154.201.132,9117,,,,,,,
-2938530,107.154.134.110,1024,,,,,,,
-2970124,119.202.133.1,500,,,,,,,
-3072744,34.54.220.197,5269,,,,,,,
-3122054,107.154.130.194,9064,,,,,,,
-3170795,69.4.87.137,3128,,,,,,,
-3253820,170.83.127.139,22,,,,,,,
-3259279,212.76.122.14,3510,,,,,,,
-3345242,34.160.0.198,20256,,,,,,,
-3354919,64.144.237.182,5555,,,,,,,
-3403185,107.154.164.125,9054,,,,,,,
-3478014,198.143.63.66,15443,,,,,,,
-3781170,107.154.129.146,10533,,,,,,,
-4020441,45.60.109.119,9139,,,,,,,
-4260948,213.207.106.188,443,,,,,,,
-4303834,104.18.17.34,80,,,,,,,
-4467217,34.43.20.79,2320,,,,,,,
-4522667,107.154.121.225,5230,,,,,,,
-4566662,107.154.140.240,2480,,,,,,,
-4597388,34.96.93.230,4602,,,,,,,
-4656152,136.81.239.9,9398,,,,,,,
-4916336,34.107.179.197,3082,,,,,,,
-4929136,34.107.151.118,4899,,,,,,,
-5020833,35.232.71.64,22,,,,,,,
-5022180,3.173.0.1,443,,,,,,,
-5083598,34.102.252.167,7443,,,,,,,
-5084524,167.148.160.204,22,,,,,,,
-5123901,4.156.175.231,8443,,,,,,,
-5136727,34.8.196.247,8969,,,,,,,
-5304254,34.120.105.28,143,,,,,,,
-5305315,20.51.185.25,86,,,,,,,
-5361338,160.86.20.65,7547,,,,,,,
-5444506,107.154.220.11,20010,,,,,,,
-5449074,107.154.205.137,45002,,,,,,,
-5498576,34.116.6.212,20151,,,,,,,
-5661857,107.154.150.23,25005,,,,,,,
-5748396,148.139.17.6,80,,,,,,,
-5807770,218.233.26.228,8008,,,,,,,
-5879380,211.209.163.136,9000,,,,,,,
-5891753,149.126.79.13,6688,,,,,,,
-6145474,104.26.12.112,2086,,,,,,,
-6209423,47.92.249.160,62046,,,,,,,
-6261724,62.48.182.145,12371,,,,,,,
-6282199,104.26.9.195,2086,,,,,,,
-6303231,107.154.113.201,25007,,,,,,,
-6395222,107.154.37.27,6688,,,,,,,
-6502319,34.54.243.23,12304,,,,,,,
-6511673,95.86.73.111,12424,,,,,,,
-6560731,20.246.109.107,8086,,,,,,,
-6631646,34.49.68.174,15443,,,,,,,
-6638692,116.62.218.51,23082,,,,,,,
-6652473,79.206.239.91,8089,,,,,,,
-6765808,107.154.124.238,4447,,,,,,,
-6909139,34.54.130.138,21100,,,,,,,
-6932663,174.190.67.227,500,,,,,,,
-7055723,162.249.96.236,22,,,,,,,
-7250957,35.244.145.26,28905,,,,,,,
-7433721,166.73.5.119,12552,,,,,,,
-7558549,107.154.65.149,400,,,,,,,
-7587906,45.223.21.105,3580,,,,,,,
-7602360,217.231.128.17,5061,,,,,,,
-7642996,59.148.173.84,22,,,,,,,
-7652615,151.236.15.77,58585,,,,,,,
-7682942,136.82.128.17,3299,,,,,,,
-7720422,156.241.210.135,8080,,,,,,,
-7862645,136.82.141.175,18021,,,,,,,
-8111826,107.154.208.36,4447,,,,,,,
-8197170,119.28.66.158,22,,,,,,,
-8200972,219.104.251.108,7547,,,,,,,
-8276256,136.79.59.85,11211,,,,,,,
-8380728,104.21.20.232,2086,,,,,,,
-8388286,35.201.125.116,5560,,,,,,,
-8540564,110.238.127.46,8880,,,,,,,
-8924435,153.43.84.45,8005,,,,,,,
-8938300,107.154.154.176,50112,,,,,,,
-9041663,107.154.164.179,20600,,,,,,,
-9292931,140.150.10.137,9092,,,,,,,
-9307101,107.154.225.200,485,,,,,,,
-9510328,34.111.169.215,4243,,,,,,,
-9556284,2600:9000:2804:7000:1e:c67a:4840:93a1,80,,,,,,,
-9638466,169.155.58.237,54857,,,,,,,
-9790797,107.154.197.120,8069,,,,,,,
-9907450,17.252.60.151,2195,,,,,,,
-9951023,43.170.218.65,4433,,,,,,,
-9965534,172.236.213.114,443,,,,,,,
-10128037,38.38.217.105,80,,,,,,,
-10139166,136.68.217.184,3057,,,,,,,
-10259446,34.117.2.40,9204,,,,,,,
-10268697,107.154.239.171,2072,,,,,,,
-10312945,192.230.67.105,4160,,,,,,,
-10446484,8.228.230.246,25891,,,,,,,
-10693450,34.117.10.108,35524,,,,,,,
-10843485,47.95.235.108,30003,,,,,,,
-10864633,34.49.177.129,50008,,,,,,,
-10890545,107.154.176.251,4160,,,,,,,
-10936515,136.68.198.180,50000,,,,,,,
-11056315,34.111.129.8,57785,,,,,,,
-11065397,104.18.41.18,80,,,,,,,
-11164168,34.54.94.88,3570,,,,,,,
-11212973,172.64.152.194,2086,,,,,,,
-11299339,186.61.191.93,37777,,,,,,,
-11371439,107.154.209.156,2628,,,,,,,
-11404283,45.60.33.88,10533,,,,,,,
-11417800,23.53.122.141,443,,,,,,,
-11420892,107.154.154.48,1370,,,,,,,
-11504550,104.21.89.237,443,,,,,,,
-11553630,109.233.86.190,22,,,,,,,
-11598848,107.154.77.181,1370,,,,,,,
-11669614,35.190.85.230,8910,,,,,,,
-11678437,209.15.123.140,70,,,,,,,
-11727940,34.54.166.53,1450,,,,,,,
-11785816,65.51.5.50,22,,,,,,,
-11821396,35.221.196.215,22,,,,,,,
-11827123,34.49.54.43,8906,,,,,,,
-11844747,38.242.137.114,443,,,,,,,
-11881075,107.154.118.4,5985,,,,,,,
-11935744,34.49.218.138,12158,,,,,,,
-11987569,45.60.132.100,7071,,,,,,,
-11990674,192.230.80.203,3590,,,,,,,
-12010774,107.154.117.242,31444,,,,,,,
-12078637,45.60.32.202,9443,,,,,,,
-12103748,8.232.112.111,7071,,,,,,,
-12396034,107.154.127.176,1446,,,,,,,
-12489085,8.232.170.19,9443,,,,,,,
-12512790,107.154.37.189,2628,,,,,,,
-12530793,52.115.62.95,57785,,,,,,,
-12549933,107.154.121.214,9061,,,,,,,
-12625969,34.144.216.96,18091,,,,,,,
-12669267,45.60.86.223,2077,,,,,,,
-12707279,103.9.112.52,5225,,,,,,,
-12830005,157.185.163.147,9443,,,,,,,
-12875334,34.144.202.10,8866,,,,,,,
-12994730,107.154.79.249,1433,,,,,,,
-13206311,34.149.20.76,16084,,,,,,,
-13287217,47.105.40.95,18081,,,,,,,
-13478650,13.107.213.70,443,,,,,,,
-13489105,168.183.32.66,443,,,,,,,
-13626767,172.64.149.127,2086,,,,,,,
-13663214,57.156.0.1,443,,,,,,,
-13858273,107.154.168.102,8592,,,,,,,
-13943284,103.126.113.44,30101,,,,,,,
-13951077,47.110.173.61,9943,,,,,,,
-14000073,104.21.47.68,80,,,,,,,
-14212969,34.128.191.171,8166,,,,,,,
-14272748,2606:4700:20::681a:36b,443,,,,,,,
-14297337,220.202.155.133,1443,,,,,,,
-14374815,34.102.234.44,9088,,,,,,,
-14620150,199.83.133.197,1975,,,,,,,
-14720008,104.18.40.73,443,,,,,,,
-14791798,65.8.54.86,80,,,,,,,
-14935662,196.61.237.69,8166,,,,,,,
-14940496,107.154.118.42,10936,,,,,,,
-15012458,136.82.234.139,6668,,,,,,,
-15176386,107.154.184.125,1433,,,,,,,
-15226598,107.154.164.210,49688,,,,,,,
-15358734,189.122.17.9,7547,,,,,,,
-15396794,188.34.153.183,443,,,,,,,
-15526522,52.84.150.39,80,,,,,,,
-15720882,85.208.45.221,8887,,,,,,,
-15731746,138.199.158.85,3001,,,,,,,
-15966231,136.79.83.170,20443,,,,,,,
-15990997,34.54.241.191,64683,,,,,,,
-15999579,107.154.179.80,30894,,,,,,,
-16020635,76.223.54.146,443,,,,,,,
-16199144,51.15.92.168,3780,,,,,,,
-16446706,122.227.52.158,8887,,,,,,,
-16585963,207.154.144.57,8069,,,,,,,
-16853256,35.241.62.204,44341,,,,,,,
+41263,136.81.203.233,12443,infra,,,n,agent-blind,,Empty banner on Google Cloud IP; anonymous tenant
+58151,34.120.215.141,2248,infra,,,n,agent-blind,,Empty banner on Google Cloud IP; anonymous tenant
+67275,107.154.141.36,2083,infra,,,n,agent-blind,,"Imperva CDN edge, imperva.com cert, 503 page"
+120236,107.154.168.250,9197,infra,,,n,agent-blind,,Incapsula/Imperva CDN edge IP; no tenant identified
+201029,199.83.128.168,587,infra,,,n,agent-blind,,Incapsula edge 400 page
+365338,34.110.144.83,14104,infra,,,n,agent-blind,,Empty banner on Google Cloud IP; anonymous tenant
+536216,114.80.26.89,801,infra,,,n,agent-blind,,"China Telecom openresty 403, CDN-like deny header, no owner"
+577515,136.82.77.82,18047,infra,,,n,agent-blind,,Empty banner on Google Cloud IP; anonymous tenant
+668780,2.59.42.11,80,infra,,,n,agent-blind,,"Timeweb VPS hostname, empty banner"
+860898,107.154.113.243,5230,infra,,,n,agent-blind,,Incapsula/Imperva CDN edge IP; no tenant identified
+949853,107.170.6.119,5001,business,,unknown,y,agent-blind,,"3CX PBX management console on DigitalOcean, vendor subdomain cleary.3cx.us"
+991008,136.81.197.6,7474,infra,,,n,agent-blind,,Empty banner on Google Cloud IP; anonymous tenant
+1159580,45.79.103.128,10008,other,,,y,agent-blind,,"gost proxy on Linode, proxy tag"
+1165164,9.232.153.71,64919,business,,unknown,n,agent-blind,,Org Aviation RE LLC on Pilot Fiber business line; no banner
+1254421,4.152.160.184,80,infra,,,n,agent-blind,,Azure Container Apps default unavailable page; anonymous tenant
+1281864,169.210.26.243,9000,other,,,n,agent-blind,,"Korea Telecom IP, empty banner, undeterminable"
+1317103,144.168.96.62,443,other,0817kt.com,,n,agent-blind,,Chinese pirate movie streaming site on hosting IP
+1362699,192.230.122.103,886,infra,,,n,agent-blind,,Incapsula/Imperva CDN edge IP; no tenant identified
+1386056,107.154.218.100,6700,infra,,,n,agent-blind,,Incapsula/Imperva CDN edge IP; no tenant identified
+1535959,43.169.108.122,16076,infra,,,n,agent-blind,,"ACE cloud SG IP, empty banner"
+1577521,157.185.186.72,17778,infra,,,n,agent-blind,,Wangsu-style CDN nginx 400 (x-ws-request-id)
+1814075,34.149.160.111,8130,infra,,,n,agent-blind,,Empty banner on Google Cloud IP; anonymous tenant
+1853697,45.60.149.114,5903,infra,,,n,agent-blind,,Incapsula/Imperva CDN edge IP; no tenant identified
+1873607,107.154.234.6,5140,infra,,,n,agent-blind,,Incapsula/Imperva CDN edge IP; no tenant identified
+1975488,45.223.102.114,7088,infra,,,n,agent-blind,,Incapsula/Imperva CDN edge IP; no tenant identified
+2181006,34.104.27.149,6633,infra,,,n,agent-blind,,Empty banner on Google Cloud IP; anonymous tenant
+2263659,106.70.115.116,7547,home,,,y,agent-blind,,"Optus residential, TR-069 gSOAP on 7547"
+2419066,131.183.52.119,443,business,utoledo.edu,education,n,agent-blind,,"University of Toledo ASN, BigIP redirect"
+2454794,45.60.151.18,15831,infra,,,n,agent-blind,,Incapsula/Imperva CDN edge IP; no tenant identified
+2711134,35.241.45.106,4444,infra,,,n,agent-blind,,Empty banner on Google Cloud IP; anonymous tenant
+2866600,34.54.243.161,12546,infra,,,n,agent-blind,,Empty banner on Google Cloud IP; anonymous tenant
+2867031,35.232.99.135,22,infra,,,y,agent-blind,,"GCP tenant SSH, Debian 11 OpenSSH 8.4 (EOL)"
+2870675,107.154.201.132,9117,infra,,,n,agent-blind,,Incapsula/Imperva CDN edge IP; no tenant identified
+2938530,107.154.134.110,1024,infra,,,n,agent-blind,,Incapsula edge 503 page
+2970124,119.202.133.1,500,business,,unknown,n,agent-blind,,IKE/IPsec VPN responder on Korea Telecom line
+3072744,34.54.220.197,5269,infra,,,n,agent-blind,,Empty banner on Google Cloud IP; anonymous tenant
+3122054,107.154.130.194,9064,infra,,,n,agent-blind,,Incapsula/Imperva CDN edge IP; no tenant identified
+3170795,69.4.87.137,3128,other,,,y,agent-blind,,"Squid 5.5 open proxy on hosting, multiple CVEs"
+3253820,170.83.127.139,22,business,,government,y,agent-blind,,"Casa de Gobierno de Misiones org, exposed MikroTik SSH"
+3259279,212.76.122.14,3510,other,,,n,agent-blind,,"Internet Rimon ISP IP, empty banner"
+3345242,34.160.0.198,20256,infra,,,n,agent-blind,,Empty banner on Google Cloud IP; anonymous tenant
+3354919,64.144.237.182,5555,other,,,n,agent-blind,,Proxy auth forbidden on DSL client IP
+3403185,107.154.164.125,9054,infra,,,n,agent-blind,,Incapsula/Imperva CDN edge IP; no tenant identified
+3478014,198.143.63.66,15443,infra,,,n,agent-blind,,Incapsula/Imperva CDN edge IP; no tenant identified
+3781170,107.154.129.146,10533,infra,,,n,agent-blind,,Incapsula/Imperva CDN edge IP; no tenant identified
+4020441,45.60.109.119,9139,infra,,,n,agent-blind,,Incapsula/Imperva CDN edge IP; no tenant identified
+4260948,213.207.106.188,443,business,dhs.nl,technology,y,agent-blind,,"FortiAnalyzer hostname addcloud.dhs.nl, Dutch IT provider"
+4303834,104.18.17.34,80,infra,,,n,agent-blind,,"Marketo landing host via Cloudflare, vendor domain"
+4467217,34.43.20.79,2320,infra,,,n,agent-blind,,Empty banner on Google Cloud IP; anonymous tenant
+4522667,107.154.121.225,5230,infra,,,n,agent-blind,,Incapsula/Imperva CDN edge IP; no tenant identified
+4566662,107.154.140.240,2480,infra,,,n,agent-blind,,"Imperva Incapsula CDN edge, no tenant info"
+4597388,34.96.93.230,4602,infra,,,n,agent-blind,,"Anonymous GCP tenant/LB, no operator evidence"
+4656152,136.81.239.9,9398,infra,,,n,agent-blind,,"Anonymous GCP tenant/LB, no operator evidence"
+4916336,34.107.179.197,3082,infra,,,n,agent-blind,,"Anonymous GCP tenant/LB, no operator evidence"
+4929136,34.107.151.118,4899,infra,,,n,agent-blind,,"Anonymous GCP tenant/LB, no operator evidence"
+5020833,35.232.71.64,22,infra,,,n,agent-blind,,Anonymous GCP VM SSH
+5022180,3.173.0.1,443,infra,,,n,agent-blind,,"AWS CloudFront edge, handshake failure"
+5083598,34.102.252.167,7443,infra,,,n,agent-blind,,"Anonymous GCP tenant/LB, no operator evidence"
+5084524,167.148.160.204,22,business,,telecom,y,agent-blind,,Arisk Communications customer allocation; OpenSSH 7.4 end-of-life with CVEs
+5123901,4.156.175.231,8443,infra,,,n,agent-blind,,Azure application gateway default HTTPAPI service page
+5136727,34.8.196.247,8969,infra,,,n,agent-blind,,"Anonymous GCP tenant/LB, no operator evidence"
+5304254,34.120.105.28,143,infra,,,n,agent-blind,,"Anonymous GCP tenant/LB, no operator evidence"
+5305315,20.51.185.25,86,infra,,,n,agent-blind,,"Anonymous Azure IIS tenant, redirect to IP only"
+5361338,160.86.20.65,7547,home,,,y,agent-blind,,Huawei home gateway TR-069 on NURO residential line
+5444506,107.154.220.11,20010,infra,,,n,agent-blind,,"Imperva Incapsula CDN edge, no tenant info"
+5449074,107.154.205.137,45002,infra,,,n,agent-blind,,"Imperva Incapsula CDN edge, no tenant info"
+5498576,34.116.6.212,20151,infra,,,n,agent-blind,,"Anonymous GCP tenant/LB, no operator evidence"
+5661857,107.154.150.23,25005,infra,,,n,agent-blind,,"Imperva Incapsula CDN edge, no tenant info"
+5748396,148.139.17.6,80,business,,unknown,n,agent-blind,,"ServiceNow customer instance daviestest; tenant name only, owner domain unclear"
+5807770,218.233.26.228,8008,home,,,n,agent-blind,,Chromecast on SK Broadband residential
+5879380,211.209.163.136,9000,home,,,n,agent-blind,,Foxconn Android TV cast device cert on SK Broadband
+5891753,149.126.79.13,6688,infra,,,n,agent-blind,,"Imperva Incapsula CDN edge, no tenant info"
+6145474,104.26.12.112,2086,infra,,,n,agent-blind,,Cloudflare edge error 1003 direct IP access
+6209423,47.92.249.160,62046,honeypot,,,n,agent-blind,,Shodan honeypot tag on Aliyun
+6261724,62.48.182.145,12371,business,,unknown,n,agent-blind,,"MEO-Empresas business line, Zscaler auth redirect; owner unknown"
+6282199,104.26.9.195,2086,infra,,,n,agent-blind,,Cloudflare edge error 1003 direct IP access
+6303231,107.154.113.201,25007,infra,,,n,agent-blind,,"Imperva Incapsula CDN edge, no tenant info"
+6395222,107.154.37.27,6688,infra,,,n,agent-blind,,"Imperva Incapsula CDN edge, no tenant info"
+6502319,34.54.243.23,12304,infra,,,n,agent-blind,,"Anonymous GCP tenant/LB, no operator evidence"
+6511673,95.86.73.111,12424,home,,,n,agent-blind,,"Internet Rimon consumer ISP, empty banner"
+6560731,20.246.109.107,8086,other,,,n,agent-blind,,Azure-hosted API proxying Peru Compras data; operator unclear
+6631646,34.49.68.174,15443,infra,,,n,agent-blind,,"Anonymous GCP tenant/LB, no operator evidence"
+6638692,116.62.218.51,23082,infra,,,n,agent-blind,,"Anonymous Aliyun tenant, HTTP/2 settings frame only"
+6652473,79.206.239.91,8089,home,,,n,agent-blind,,"Deutsche Telekom dynamic residential dip0, 404 only"
+6765808,107.154.124.238,4447,infra,,,n,agent-blind,,"Imperva Incapsula CDN edge, no tenant info"
+6909139,34.54.130.138,21100,infra,,,n,agent-blind,,"Anonymous GCP tenant/LB, no operator evidence"
+6932663,174.190.67.227,500,business,,unknown,n,agent-blind,,IKE VPN endpoint on Comcast line; owner unknown
+7055723,162.249.96.236,22,other,,,y,agent-blind,,"Dropbear 2014 embedded device, weak DH group1/ssh-dss, AcenTek ISP"
+7250957,35.244.145.26,28905,infra,,,n,agent-blind,,"Anonymous GCP tenant/LB, no operator evidence"
+7433721,166.73.5.119,12552,business,fiserv.com,finance,n,agent-blind,,"Org Fiserv Solutions allocation, empty banner"
+7558549,107.154.65.149,400,infra,,,n,agent-blind,,"Imperva Incapsula CDN edge, no tenant info"
+7587906,45.223.21.105,3580,infra,,,n,agent-blind,,"Imperva Incapsula CDN edge, no tenant info"
+7602360,217.231.128.17,5061,home,,,n,agent-blind,,"Deutsche Telekom residential dip0, SIP-TLS port"
+7642996,59.148.173.84,22,home,,,y,agent-blind,,MikroTik RouterOS SSH exposed on HKBN residential
+7652615,151.236.15.77,58585,infra,,,n,agent-blind,,"Anonymous EDIS/M247 hosting tenant, /hub/ redirect"
+7682942,136.82.128.17,3299,infra,,,n,agent-blind,,"Anonymous GCP tenant/LB, no operator evidence"
+7720422,156.241.210.135,8080,other,,,y,agent-blind,,"Open Squid 5.5 proxy on DynaNode hosting, multiple CVEs"
+7862645,136.82.141.175,18021,infra,,,n,agent-blind,,"Anonymous GCP tenant/LB, no operator evidence"
+8111826,107.154.208.36,4447,infra,,,n,agent-blind,,"Imperva Incapsula CDN edge, no tenant info"
+8197170,119.28.66.158,22,infra,,,n,agent-blind,,Anonymous Tencent Cloud tenant SSH
+8200972,219.104.251.108,7547,home,,,y,agent-blind,,Huawei home gateway TR-069 on So-net/NURO residential line
+8276256,136.79.59.85,11211,infra,,,n,agent-blind,,"Provider edge/anonymous tenant: Google LLC, no operator evidence"
+8380728,104.21.20.232,2086,infra,,,n,agent-blind,,"Provider edge/anonymous tenant: Cloudflare, Inc., no operator evidence"
+8388286,35.201.125.116,5560,infra,,,n,agent-blind,,"Provider edge/anonymous tenant: Google LLC, no operator evidence"
+8540564,110.238.127.46,8880,infra,,,n,agent-blind,,"Provider edge/anonymous tenant: Huawei Cloud Thailand Region, no operator evidence"
+8924435,153.43.84.45,8005,infra,,,n,agent-blind,,"Provider edge/anonymous tenant: Meteverse Limited., no operator evidence"
+8938300,107.154.154.176,50112,infra,,,n,agent-blind,,"Provider edge/anonymous tenant: Incapsula Inc, no operator evidence"
+9041663,107.154.164.179,20600,infra,,,n,agent-blind,,"Provider edge/anonymous tenant: Incapsula Inc, no operator evidence"
+9292931,140.150.10.137,9092,infra,,,n,agent-blind,,"Provider edge/anonymous tenant: Meteverse Limited., no operator evidence"
+9307101,107.154.225.200,485,infra,,,n,agent-blind,,"Provider edge/anonymous tenant: Incapsula Inc, no operator evidence"
+9510328,34.111.169.215,4243,infra,,,n,agent-blind,,"Provider edge/anonymous tenant: Google LLC, no operator evidence"
+9556284,2600:9000:2804:7000:1e:c67a:4840:93a1,80,infra,,,n,agent-blind,,"Provider edge/anonymous tenant: Amazon.com, Inc., no operator evidence"
+9638466,169.155.58.237,54857,infra,,,n,agent-blind,,"Provider edge/anonymous tenant: Fly.io, Inc., no operator evidence"
+9790797,107.154.197.120,8069,infra,,,n,agent-blind,,"Provider edge/anonymous tenant: Incapsula Inc, no operator evidence"
+9907450,17.252.60.151,2195,business,apple.com,technology,n,agent-blind,,"Apple own AS714, port 2195 legacy APNs service"
+9951023,43.170.218.65,4433,infra,,,n,agent-blind,,"Lego Server on ACE hosting AS, no operator evidence"
+9965534,172.236.213.114,443,other,,,y,agent-blind,,Ncat http proxy on Linode cloud
+10128037,38.38.217.105,80,other,,,n,agent-blind,,"Gambling spam site on PEG Tech hosting, cpanel.para-corp.com hostname; likely abused"
+10139166,136.68.217.184,3057,infra,,,n,agent-blind,,"Provider edge/anonymous tenant: Google LLC, no operator evidence"
+10259446,34.117.2.40,9204,infra,,,n,agent-blind,,"Provider edge/anonymous tenant: Google LLC, no operator evidence"
+10268697,107.154.239.171,2072,infra,,,n,agent-blind,,"Provider edge/anonymous tenant: Incapsula Inc, no operator evidence"
+10312945,192.230.67.105,4160,infra,,,n,agent-blind,,"Provider edge/anonymous tenant: Incapsula Inc, no operator evidence"
+10446484,8.228.230.246,25891,infra,,,n,agent-blind,,"Provider edge/anonymous tenant: Google LLC, no operator evidence"
+10693450,34.117.10.108,35524,infra,,,n,agent-blind,,"Provider edge/anonymous tenant: Google LLC, no operator evidence"
+10843485,47.95.235.108,30003,honeypot,,,n,agent-blind,,Shodan honeypot tag on Aliyun
+10864633,34.49.177.129,50008,infra,,,n,agent-blind,,"Provider edge/anonymous tenant: Google LLC, no operator evidence"
+10890545,107.154.176.251,4160,infra,,,n,agent-blind,,"Provider edge/anonymous tenant: Incapsula Inc, no operator evidence"
+10936515,136.68.198.180,50000,infra,,,n,agent-blind,,"Provider edge/anonymous tenant: Google LLC, no operator evidence"
+11056315,34.111.129.8,57785,infra,,,n,agent-blind,,"Provider edge/anonymous tenant: Google LLC, no operator evidence"
+11065397,104.18.41.18,80,business,ericsson.com,telecom,n,agent-blind,,Cloudflare CNAME internal.ericsson.com generative-ai host
+11164168,34.54.94.88,3570,infra,,,n,agent-blind,,"Provider edge/anonymous tenant: Google LLC, no operator evidence"
+11212973,172.64.152.194,2086,infra,,,n,agent-blind,,"Provider edge/anonymous tenant: Cloudflare, Inc., no operator evidence"
+11299339,186.61.191.93,37777,business,,unknown,y,agent-blind,,"Port 37777 (Dahua DVR) on Sinectis business ISP, empty banner"
+11371439,107.154.209.156,2628,infra,,,n,agent-blind,,"Provider edge/anonymous tenant: Incapsula Inc, no operator evidence"
+11404283,45.60.33.88,10533,infra,,,n,agent-blind,,"Provider edge/anonymous tenant: Incapsula Inc, no operator evidence"
+11417800,23.53.122.141,443,business,afphabitat.cl,finance,n,agent-blind,,"AFP Habitat pension fund site on Akamai, cert www.afphabitat.cl"
+11420892,107.154.154.48,1370,infra,,,n,agent-blind,,"Provider edge/anonymous tenant: Incapsula Inc, no operator evidence"
+11504550,104.21.89.237,443,business,hollandeye.com,unknown,n,agent-blind,,"hollandeye.com behind Cloudflare, 520 origin error"
+11553630,109.233.86.190,22,home,,,y,agent-blind,,SSH on PPPoE customer pool San Marino DSL
+11598848,107.154.77.181,1370,infra,,,n,agent-blind,,"Provider edge/anonymous tenant: Incapsula Inc, no operator evidence"
+11669614,35.190.85.230,8910,infra,,,n,agent-blind,,"Provider edge/anonymous tenant: Google LLC, no operator evidence"
+11678437,209.15.123.140,70,infra,,,n,agent-blind,,"Anonymous web app on CAT Cloud, port 70, no owner"
+11727940,34.54.166.53,1450,infra,,,n,agent-blind,,"Provider edge/anonymous tenant: Google LLC, no operator evidence"
+11785816,65.51.5.50,22,business,,unknown,y,agent-blind,,"SSH exposed on Lightpath business fibre, 2BolD server"
+11821396,35.221.196.215,22,infra,,,y,agent-blind,,"OpenSSH exposed on anonymous GCP tenant, many CVEs listed"
+11827123,34.49.54.43,8906,infra,,,n,agent-blind,,"Provider edge/anonymous tenant: Google LLC, no operator evidence"
+11844747,38.242.137.114,443,business,picllc.uz,unknown,y,agent-blind,,api.picllc.uz cert on Contabo VPS; EOL nginx tag
+11881075,107.154.118.4,5985,infra,,,n,agent-blind,,"Provider edge/anonymous tenant: Incapsula Inc, no operator evidence"
+11935744,34.49.218.138,12158,infra,,,n,agent-blind,,"Provider edge/anonymous tenant: Google LLC, no operator evidence"
+11987569,45.60.132.100,7071,infra,,,n,agent-blind,,"Provider edge/anonymous tenant: Incapsula Inc, no operator evidence"
+11990674,192.230.80.203,3590,infra,,,n,agent-blind,,"Incapsula/Imperva CDN edge IP, no tenant identified"
+12010774,107.154.117.242,31444,infra,,,n,agent-blind,,"Incapsula/Imperva CDN edge IP, no tenant identified"
+12078637,45.60.32.202,9443,infra,,,n,agent-blind,,"Imperva own cert on Incapsula edge, 503 error page"
+12103748,8.232.112.111,7071,infra,,,n,agent-blind,,"Google Cloud IP, empty banner, anonymous tenant"
+12396034,107.154.127.176,1446,infra,,,n,agent-blind,,"Incapsula/Imperva CDN edge IP, no tenant identified"
+12489085,8.232.170.19,9443,infra,,,n,agent-blind,,"Google Cloud IP, empty banner, anonymous tenant"
+12512790,107.154.37.189,2628,infra,,,n,agent-blind,,"Incapsula/Imperva CDN edge IP, no tenant identified"
+12530793,52.115.62.95,57785,infra,,,n,agent-blind,,"Azure IP, empty banner, no tenant evidence"
+12549933,107.154.121.214,9061,infra,,,n,agent-blind,,"Incapsula/Imperva CDN edge IP, no tenant identified"
+12625969,34.144.216.96,18091,infra,,,n,agent-blind,,"Google Cloud IP, empty banner, anonymous tenant"
+12669267,45.60.86.223,2077,infra,,,n,agent-blind,,"Incapsula/Imperva CDN edge IP, no tenant identified"
+12707279,103.9.112.52,5225,infra,,,n,agent-blind,,"ISP gateway hostname sggw1.as58601.net, empty banner"
+12830005,157.185.163.147,9443,infra,,,n,agent-blind,,"Wangsu CDN nginx error page (x-ws-request-id), no tenant"
+12875334,34.144.202.10,8866,infra,,,n,agent-blind,,"Google Cloud IP, empty banner, anonymous tenant"
+12994730,107.154.79.249,1433,infra,,,n,agent-blind,,"Incapsula/Imperva CDN edge IP, no tenant identified"
+13206311,34.149.20.76,16084,infra,,,n,agent-blind,,"Google Cloud IP, empty banner, anonymous tenant"
+13287217,47.105.40.95,18081,honeypot,,,n,agent-blind,,"Shodan honeypot tag on Aliyun IP, binary fake banner"
+13478650,13.107.213.70,443,infra,,,n,agent-blind,,Azure Front Door edge for Microsoft internal iridias portal redirect
+13489105,168.183.32.66,443,business,optum.com,healthcare,n,agent-blind,,"UnitedHealth/Optum OV cert, faxnotify staging host behind WAF"
+13626767,172.64.149.127,2086,infra,,,n,agent-blind,,"Cloudflare edge error 1003, no tenant"
+13663214,57.156.0.1,443,infra,,,n,agent-blind,,"Azure Monitor control endpoint, Microsoft cert"
+13858273,107.154.168.102,8592,infra,,,n,agent-blind,,"Incapsula/Imperva CDN edge IP, no tenant identified"
+13943284,103.126.113.44,30101,other,,,n,agent-blind,,"Open proxy requiring auth, tagged proxy"
+13951077,47.110.173.61,9943,infra,,,n,agent-blind,,"Aliyun WAF default page, notexist.com cert"
+14000073,104.21.47.68,80,business,drupalconnect.com,technology,n,agent-blind,,Cloudflare-fronted site redirect for drupalconnect.com
+14212969,34.128.191.171,8166,infra,,,n,agent-blind,,"Google Cloud IP, empty banner, anonymous tenant"
+14272748,2606:4700:20::681a:36b,443,business,ponyclub.org,nonprofit,n,agent-blind,,Mill Creek Pony Club site via Cloudflare
+14297337,220.202.155.133,1443,infra,,,n,agent-blind,,"Wangsu CDN nginx error on China Unicom IP, no tenant"
+14374815,34.102.234.44,9088,infra,,,n,agent-blind,,"Google Cloud IP, empty banner, anonymous tenant"
+14620150,199.83.133.197,1975,infra,,,n,agent-blind,,"Incapsula/Imperva CDN edge IP, no tenant identified"
+14720008,104.18.40.73,443,business,jeancoutu.com,retail,y,agent-blind,,Jean Coutu pharmacy retail site; old jQuery CVEs incl KEV CVE-2020-11023
+14791798,65.8.54.86,80,infra,,,n,agent-blind,,"CloudFront default distribution redirect, no tenant"
+14935662,196.61.237.69,8166,other,,,n,agent-blind,,"Empty banner on MedAfrica Systems network, undeterminable"
+14940496,107.154.118.42,10936,infra,,,n,agent-blind,,"Incapsula/Imperva CDN edge IP, no tenant identified"
+15012458,136.82.234.139,6668,infra,,,n,agent-blind,,"Google Cloud IP, empty banner, anonymous tenant"
+15176386,107.154.184.125,1433,infra,,,n,agent-blind,,"Incapsula/Imperva CDN edge IP, no tenant identified"
+15226598,107.154.164.210,49688,infra,,,n,agent-blind,,"Incapsula/Imperva CDN edge IP, no tenant identified"
+15358734,189.122.17.9,7547,home,,,n,agent-blind,,Claro/Virtua residential cable modem TR-069 CWMP
+15396794,188.34.153.183,443,business,spacetoongo.com,media,y,agent-blind,,"Spacetoon Go Directus admin exposed on Hetzner, EOL nginx 1.22.1"
+15526522,52.84.150.39,80,infra,,,n,agent-blind,,"Strikingly hosted blog via CloudFront, anonymous tenant"
+15720882,85.208.45.221,8887,other,,,n,agent-blind,,"Bunny Communications IP, empty banner, undeterminable"
+15731746,138.199.158.85,3001,infra,,,y,agent-blind,,"Uptime Kuma dashboard on Hetzner, anonymous tenant"
+15966231,136.79.83.170,20443,infra,,,n,agent-blind,,"Google Cloud IP, empty banner, anonymous tenant"
+15990997,34.54.241.191,64683,infra,,,n,agent-blind,,"Google Cloud IP, empty banner, anonymous tenant"
+15999579,107.154.179.80,30894,infra,,,n,agent-blind,,"Incapsula/Imperva CDN edge IP, no tenant identified"
+16020635,76.223.54.146,443,business,suters.com,unknown,n,agent-blind,,erp.suters.com on AWS Global Accelerator
+16199144,51.15.92.168,3780,infra,,,n,agent-blind,,"Scaleway IP, empty banner, anonymous tenant"
+16446706,122.227.52.158,8887,other,,,n,agent-blind,,"Chinanet IP, empty banner, undeterminable"
+16585963,207.154.144.57,8069,business,applovin.com,technology,n,agent-blind,,"IP registered to AppLovin Corporation, empty banner"
+16853256,35.241.62.204,44341,infra,,,n,agent-blind,,"Google Cloud IP, empty banner, anonymous tenant"

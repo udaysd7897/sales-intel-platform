@@ -85,7 +85,8 @@ def _score_all(accounts: pd.DataFrame, hosts: pd.DataFrame, sectors: dict, cfg: 
 
 
 def run_reduce(obs_glob: str, drops_glob: str, ref_dir: Path, out_db: Path, llm: bool = True,
-               llm_client=None, sample_keys: list[str] | None = None, cfg: Config | None = None) -> None:
+               llm_client=None, sample_keys: list[str] | None = None, cfg: Config | None = None,
+               llm_store: Path | None = None) -> None:
     cfg = cfg or load_config()
     out_db = Path(out_db)
     work_db = out_db.with_suffix(".work.duckdb")
@@ -103,7 +104,8 @@ def run_reduce(obs_glob: str, drops_glob: str, ref_dir: Path, out_db: Path, llm:
         from salesintel.llm.ledger import Ledger
         from salesintel.llm.namer import AccountNamer
         import anthropic
-        namer = AccountNamer(llm_client or anthropic.Anthropic(), Ledger(con), cfg)
+        store_con = duckdb.connect(str(llm_store or Path(out_db).parent / "llm_store.duckdb"))
+        namer = AccountNamer(llm_client or anthropic.Anthropic(), Ledger(store_con), cfg)
         prelim = pd.DataFrame(_score_all(accounts, hosts, {}, cfg))
         order = _llm_order(prelim, sample_keys or [])[: int(cfg.scoring["llm"].get("max_accounts", 2500))]
         by_key = dict(tuple(hosts.groupby("account_key")))
@@ -118,6 +120,10 @@ def run_reduce(obs_glob: str, drops_glob: str, ref_dir: Path, out_db: Path, llm:
                 if g:
                     sectors[key] = g.sector
                     names[key] = g.model_dump()
+        for t in ("llm_ledger", "llm_cache"):   # copy the cumulative store into this build
+            con.register(f"_{t}", store_con.execute(f"select * from {t}").df())
+            con.execute(f"create or replace table {t} as select * from _{t}")
+        store_con.close()
     else:
         from salesintel.llm.ledger import Ledger
         Ledger(con)

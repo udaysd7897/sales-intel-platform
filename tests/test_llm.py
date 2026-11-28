@@ -74,3 +74,20 @@ def test_prompt_has_no_raw_banner():
     namer, fake, _ = make()
     msgs = namer.build_messages(dict(EVIDENCE, data="SSH-2.0 secret banner"))
     assert "secret banner" not in str(msgs)
+
+
+def test_invalid_output_recorded():
+    from pydantic import ValidationError
+    namer, fake, led = make()
+
+    def bad(**kw):
+        fake.calls += 1
+        AccountGuess.model_validate({"name": "x"})  # raises ValidationError
+    fake.parse = bad
+    assert namer.name("k", EVIDENCE) is None
+    assert led.con.sql("select status from llm_ledger").fetchall() == [("invalid_output",)]
+
+
+def test_long_rationale_truncated():
+    g = AccountGuess(name="n", sector="other", is_business=True, confidence="low", rationale="x" * 500)
+    assert len(g.rationale) <= 200

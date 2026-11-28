@@ -36,3 +36,18 @@ def test_reduce_names_top_accounts_within_cap(pilot_out, tmp_path):
     named = {r[0] for r in c.sql("select account_key from accounts where llm_name is not null").fetchall()}
     assert named == {t[0] for t in top}
     assert c.sql("select count(*) from accounts where sector='healthcare'").fetchall() == [(2,)]
+
+
+def test_llm_store_persists_across_runs(pilot_out, tmp_path):
+    base = load_config()
+    cfg = dataclasses.replace(base, scoring=dict(base.scoring, llm=dict(base.scoring["llm"], max_accounts=2)))
+    store = tmp_path / "llm_store.duckdb"
+    args = (f"{pilot_out}/observations/*/*.parquet", f"{pilot_out}/drops/*.parquet", FIX / "ref")
+    f1, f2 = Fake(), Fake()
+    run_reduce(*args, tmp_path / "a.duckdb", llm=True, llm_client=SimpleNamespace(messages=f1), cfg=cfg,
+               llm_store=store)
+    run_reduce(*args, tmp_path / "b.duckdb", llm=True, llm_client=SimpleNamespace(messages=f2), cfg=cfg,
+               llm_store=store)
+    assert len(f1.keys) == 2 and len(f2.keys) == 0
+    c = duckdb.connect(str(tmp_path / "b.duckdb"), read_only=True)
+    assert c.sql("select count(*) from accounts where llm_name is not null").fetchall() == [(2,)]
