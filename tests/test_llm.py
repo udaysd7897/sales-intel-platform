@@ -91,3 +91,20 @@ def test_invalid_output_recorded():
 def test_long_rationale_truncated():
     g = AccountGuess(name="n", sector="other", is_business=True, confidence="low", rationale="x" * 500)
     assert len(g.rationale) <= 200
+
+
+def test_credit_error_stops_further_calls():
+    namer, fake, led = make()
+    req = httpx.Request("POST", "https://api.anthropic.com/v1/messages")
+    resp = httpx.Response(400, request=req)
+
+    def broke(**kw):
+        fake.calls += 1
+        raise anthropic.BadRequestError("Your credit balance is too low to access the Anthropic API.",
+                                        response=resp, body=None)
+    fake.parse = broke
+    assert namer.name("a", EVIDENCE) is None
+    assert namer.name("b", EVIDENCE) is None
+    assert fake.calls == 1
+    status, = led.con.sql("select status from llm_ledger where account_key='a'").fetchall()[0]
+    assert status.startswith("api_error_400") and "credit" in status

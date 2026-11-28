@@ -53,6 +53,7 @@ class AccountNamer:
         self.p_in = float(llm["price_in_per_mtok"])
         self.p_out = float(llm["price_out_per_mtok"])
         self.max_tokens = int(llm["max_tokens"])
+        self.disabled_reason: str | None = None   # set on billing/auth errors: stop calling for this run
 
     def build_messages(self, evidence: dict) -> list[dict]:
         clean = {k: evidence[k] for k in EVIDENCE_KEYS if evidence.get(k)}
@@ -65,6 +66,8 @@ class AccountNamer:
         hit = self.ledger.cached(account_key)
         if hit:
             return AccountGuess.model_validate_json(hit)
+        if self.disabled_reason:
+            return None
         messages = self.build_messages(evidence)
         est = self._cost(len(SYSTEM + json.dumps(messages)) // 3 + 50, self.max_tokens)
         if self.ledger.spent_usd() + est > self.budget:
@@ -77,7 +80,11 @@ class AccountNamer:
         except anthropic.RateLimitError:
             status = "rate_limited"
         except anthropic.APIStatusError as e:
+            msg = str(getattr(e, "message", e)).lower()
             status = f"api_error_{e.status_code}"
+            if "credit" in msg or "billing" in msg or e.status_code in (401, 403):
+                status += ":credit_or_auth"
+                self.disabled_reason = status
         except anthropic.APIConnectionError:
             status = "connection_error"
         except ValidationError:

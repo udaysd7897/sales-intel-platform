@@ -96,3 +96,13 @@ def test_large_footprint_penalised():
 def test_fit_never_negative():
     fit = FitEvidence(False, False, False, False, False, False, large_footprint=True)
     assert score_account([host(1, "web")], fit, CFG).fit == 0
+
+
+def test_provider_sector_penalised():
+    fit = FitEvidence(own_asn=False, org_ne_isp=True, ov_ev_cert=False, business_device=True,
+                      attributed_domain=True, priority_sector=False, provider_sector=True)
+    assert score_account([host(1, "web")], fit, CFG).fit == 0.05
+
+
+def test_footprint_threshold_is_30_hosts():
+    assert CFG.scoring["fit"]["large_footprint_hosts"] == 30

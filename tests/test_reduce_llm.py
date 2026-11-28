@@ -51,3 +51,18 @@ def test_llm_store_persists_across_runs(pilot_out, tmp_path):
     assert len(f1.keys) == 2 and len(f2.keys) == 0
     c = duckdb.connect(str(tmp_path / "b.duckdb"), read_only=True)
     assert c.sql("select count(*) from accounts where llm_name is not null").fetchall() == [(2,)]
+
+
+def test_cached_names_applied_outside_naming_window(pilot_out, tmp_path):
+    base = load_config()
+    mk = lambda n: dataclasses.replace(base, scoring=dict(base.scoring, llm=dict(base.scoring["llm"], max_accounts=n)))
+    store = tmp_path / "llm_store.duckdb"
+    args = (f"{pilot_out}/observations/*/*.parquet", f"{pilot_out}/drops/*.parquet", FIX / "ref")
+    run_reduce(*args, tmp_path / "a.duckdb", llm=True, llm_client=SimpleNamespace(messages=Fake()), cfg=mk(2),
+               llm_store=store)
+    f2 = Fake()
+    run_reduce(*args, tmp_path / "b.duckdb", llm=True, llm_client=SimpleNamespace(messages=f2), cfg=mk(0),
+               llm_store=store)
+    c = duckdb.connect(str(tmp_path / "b.duckdb"), read_only=True)
+    assert len(f2.keys) == 0
+    assert c.sql("select count(*) from accounts where llm_name is not null").fetchall() == [(2,)]

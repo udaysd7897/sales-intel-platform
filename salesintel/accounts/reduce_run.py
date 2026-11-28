@@ -51,6 +51,7 @@ def _fit_evidence(key: str, rows: pd.DataFrame, sector: str | None, cfg: Config)
         attributed_domain="." in key and " " not in key,
         priority_sector=bool(sector) and sector in cfg.scoring["sectors"]["priority"],
         large_footprint=len(rows) > cfg.scoring["fit"]["large_footprint_hosts"],
+        provider_sector=bool(sector) and sector in cfg.scoring["fit"].get("provider_sectors", []),
     )
 
 
@@ -120,6 +121,13 @@ def run_reduce(obs_glob: str, drops_glob: str, ref_dir: Path, out_db: Path, llm:
                 if g:
                     sectors[key] = g.sector
                     names[key] = g.model_dump()
+        from salesintel.llm.namer import AccountGuess
+        known = set(accounts["account_key"])
+        for key, js in store_con.execute("select account_key, output_json from llm_cache").fetchall():
+            if key in known and key not in names:   # paid-for names outside this run's naming window
+                g = AccountGuess.model_validate_json(js)
+                sectors[key] = g.sector
+                names[key] = g.model_dump()
         for t in ("llm_ledger", "llm_cache"):   # copy the cumulative store into this build
             con.register(f"_{t}", store_con.execute(f"select * from {t}").df())
             con.execute(f"create or replace table {t} as select * from _{t}")

@@ -53,8 +53,11 @@ attributed_domain = 0.2
 priority_sector = 0.1
 cap = 1.0
 # SMB/mid-market focus (spec §11b): very large internet footprints are enterprises/universities/telcos
-large_footprint_hosts = 100
+large_footprint_hosts = 30
 large_footprint_penalty = 0.5
+# accounts the LLM identifies as infrastructure providers are not end customers
+provider_sectors = ["hosting", "telecom"]
+provider_sector_penalty = 0.5
 
 [thresholds]
 clock_skew_minutes = 15
