@@ -1,0 +1,69 @@
+from datetime import date
+from pathlib import Path
+
+import pytest
+
+from salesintel.config import load_config
+from salesintel.io import slim
+from salesintel.models import DeviceClass
+from salesintel.pipeline.identify import identify
+from salesintel.reference.recog import RecogDB
+
+XML = Path(__file__).parent / "fixtures" / "ref" / "recog" / "xml"
+
+
+@pytest.fixture(scope="module")
+def ctx():
+    return RecogDB.load(XML), load_config()
+
+
+def ident(ctx, pilot_by_ip, ip):
+    recog, cfg = ctx
+    return identify(slim(pilot_by_ip[ip]), recog, cfg)
+
+
+def test_fortigate_build_date(ctx, pilot_by_ip):
+    i = ident(ctx, pilot_by_ip, "186.86.124.125")
+    assert i.device_class == DeviceClass.EDGE_SECURITY
+    assert i.fw_build_date == date(2024, 5, 14)
+    assert (i.vendor, i.product) == ("fortinet", "fortios")
+
+
+def test_ivu_is_ot(ctx, pilot_by_ip):
+    i = ident(ctx, pilot_by_ip, "63.231.92.59")
+    assert i.device_class == DeviceClass.OT
+    assert i.product == "i-Vu"
+
+
+def test_newark_collab(ctx, pilot_by_ip):
+    i = ident(ctx, pilot_by_ip, "208.68.191.7")
+    assert i.os == "Windows Server 2008 R2"
+    assert i.device_class == DeviceClass.COLLABORATION
+
+
+def test_ps5_consumer(ctx, pilot_by_ip):
+    assert ident(ctx, pilot_by_ip, "90.39.144.183").device_class == DeviceClass.CONSUMER
+
+
+def test_hue_consumer(ctx, pilot_by_ip):
+    assert ident(ctx, pilot_by_ip, "212.92.83.73").device_class == DeviceClass.CONSUMER
+
+
+def test_dahua_cctv(ctx, pilot_by_ip):
+    i = ident(ctx, pilot_by_ip, "85.221.196.190")
+    assert i.device_class == DeviceClass.CCTV
+    assert i.version == "3.210.0002.0"
+
+
+def test_recog_vendors_recorded(ctx, pilot_by_ip):
+    assert "moxa" in ident(ctx, pilot_by_ip, "139.9.44.223").recog_vendors
+
+
+def test_unknown_row_does_not_crash(ctx):
+    recog, cfg = ctx
+    i = identify({"port": 4444, "timestamp": "2026-11-27T00:00:00"}, recog, cfg)
+    assert i.device_class == DeviceClass.UNKNOWN
+
+
+def test_ipsec_vpn_is_edge(ctx, pilot_by_ip):
+    assert ident(ctx, pilot_by_ip, "64.27.67.79").device_class == DeviceClass.EDGE_SECURITY
