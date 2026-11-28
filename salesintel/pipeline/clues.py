@@ -62,10 +62,15 @@ def _provider_ptr(host: str, ip: str | None, cfg: Config) -> bool:
         return True
     if any(re.search(p, h) for p in cfg.lists.get("residential_patterns", ())):
         return True
-    if ip and "." in ip:
-        o = ip.split(".")
-        if "".join(o) in h.replace("-", "").replace(".", "") or f"{o[2]}-{o[3]}" in h or f"{o[3]}-{o[2]}" in h:
+    if ip and ip.count(".") == 3:
+        o = [int(x) for x in ip.split(".")]
+        if "".join(map(str, o)) in re.sub(r"\D", "", h) or "".join(f"{x:02x}" for x in o) in h:
             return True
+        runs = [int(x) for x in re.findall(r"\d+", h) if len(x) <= 3]
+        pairs = {(runs[i], runs[i + 1]) for i in range(len(runs) - 1)}
+        for a, b in zip(o, o[1:]):
+            if (a, b) in pairs or (b, a) in pairs:
+                return True
     return bool(PROVIDER_LABEL.fullmatch(h.split(".")[0]))
 
 

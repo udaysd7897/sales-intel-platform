@@ -72,6 +72,9 @@ def classify_noise(row: dict, ident: Identity, cfg: Config, has_customer_clue: b
         return DropReason.SANCTIONED
     if _is_honeypot(row, ident, cfg):
         return DropReason.HONEYPOT
+    asn = (row.get("asn") or "").lower()
+    if asn in cfg.lists.get("cdn_asns", frozenset()):
+        return DropReason.INFRA  # CDN edge: whatever the cert says, the banner describes the CDN, not the customer
     if is_infra_asn(row, cfg) and not has_customer_clue:
         return DropReason.INFRA
     if _is_hostile(row, cfg):

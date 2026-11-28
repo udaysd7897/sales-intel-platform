@@ -55,5 +55,22 @@ def test_honeypot_tag(ctx, pilot_by_ip):
     assert drop(ctx, pilot_by_ip, "60.205.134.118", False) == DropReason.HONEYPOT
 
 
-def test_customer_clue_keeps_cloud_workload(ctx, pilot_by_ip):
-    assert drop(ctx, pilot_by_ip, "1.0.0.1", True) is None
+def test_customer_clue_keeps_cloud_workload(ctx):
+    recog, cfg = ctx
+    row = {"ip_str": "52.1.2.3", "port": 443, "asn": "AS14618", "org": "Amazon.com", "isp": "Amazon.com",
+           "http": {"title": "Acme portal"}, "timestamp": "2026-11-27T00:00:00"}
+    assert classify_noise(row, identify(row, recog, cfg), cfg, True) is None
+
+
+def test_cdn_dropped_even_with_customer_cert(ctx):
+    recog, cfg = ctx
+    row = {"ip_str": "45.60.1.1", "port": 443, "asn": "AS19551", "org": "Incapsula Inc", "isp": "Incapsula Inc",
+           "http": {"title": "Acme"}, "timestamp": "2026-11-27T00:00:00"}
+    assert classify_noise(row, identify(row, recog, cfg), cfg, True) == DropReason.INFRA
+
+
+def test_hosting_asn_without_clue_is_infra(ctx):
+    recog, cfg = ctx
+    row = {"ip_str": "149.248.1.1", "port": 8080, "asn": "AS40509", "org": "Fly.io, Inc.", "isp": "Fly.io, Inc.",
+           "timestamp": "2026-11-27T00:00:00"}
+    assert classify_noise(row, identify(row, recog, cfg), cfg, False) == DropReason.INFRA

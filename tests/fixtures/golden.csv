@@ -1,0 +1,14 @@
+ip,port,expected
+1.0.0.1,80,infra
+212.92.83.73,80,consumer
+90.39.144.183,41800,consumer
+2.181.48.4,37777,sanctioned
+85.221.196.190,37777,residential
+139.9.44.223,8029,honeypot
+3.11.68.121,7002,honeypot
+192.236.187.90,8085,hostile
+208.68.191.7,443,kept:newarkohio.net
+162.44.60.14,443,kept:iqvia.com
+186.86.124.125,10443,kept
+63.231.92.59,443,kept
+38.188.186.6,3000,kept

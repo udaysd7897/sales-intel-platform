@@ -1,0 +1,7 @@
+# CDN/edge networks: observations describe the CDN even when a customer cert is served -> always infra
+AS13335
+AS19551
+AS20940
+AS16625
+AS54113
+AS209242

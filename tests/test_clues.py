@@ -51,3 +51,37 @@ def test_shared_hosting_cert_skipped():
            "ssl": {"cert": {"subject": {"CN": "shop00-a.com"}, "issuer": {"CN": "R3", "O": "Let's Encrypt"},
                             "extensions": [{"name": "subjectAltName", "data": "0\\x82" + sans}]}}}
     assert not [c for c in extract_clues(row, load_config()) if c.kind == "cert_domain"]
+
+
+def _rdns(ip, host, asn="AS7843"):
+    row = {"ip_str": ip, "asn": asn, "org": "Charter", "isp": "Charter", "hostnames": [host]}
+    return [c for c in extract_clues(row, load_config()) if c.kind == "rdns_domain"]
+
+
+def test_zero_padded_octets_ptr_not_clue():
+    assert not _rdns("66.24.233.21", "syn-066-024-233-021.res.spectrum.com")
+
+
+def test_hex_ip_ptr_not_clue():
+    assert not _rdns("91.15.223.201", "p5b0fdfc9.dip0.t-ipconnect.de")
+
+
+def test_partial_octets_ptr_not_clue():
+    assert not _rdns("97.177.249.187", "187.sub-97-177-249.myvzw.com")
+
+
+def test_company_ptr_still_a_clue():
+    assert _rdns("208.68.191.7", "nfd.newarkohio.net")
+
+
+def test_platform_cert_domain_not_clue():
+    row = {"ip_str": "1.2.3.4", "asn": "AS8075", "org": "Microsoft", "isp": "Microsoft",
+           "ssl": {"cert": {"subject": {"CN": "*.azurecontainerapps.io"}, "issuer": {"O": "Microsoft", "CN": "x"}}}}
+    assert not [c for c in extract_clues(row, load_config()) if c.kind == "cert_domain"]
+
+
+def test_vendor_default_and_ddns_domains_not_clues():
+    for cn in ("vigor.draytek.com", "tplinkwifi.net", "fritz.box", "office.synology.me", "www.example.com"):
+        row = {"ip_str": "9.9.9.9", "asn": "AS1", "org": "x", "isp": "y",
+               "ssl": {"cert": {"subject": {"CN": cn}, "issuer": {"CN": "ca", "O": "Some CA"}}}}
+        assert not [c for c in extract_clues(row, load_config()) if c.kind == "cert_domain"], cn
