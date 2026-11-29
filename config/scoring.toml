@@ -22,6 +22,8 @@ rdp_nla_off_bonus = 5
 database = 20
 cctv = 15
 collaboration = 10
+infra_mgmt = 20
+nas = 15
 
 [staleness]
 eol = 15
@@ -54,6 +56,7 @@ priority_sector = 0.1
 cap = 1.0
 # SMB/mid-market focus (spec §11b): very large internet footprints are enterprises/universities/telcos
 large_footprint_hosts = 30
+large_footprint_fqdns = 30   # distinct DNS names across the whole file
 large_footprint_penalty = 0.5
 # accounts the LLM identifies as infrastructure providers are not end customers
 provider_sectors = ["hosting", "telecom"]

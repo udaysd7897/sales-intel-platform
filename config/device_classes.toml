@@ -1,15 +1,20 @@
 # Keyword (lowercase substring) -> device class. Checked in `order`; first hit wins.
 # Haystack: identified vendor/product/os, Shodan product, cpe23, http title, server header,
 # Recog hw.device, and http header NAMES (e.g. sprequestguid => SharePoint).
-order = ["consumer", "ot", "edge_security", "cctv", "collaboration", "remote_access", "database", "mail"]
-business_only = ["edge_security", "ot", "collaboration", "database"]
+order = ["consumer", "ot", "edge_security", "infra_mgmt", "cctv", "nas", "collaboration", "remote_access", "database", "mail"]
+business_only = ["edge_security", "ot", "collaboration", "database", "infra_mgmt"]
 
 [keywords]
 consumer = []   # filled from lists/consumer_markers.txt at load time
-ot = ["i-vu", "omron", "modbus", "niagara", "scada", "bacnet", "plc", "siemens simatic", "schneider"]
+ot = ["i-vu", "omron", "modbus", "niagara", "scada", "bacnet", "simatic", "siemens s7", "schneider"]
 edge_security = ["fortigate", "fortinet", "fortios", "sonicwall", "sonicos", "check point", "firewall-1", "draytek", "vigor",
                  "sophos", "palo alto", "pan-os", "globalprotect", "pfsense", "cisco asa", "watchguard", "firewall",
-                 "vpn", "pulse secure", "ivanti connect", "citrix gateway", "netscaler", "opengear", "mikrotik", "strongswan", "pix", "ipsec", "isakmp", "racoon"]
+                 "vpn", "pulse secure", "ivanti connect", "citrix gateway", "netscaler", "opengear", "mikrotik", "strongswan", "cisco pix", "ipsec", "isakmp", "racoon"]
+# ransomware-favourite infrastructure (missed-signals review #7): ESXiArgs, Cl0p MOVEit/GoAnywhere, ScreenConnect
+infra_mgmt = ["vmware authentication daemon", "vmware esxi", "vsphere", "vcenter", "id_eesx", "integrated lights-out",
+              "hp ilo", "idrac", "megarac", "moveit transfer", "goanywhere", "crushftp", "cleo harmony",
+              "screenconnect", "simplehelp", "kaseya", "n-able"]
+nas = ["synology", "diskstation", "qnap", "terramaster", "readynas"]
 cctv = ["dahua", "hikvision", "dw spectrum", "cp plus", "intelbras", "amcrest", "nvr", "dvr", "xvr", "ip camera", "webcam"]
 collaboration = ["sharepoint", "sprequestguid", "microsoftsharepointteamservices", "domino", "nextcloud", "owncloud",
                  "grafana", "tableau", "exchange", "outlook web", "confluence", "jira", "gitlab", "jenkins"]
@@ -21,6 +26,7 @@ mail = ["smtp", "postfix", "exim", "mailenable", "dovecot", "imap", "pop3"]
 remote_access = [3389, 5900, 5901, 21116, 21115]
 database = [3306, 5432, 27017, 6379, 9200, 5672, 1433, 11211, 5984]
 edge_security = [500, 4500]
+infra_mgmt = [902, 623]
 ot = [502, 102, 9600, 47808, 20000, 44818, 1911, 2404]
 cctv = [37777, 34567]
 mail = [25, 465, 587, 993, 995, 110, 143]

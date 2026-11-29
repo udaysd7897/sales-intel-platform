@@ -19,7 +19,7 @@ LABEL_DIR = Path("data/labels")
 CLASSES = ("business", "home", "infra", "honeypot", "other")
 BUSINESS_CLASSES = {DeviceClass.EDGE_SECURITY.value, DeviceClass.OT.value, DeviceClass.COLLABORATION.value,
                     DeviceClass.DATABASE.value, DeviceClass.REMOTE_ACCESS.value, DeviceClass.CCTV.value,
-                    DeviceClass.MAIL.value}
+                    DeviceClass.MAIL.value, DeviceClass.INFRA_MGMT.value}
 
 
 def predicted_class(out) -> str:

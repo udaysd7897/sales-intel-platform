@@ -87,6 +87,22 @@ class EolIndex:
                 best, best_len = r, len(cparts)
         return best
 
+    def release(self, slug: str, cycle: str, on: date) -> tuple[bool | None, date | None]:
+        rel = next((r for r in self.releases.get(slug) or [] if str(r.get("releaseCycle")) == cycle), None)
+        return self._status(rel, on)
+
+    @staticmethod
+    def _status(rel: dict | None, on: date) -> tuple[bool | None, date | None]:
+        if rel is None:
+            return None, None
+        eol = rel.get("eol")
+        if eol is True:
+            return True, None
+        if eol is False or eol is None:
+            return False, None
+        d = _as_date(eol)
+        return (d <= on, d) if d else (None, None)
+
     def lookup(self, text: str | None, version: str | None, on: date) -> tuple[bool | None, date | None]:
         if not text:
             return None, None

@@ -66,3 +66,28 @@ slug = "ubuntu"
 [[map]]
 match = 'freebsd'
 slug = "freebsd"
+
+# ---- added from the missed-signals review (2026-11-29) ----
+[[map]]
+match = 'windows server 2008(?! r2)'
+slug = "windows-server"
+cycle = "2008-sp2"
+
+[[map]]
+match = 'windows server 2012(?! r2)'
+slug = "windows-server"
+cycle = "2012"
+
+[[map]]
+match = 'windows server 2003'
+slug = "windows-server"
+cycle = "2003-sp2"
+
+[[map]]
+match = 'windows (server )?2000'
+slug = "windows-server"
+cycle = "2000"
+
+[[map]]
+match = 'exchange'
+slug = "msexchange"

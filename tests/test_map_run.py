@@ -74,3 +74,17 @@ def test_run_map_cli_parallel(tmp_path):
     assert out.returncode == 0, out.stderr
     stats = json.loads(out.stdout[out.stdout.index("{"):])
     assert stats["rows"] == 100 and stats["kept"] + sum(stats["drops"].values()) == 100
+
+
+def test_footprint_names_include_dropped_rows(tmp_path):
+    import json as _json
+    import duckdb
+    rows = [{"ip_str": "104.16.0.1", "port": 443, "transport": "tcp", "asn": "AS13335", "org": "Cloudflare",
+             "isp": "Cloudflare", "location": {"country_code": "US"}, "timestamp": "2026-11-27T00:00:00",
+             "hostnames": ["www.acme.com"], "ssl": {"cert": {"subject": {"CN": "shop.acme.com"}, "issuer": {"O": "LE"}}}}]
+    p = tmp_path / "in.jsonl"
+    p.write_text("\n".join(_json.dumps(r) for r in rows) + "\n")
+    stats = run_map(p, tmp_path / "out", FIX / "ref", workers=1, file_id="t")
+    assert stats.kept == 0
+    got = duckdb.sql(f"select domain, fqdn from read_parquet('{tmp_path}/out/names/t/*.parquet') order by fqdn").fetchall()
+    assert got == [("acme.com", "shop.acme.com"), ("acme.com", "www.acme.com")]

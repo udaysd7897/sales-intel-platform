@@ -45,6 +45,18 @@ def _server(row: dict) -> str:
 SSH_DISTRO = re.compile(r"^SSH-[\d.]+-OpenSSH_\S+ (Ubuntu|Debian|Raspbian|FreeBSD)", re.I)
 
 
+def _exchange_cycle(build: str) -> str | None:
+    """Exchange build -> product cycle: 15.0 = 2013, 15.1 = 2016, 15.2 < 2562 = 2019, 15.2.2562+ = SE."""
+    parts = [int(x) for x in re.findall(r"\d+", build)[:3]]
+    if len(parts) < 2:
+        return None
+    major = tuple(parts[:2])
+    if major == (15, 2):
+        return "subscription" if len(parts) > 2 and parts[2] >= 2562 else "2019"
+    return {(15, 1): "2016", (15, 0): "2013", (14, 3): "2010", (14, 2): "2010", (14, 1): "2010",
+            (14, 0): "2010", (8, 3): "2007", (8, 2): "2007", (8, 1): "2007", (8, 0): "2007"}.get(major)
+
+
 def _distro_build(row: dict) -> bool:
     return bool(DISTRO_BUILD.search(_server(row)) or SSH_DISTRO.search(row.get("data") or ""))
 
@@ -88,16 +100,31 @@ class Enricher:
         for e in ref.kev.values():
             self._kev_by_vendor.setdefault(e.vendor.lower(), []).append(_tokens(e.product))
         self._eol = lru_cache(maxsize=200_000)(self._eol_uncached)
+        self._pkgs = [(re.compile(p["match"], re.I), p["slug"], str(p["cycle"]), p["label"])
+                      for p in cfg.distro_packages.get("pkg", [])]
 
     def eol_cache_info(self):
         return self._eol.cache_info()
 
-    def _eol_uncached(self, os_name, product, version, on: date):
-        for text, ver in ((os_name, None), (product, version)):
-            res = self.ref.eol.lookup(text, ver, on)
-            if res[0] is not None:
-                return res
-        return None, None
+    def _eol_uncached(self, os_name, product, version, on: date, banner: str, distro: bool, exch_build: str):
+        """(eol, eol_date, subject). Order: distro package -> Exchange build -> OS -> upstream product.
+
+        A distro-tagged build is patched by the distro, so the upstream branch's EOL never applies to it."""
+        for rx, slug, cycle, label in self._pkgs:
+            if rx.search(banner):
+                eol, d = self.ref.eol.release(slug, cycle, on)
+                return eol, d, label
+        if exch_build:
+            cycle = _exchange_cycle(exch_build)
+            if cycle:
+                eol, d = self.ref.eol.release("msexchange", cycle, on)
+                return eol, d, f"Exchange Server {cycle}"
+        candidates = [(os_name, None)] if distro else [(os_name, None), (product, version)]
+        for text, ver in candidates:
+            eol, d = self.ref.eol.lookup(text, ver, on)
+            if eol is not None:
+                return eol, d, " ".join(x for x in (text, ver) if x)
+        return None, None, None
 
     def _kev_family(self, ident: Identity) -> bool:
         if ident.version or not ident.vendor or not ident.product:
@@ -124,8 +151,13 @@ class Enricher:
                           ransomware=bool(ransomware), relevant=relevant, suppressed_by=suppressed)
 
     def enrich(self, row: dict, ident: Identity, scan_date: date) -> Enrichment:
-        eol, eol_date = self._eol(ident.os, ident.product, ident.version, scan_date)
+        banner = f"{_server(row)} {(row.get('data') or '').splitlines()[0] if row.get('data') else ''}"
+        exch = (row.get("microsoft_exchange") or {}).get("build_number") or \
+            ((row.get("http") or {}).get("headers") or {}).get("x-owa-version") or ""
+        eol, eol_date, subject = self._eol(ident.os, ident.product, ident.version, scan_date, banner,
+                                           _distro_build(row), str(exch))
         terms = _identity_terms(row, ident)
         vulns = row.get("vulns") or {}
         cves = tuple(self._finding(cve, v or {}, row, ident, terms) for cve, v in vulns.items())
-        return Enrichment(eol=eol, eol_date=eol_date, cves=cves, kev_family=self._kev_family(ident))
+        return Enrichment(eol=eol, eol_date=eol_date, cves=cves, kev_family=self._kev_family(ident),
+                          eol_subject=subject if eol else None)

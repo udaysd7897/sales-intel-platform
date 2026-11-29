@@ -140,3 +140,28 @@ def extract_clues(row: dict, cfg: Config) -> list[Clue]:
 
 def has_customer_clue(clues: list[Clue]) -> bool:
     return any(c.strength in ("strong", "medium") for c in clues)
+
+
+def footprint_names(raw: dict) -> set[tuple[str, str, str]]:
+    """(registrable domain, fqdn, /24) for every DNS name a row reveals, dropped rows included.
+
+    Size proxy (missed-signals review #2): a company's estate behind CDNs/clouds is invisible to host counts
+    but its names still appear in hostnames and certificates."""
+    ip = str(raw.get("ip_str") or "")
+    net = ip.rsplit(".", 1)[0] if "." in ip else ip.rsplit(":", 4)[0]
+    names = list(raw.get("hostnames") or [])
+    cert = ((raw.get("ssl") or {}).get("cert")) or {}
+    if (cert.get("subject") or {}).get("CN"):
+        names.append(cert["subject"]["CN"])
+    for ext in cert.get("extensions") or []:
+        if ext.get("name") == "subjectAltName" and isinstance(ext.get("data"), str):
+            names += san_names(ext["data"])
+    out = set()
+    for n in names:
+        if not isinstance(n, str):
+            continue
+        fq = n.strip().lower().lstrip("*.").rstrip(".")
+        d = registrable(fq)
+        if d:
+            out.add((d, fq, net))
+    return out

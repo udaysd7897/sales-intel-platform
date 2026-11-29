@@ -1,0 +1,77 @@
+# Distro-packaged server builds -> the OS release that ships them (endoflife.date slug + cycle).
+# A distro package keeps its upstream version number but is patched by the distro, so its EOL is the
+# distro release's EOL, not the upstream branch's. Only versions that pin exactly one release are listed.
+# `match` is a case-insensitive regex over the HTTP Server header or the SSH banner (row.data).
+# From the independent missed-signals review (exploration/review/missed_signals.md #1), 2026-11-29.
+
+[[pkg]]
+match = 'Apache/2\.4\.6 \(CentOS\)'
+slug = "centos"
+cycle = "7"
+label = "CentOS 7"
+
+[[pkg]]
+match = 'Apache/2\.2\.15 \(CentOS\)'
+slug = "centos"
+cycle = "6"
+label = "CentOS 6"
+
+[[pkg]]
+match = 'Apache/2\.4\.18 \(Ubuntu\)|nginx/1\.10\.3 \(Ubuntu\)|OpenSSH_7\.2p2 Ubuntu-4'
+slug = "ubuntu"
+cycle = "16.04"
+label = "Ubuntu 16.04"
+
+[[pkg]]
+match = 'Apache/2\.4\.29 \(Ubuntu\)|nginx/1\.14\.0 \(Ubuntu\)|OpenSSH_7\.6p1 Ubuntu-4'
+slug = "ubuntu"
+cycle = "18.04"
+label = "Ubuntu 18.04"
+
+[[pkg]]
+match = 'Apache/2\.4\.41 \(Ubuntu\)|nginx/1\.18\.0 \(Ubuntu\)|OpenSSH_8\.2p1 Ubuntu-4'
+slug = "ubuntu"
+cycle = "20.04"
+label = "Ubuntu 20.04"
+
+[[pkg]]
+match = 'Apache/2\.4\.52 \(Ubuntu\)|OpenSSH_8\.9p1 Ubuntu-3'
+slug = "ubuntu"
+cycle = "22.04"
+label = "Ubuntu 22.04"
+
+[[pkg]]
+match = 'Apache/2\.4\.58 \(Ubuntu\)|nginx/1\.24\.0 \(Ubuntu\)|OpenSSH_9\.6p1 Ubuntu-3'
+slug = "ubuntu"
+cycle = "24.04"
+label = "Ubuntu 24.04"
+
+[[pkg]]
+match = 'Apache/2\.4\.10 \(Debian\)|OpenSSH_6\.7p1 Debian-5'
+slug = "debian"
+cycle = "8"
+label = "Debian 8"
+
+[[pkg]]
+match = 'Apache/2\.4\.25 \(Debian\)|OpenSSH_7\.4p1 Debian-10\+deb9'
+slug = "debian"
+cycle = "9"
+label = "Debian 9"
+
+[[pkg]]
+match = 'Apache/2\.4\.38 \(Debian\)|OpenSSH_7\.9p1 Debian-10\+deb10'
+slug = "debian"
+cycle = "10"
+label = "Debian 10"
+
+[[pkg]]
+match = 'OpenSSH_8\.4p1 Debian-5\+deb11'
+slug = "debian"
+cycle = "11"
+label = "Debian 11"
+
+[[pkg]]
+match = 'OpenSSH_9\.2p1 Debian-2\+deb12'
+slug = "debian"
+cycle = "12"
+label = "Debian 12"

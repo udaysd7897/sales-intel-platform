@@ -10,7 +10,8 @@ import pandas as pd
 from salesintel.pipeline.clues import HOSTING_WORDS, ISP_WORDS
 
 STRONG_KINDS = {"cert_domain", "ntlm_domain", "cert_org"}
-BUSINESS_CLASSES = {"edge_security", "ot", "collaboration", "database", "remote_access", "cctv", "mail"}
+BUSINESS_CLASSES = {"edge_security", "ot", "collaboration", "database", "remote_access", "cctv", "mail",
+                    "infra_mgmt"}
 MAX_ASNS_PER_ACCOUNT = 5          # a key spread over more networks is a platform/provider, not one customer
 ISP_PTR_MIN_HOSTS = 25            # rdns-only keys this large on ISP/hosting networks are the provider's PTR zone
 
@@ -103,10 +104,11 @@ def resolve_accounts(con: duckdb.DuckDBPyConnection, obs_glob: str) -> None:
             "clues_json": json.dumps({"strong": sorted(strong_kinds), "medium": sorted(medium_kinds),
                                       "kinds": dict(kinds)}),
             "n_hosts": len(rows), "first_seen": rows["scan_ts"].min(), "last_seen": rows["scan_ts"].max(),
+            "cert_orgs_json": json.dumps(sorted(set(orgs))[:10]),
         })
 
     acc = pd.DataFrame(accounts, columns=["account_key", "display_name", "attribution_confidence", "clues_json",
-                                          "n_hosts", "first_seen", "last_seen"])
+                                          "n_hosts", "first_seen", "last_seen", "cert_orgs_json"])
     con.register("acc_df", acc)
     con.execute("create or replace table accounts as select * from acc_df")
     rej = pd.DataFrame({"account_key": sorted(rejected)}, dtype="object")

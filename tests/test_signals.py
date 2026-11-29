@@ -97,3 +97,12 @@ def test_last_modified_on_web_page_is_not_firmware_age(ctx):
     assert ident.device_class == "web"
     s = row_signals(row, ident, enr.enrich(row, ident, ident.fw_build_date or __import__("datetime").date(2026, 11, 27)), cfg)
     assert "firmware_age_years" not in s
+
+
+def test_esxi_exposed_is_exposure_signal(ctx):
+    ref, cfg, enr = ctx
+    row = {"ip_str": "1.2.3.4", "port": 902, "timestamp": "2026-11-27T00:00:00",
+           "product": "VMware Authentication Daemon", "data": "220 VMware Authentication Daemon Version 1.10"}
+    ident = identify(row, ref.recog, cfg)
+    s = row_signals(row, ident, enr.enrich(row, ident, scan_date(row)), cfg)
+    assert s["exposure_class"].value == "infra_mgmt"

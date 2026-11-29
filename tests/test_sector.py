@@ -11,3 +11,19 @@ from salesintel.accounts.sector import rule_sector
 ])
 def test_rule_sector(key, expected):
     assert rule_sector(key) == expected
+
+
+from salesintel.accounts.sector import cert_org_sector
+
+
+@pytest.mark.parametrize("orgs,expected", [
+    (["SPRINGHILL MEMORIAL HOSPITAL"], "healthcare"),
+    (["PEREZ LLORCA ABOGADOS SLP."], "legal"),
+    (["Protective Industrial Products, Inc"], "manufacturing"),
+    (["First Community Credit Union"], "finance"),
+    (["Acme Bank", "Acme Hospital"], None),                 # two sectors -> ambiguous
+    (["A Clinic", "B Ltd", "C Ltd", "D Ltd"], None),        # > 3 cert orgs -> multi-tenant front door
+    (["Acme Widgets Ltd"], None),
+])
+def test_cert_org_sector(orgs, expected):
+    assert cert_org_sector(orgs) == expected

@@ -87,3 +87,52 @@ def test_rule_sector_applied_without_llm(tmp_path):
     run_reduce(str(obs / "*.parquet"), str(tmp_path / "d.parquet"), FIX / "ref", db, llm=False)
     c = duckdb.connect(str(db), read_only=True)
     assert c.sql("select sector from accounts where account_key='smalltown.edu'").fetchall() == [("education",)]
+
+
+def test_cert_org_sector_applied(tmp_path):
+    import json as _json
+    import pyarrow as pa, pyarrow.parquet as pq
+    clue = _json.dumps([{"kind": "cert_domain", "value": "springhill.org", "strength": "strong", "field": "cn"},
+                        {"kind": "cert_org", "value": "SPRINGHILL MEMORIAL HOSPITAL", "strength": "strong",
+                         "field": "ssl.cert.subject.O"}])
+    sig = _json.dumps({"exposure_class": {"value": "remote_access", "evidence": "rdp"}})
+    row = dict(file_id="t", host_id="6.6.6.6:3389/tcp", ip="6.6.6.6", port=3389, transport="tcp",
+               scan_ts="2026-11-27T00:00:00", country="US", city="X", asn="AS9", org="X", isp="Some ISP",
+               vendor=None, product=None, version=None, os=None, device_class="remote_access", fw_build_date=None,
+               signals=sig, attribution_clues=clue, account_key="springhill.org", evidence="{}")
+    obs = tmp_path / "obs"
+    obs.mkdir()
+    pq.write_table(pa.Table.from_pylist([row]), obs / "o.parquet")
+    pq.write_table(pa.Table.from_pylist([{"file_id": "t", "reason": "infra", "count": 1, "sample_host_ids": []}]),
+                   tmp_path / "d.parquet")
+    db = tmp_path / "app.duckdb"
+    run_reduce(str(obs / "*.parquet"), str(tmp_path / "d.parquet"), FIX / "ref", db, llm=False)
+    c = duckdb.connect(str(db), read_only=True)
+    assert c.sql("select sector from accounts where account_key='springhill.org'").fetchall() == [("healthcare",)]
+
+
+def test_wide_name_footprint_is_large(tmp_path):
+    import json as _json
+    import pyarrow as pa, pyarrow.parquet as pq
+    clue = _json.dumps([{"kind": "cert_domain", "value": "bigco.com", "strength": "strong", "field": "cn"}])
+    sig = _json.dumps({"exposure_class": {"value": "remote_access", "evidence": "rdp"}})
+    row = dict(file_id="t", host_id="7.7.7.7:3389/tcp", ip="7.7.7.7", port=3389, transport="tcp",
+               scan_ts="2026-11-27T00:00:00", country="US", city="X", asn="AS9", org="X", isp="Some ISP",
+               vendor=None, product=None, version=None, os=None, device_class="remote_access", fw_build_date=None,
+               signals=sig, attribution_clues=clue, account_key="bigco.com", evidence="{}")
+    (tmp_path / "obs").mkdir()
+    pq.write_table(pa.Table.from_pylist([row]), tmp_path / "obs" / "o.parquet")
+    (tmp_path / "names").mkdir()
+    pq.write_table(pa.Table.from_pylist([{"domain": "bigco.com", "fqdn": f"h{i}.bigco.com", "net24": f"10.0.{i % 3}"}
+                                         for i in range(40)]), tmp_path / "names" / "n.parquet")
+    pq.write_table(pa.Table.from_pylist([{"file_id": "t", "reason": "infra", "count": 1, "sample_host_ids": []}]),
+                   tmp_path / "d.parquet")
+    fits = []
+    for names in (None, str(tmp_path / "names" / "*.parquet")):
+        db = tmp_path / f"app{len(fits)}.duckdb"
+        run_reduce(str(tmp_path / "obs" / "*.parquet"), str(tmp_path / "d.parquet"), FIX / "ref", db, llm=False,
+                   names_glob=names)
+        c = duckdb.connect(str(db), read_only=True)
+        fits.append(c.sql("select fit from account_scores where account_key='bigco.com'").fetchall()[0][0])
+        c.close()
+    assert fits[1] < fits[0]

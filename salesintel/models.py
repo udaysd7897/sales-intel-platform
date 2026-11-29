@@ -26,6 +26,8 @@ class DeviceClass(StrEnum):
     DATABASE = "database"
     OT = "ot"
     CCTV = "cctv"
+    INFRA_MGMT = "infra_mgmt"   # hypervisor, server BMC, managed file transfer, remote-support portals
+    NAS = "nas"
     MAIL = "mail"
     COLLABORATION = "collaboration"
     WEB = "web"
@@ -65,6 +67,7 @@ class Enrichment:
     eol_date: date | None
     cves: tuple[CveFinding, ...] = ()
     kev_family: bool = False
+    eol_subject: str | None = None   # what reached end of life ("Ubuntu 18.04", "nginx 1.24")
 
 
 @dataclass(frozen=True)

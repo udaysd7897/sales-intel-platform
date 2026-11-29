@@ -16,6 +16,7 @@ class Config:
     favicon_hashes: dict = field(default_factory=dict)
     eol_map: dict = field(default_factory=dict)
     relevance_rules: dict = field(default_factory=dict)
+    distro_packages: dict = field(default_factory=dict)
     lists: dict[str, frozenset[str]] = field(default_factory=dict)
 
 
@@ -42,5 +43,6 @@ def load_config(root: Path | None = None) -> Config:
         favicon_hashes=_read_toml(root / "favicon_hashes.toml"),
         eol_map=_read_toml(root / "eol_map.toml"),
         relevance_rules=_read_toml(root / "relevance_rules.toml"),
+        distro_packages=_read_toml(root / "distro_packages.toml"),
         lists=lists,
     )

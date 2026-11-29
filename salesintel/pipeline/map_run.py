@@ -24,7 +24,7 @@ import zstandard
 from salesintel.config import Config, load_config
 from salesintel.io import ZSTD_MAGIC, host_ip, slim
 from salesintel.models import Clue, DropReason, Observation
-from salesintel.pipeline.clues import extract_clues, has_customer_clue
+from salesintel.pipeline.clues import footprint_names, extract_clues, has_customer_clue
 from salesintel.pipeline.enrich import Enricher
 from salesintel.pipeline.filters import classify_noise
 from salesintel.pipeline.identify import identify, scan_date
@@ -109,7 +109,7 @@ def _init_worker(ref_dir: str, file_id: str):
 
 
 def _process_batch(lines: list[bytes]):
-    obs, drops, samples, malformed = [], Counter(), defaultdict(list), 0
+    obs, drops, samples, malformed, names = [], Counter(), defaultdict(list), 0, set()
     for line in lines:
         try:
             raw = orjson.loads(line)
@@ -119,6 +119,7 @@ def _process_batch(lines: list[bytes]):
         if not isinstance(raw, dict):
             malformed += 1
             continue
+        names |= footprint_names(raw)
         out = process_row(raw, _W["ref"], _W["enricher"], _W["cfg"], _W["file_id"])
         if isinstance(out, Observation):
             obs.append(_obs_record(out))
@@ -127,7 +128,7 @@ def _process_batch(lines: list[bytes]):
             drops[reason.value] += 1
             if len(samples[reason.value]) < SAMPLE_IDS:
                 samples[reason.value].append(hid)
-    return len(lines), malformed, obs, drops, samples
+    return len(lines), malformed, obs, drops, samples, names
 
 
 def _obs_record(o: Observation) -> dict:
@@ -174,8 +175,23 @@ def run_map(path: Path, out_dir: Path, ref_dir: Path, workers: int | None = None
     for old in obs_dir.glob("part-*.parquet"):
         old.unlink()
     (out_dir / "drops").mkdir(parents=True, exist_ok=True)
+    names_dir = out_dir / "names" / file_id
+    names_dir.mkdir(parents=True, exist_ok=True)
+    for old in names_dir.glob("part-*.parquet"):
+        old.unlink()
     stats, drops, samples = MapStats(), Counter(), defaultdict(list)
     buf: list[dict] = []
+    names_buf: set = set()
+    names_part = 0
+
+    def flush_names():
+        nonlocal names_part, names_buf
+        if names_buf:
+            d, f, n = zip(*names_buf)
+            pq.write_table(pa.table({"domain": list(d), "fqdn": list(f), "net24": list(n)}),
+                           names_dir / f"part-{names_part:05d}.parquet", compression="zstd")
+            names_part += 1
+            names_buf = set()
     part = 0
     t0 = time.time()
 
@@ -195,7 +211,10 @@ def run_map(path: Path, out_dir: Path, ref_dir: Path, workers: int | None = None
         pool = mp.get_context("spawn").Pool(workers, initializer=_init_worker, initargs=(str(ref_dir), file_id))
         results = pool.imap_unordered(_process_batch, _batches(path, chunk_lines, limit))
     try:
-        for n, malformed, obs, d, smp in results:
+        for n, malformed, obs, d, smp, nm in results:
+            names_buf |= nm
+            if len(names_buf) >= FLUSH_ROWS:
+                flush_names()
             stats.rows += n
             stats.malformed += malformed
             stats.kept += len(obs)
@@ -213,6 +232,7 @@ def run_map(path: Path, out_dir: Path, ref_dir: Path, workers: int | None = None
             pool.close()
             pool.join()
     flush()
+    flush_names()
     stats.drops = dict(drops)
     pq.write_table(pa.Table.from_pylist(
         [{"file_id": file_id, "reason": r, "count": c, "sample_host_ids": samples[r]} for r, c in drops.items()]

@@ -14,12 +14,12 @@ import duckdb
 import pandas as pd
 
 from salesintel.accounts.resolve import resolve_accounts
-from salesintel.accounts.sector import rule_sector
+from salesintel.accounts.sector import cert_org_sector, rule_sector
 from salesintel.accounts.score import FitEvidence, HostView, score_account, talking_points
 from salesintel.config import Config, load_config
 from salesintel.models import Signal
 
-BUSINESS_DEVICE = {"edge_security", "ot", "collaboration", "database"}
+BUSINESS_DEVICE = {"edge_security", "ot", "collaboration", "database", "infra_mgmt"}
 HOST_COLS = ["host_id", "ip", "port", "transport", "country", "city", "asn", "org", "vendor", "product", "version",
              "os", "device_class", "fw_build_date", "signals", "evidence"]
 
@@ -40,7 +40,7 @@ def _clue_list(js: str) -> list[dict]:
 
 
 def _fit_evidence(key: str, rows: pd.DataFrame, sector: str | None, cfg: Config,
-                  not_business: bool = False) -> FitEvidence:
+                  not_business: bool = False, wide_names: bool = False) -> FitEvidence:
     kinds = Counter()
     for js in rows["attribution_clues"]:
         for c in _clue_list(js):
@@ -52,10 +52,23 @@ def _fit_evidence(key: str, rows: pd.DataFrame, sector: str | None, cfg: Config,
         business_device=bool(set(rows["device_class"]) & BUSINESS_DEVICE),
         attributed_domain="." in key and " " not in key,
         priority_sector=bool(sector) and sector in cfg.scoring["sectors"]["priority"],
-        large_footprint=rows["ip"].nunique() > cfg.scoring["fit"]["large_footprint_hosts"],
+        large_footprint=wide_names or rows["ip"].nunique() > cfg.scoring["fit"]["large_footprint_hosts"],
         provider_sector=bool(sector) and sector in cfg.scoring["fit"].get("provider_sectors", []),
         not_business=not_business,
     )
+
+
+def _wide_name_keys(con, names_glob: str, keys: set, cfg: Config) -> set:
+    """Accounts whose DNS-name estate across the WHOLE file (CDN/cloud rows included) is large: a size proxy
+    host counts miss (missed-signals review #2: flags 10/25 too-large vs 2/15 good fits in the round-3 audit)."""
+    f = cfg.scoring["fit"]
+    con.execute(f"""create or replace table name_footprint as
+        select domain, count(distinct fqdn) n_fqdn, count(distinct net24) n_nets
+        from read_parquet('{names_glob}') group by domain""")
+    infra = cfg.lists.get("infra_domains", frozenset())
+    rows = con.execute("select domain from name_footprint where n_fqdn >= ? and n_nets >= 2",
+                       [int(f.get("large_footprint_fqdns", 30))]).fetchall()
+    return {d for (d,) in rows if d in keys and d not in infra}
 
 
 def _llm_evidence(key: str, display: str, rows: pd.DataFrame) -> dict:
@@ -74,14 +87,15 @@ def _llm_evidence(key: str, display: str, rows: pd.DataFrame) -> dict:
 
 
 def _score_all(accounts: pd.DataFrame, hosts: pd.DataFrame, sectors: dict, cfg: Config,
-               not_business: set | None = None) -> list[dict]:
+               not_business: set | None = None, wide: set | None = None) -> list[dict]:
     out = []
     by_key = dict(tuple(hosts.groupby("account_key")))
     for a in accounts.itertuples():
         rows = by_key[a.account_key]
         hv = [HostView(r.host_id, r.device_class, _signals(r.signals)) for r in rows.itertuples()]
         nb = a.account_key in (not_business or set())
-        sc = score_account(hv, _fit_evidence(a.account_key, rows, sectors.get(a.account_key), cfg, nb), cfg,
+        sc = score_account(hv, _fit_evidence(a.account_key, rows, sectors.get(a.account_key), cfg, nb,
+                                               a.account_key in (wide or set())), cfg,
                            account_key=a.account_key, confidence=a.attribution_confidence)
         out.append({"account_key": a.account_key, "need": sc.need, "fit": sc.fit, "rank_score": sc.rank_score,
                     "confidence": sc.confidence,
@@ -92,7 +106,7 @@ def _score_all(accounts: pd.DataFrame, hosts: pd.DataFrame, sectors: dict, cfg: 
 
 def run_reduce(obs_glob: str, drops_glob: str, ref_dir: Path, out_db: Path, llm: bool = True,
                llm_client=None, sample_keys: list[str] | None = None, cfg: Config | None = None,
-               llm_store: Path | None = None) -> None:
+               llm_store: Path | None = None, names_glob: str | None = None) -> None:
     cfg = cfg or load_config()
     out_db = Path(out_db)
     work_db = out_db.with_suffix(".work.duckdb")
@@ -104,7 +118,10 @@ def run_reduce(obs_glob: str, drops_glob: str, ref_dir: Path, out_db: Path, llm:
     accounts = con.execute("select * from accounts").df()
     hosts = con.execute("select * from account_hosts").df()
 
-    sectors: dict[str, str] = {k: s for k in accounts["account_key"] if (s := rule_sector(k))}
+    wide = _wide_name_keys(con, names_glob, set(accounts["account_key"]), cfg) if names_glob else set()
+    sectors: dict[str, str] = {
+        k: s for k, orgs in zip(accounts["account_key"], accounts["cert_orgs_json"])
+        if (s := rule_sector(k) or cert_org_sector(json.loads(orgs or "[]")))}
     names: dict[str, dict] = {}
     if llm:
         from salesintel.llm.ledger import Ledger
@@ -112,7 +129,7 @@ def run_reduce(obs_glob: str, drops_glob: str, ref_dir: Path, out_db: Path, llm:
         import anthropic
         store_con = duckdb.connect(str(llm_store or Path(out_db).parent / "llm_store.duckdb"))
         namer = AccountNamer(llm_client or anthropic.Anthropic(), Ledger(store_con), cfg)
-        prelim = pd.DataFrame(_score_all(accounts, hosts, sectors, cfg))
+        prelim = pd.DataFrame(_score_all(accounts, hosts, sectors, cfg, wide=wide))
         order = _llm_order(prelim, sample_keys or [])[: int(cfg.scoring["llm"].get("max_accounts", 2500))]
         by_key = dict(tuple(hosts.groupby("account_key")))
         disp = dict(zip(accounts["account_key"], accounts["display_name"]))
@@ -142,7 +159,7 @@ def run_reduce(obs_glob: str, drops_glob: str, ref_dir: Path, out_db: Path, llm:
         Ledger(con)
 
     not_biz = {k for k, g in names.items() if g.get("is_business") is False}
-    scores = pd.DataFrame(_score_all(accounts, hosts, sectors, cfg, not_biz),
+    scores = pd.DataFrame(_score_all(accounts, hosts, sectors, cfg, not_biz, wide),
                           columns=["account_key", "need", "fit", "rank_score", "confidence", "reasons_json",
                                    "talking_points_json"])
     geo = hosts.groupby("account_key").agg(
@@ -233,8 +250,9 @@ def main():
     ap.add_argument("--ref", required=True)
     ap.add_argument("--out", default="data/out/app.duckdb")
     ap.add_argument("--no-llm", action="store_true")
+    ap.add_argument("--names", default=None, help="footprint names parquet glob from the map stage")
     a = ap.parse_args()
-    run_reduce(a.obs, a.drops, Path(a.ref), Path(a.out), llm=not a.no_llm)
+    run_reduce(a.obs, a.drops, Path(a.ref), Path(a.out), llm=not a.no_llm, names_glob=a.names)
 
 
 if __name__ == "__main__":

@@ -167,3 +167,40 @@ def test_non_kev_cve_suppressed_on_distro_ssh_banner(ctx):
 
 def test_non_kev_cve_kept_on_vanilla_build(ctx):
     assert _non_kev(ctx, "Apache/2.4.43 (Win64)").relevant is True
+
+
+def _eol(ctx, server=None, data=None, os=None, product=None, version=None, port=443, extra=None):
+    _, _, enr = ctx
+    row = {"port": port, **({"http": {"server": server, "headers": {"server": server}}} if server else {}),
+           **({"data": data} if data else {}), **(extra or {})}
+    return enr.enrich(row, Identity(None, product, version, os, DeviceClass.WEB), SCAN)
+
+
+def test_ubuntu_2404_nginx_not_eol(ctx):
+    e = _eol(ctx, server="nginx/1.24.0 (Ubuntu)", os="Ubuntu", product="nginx", version="1.24.0")
+    assert not e.eol
+
+
+def test_centos7_apache_package_is_eol(ctx):
+    e = _eol(ctx, server="Apache/2.4.6 (CentOS) OpenSSL/1.0.2k-fips", product="Apache httpd", version="2.4.6")
+    assert e.eol and e.eol_subject == "CentOS 7"
+
+
+def test_ubuntu_1804_ssh_package_is_eol(ctx):
+    e = _eol(ctx, data="SSH-2.0-OpenSSH_7.6p1 Ubuntu-4ubuntu0.5\r\n", port=22, product="OpenSSH", version="7.6p1")
+    assert e.eol and e.eol_subject == "Ubuntu 18.04"
+
+
+def test_windows_2008_non_r2_is_eol(ctx):
+    e = _eol(ctx, os="Windows Server 2008", product="IIS", version="7.0")
+    assert e.eol and "2008" in e.eol_subject
+
+
+def test_exchange_2016_build_is_eol(ctx):
+    e = _eol(ctx, product="Exchange Server", extra={"microsoft_exchange": {"build_number": "15.1.2507.34"}})
+    assert e.eol and e.eol_subject == "Exchange Server 2016"
+
+
+def test_exchange_se_build_not_eol(ctx):
+    e = _eol(ctx, product="Exchange Server", extra={"microsoft_exchange": {"build_number": "15.2.2562.17"}})
+    assert not e.eol

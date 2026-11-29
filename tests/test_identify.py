@@ -79,3 +79,28 @@ def test_database_on_db_port_kept(ctx):
     recog, cfg = ctx
     row = {"port": 3306, "timestamp": "2026-11-27T00:00:00", "product": "MySQL", "data": "5.7.33"}
     assert identify(row, recog, cfg).device_class == DeviceClass.DATABASE
+
+
+def _id(ctx, row):
+    recog, cfg = ctx if isinstance(ctx, tuple) else (ctx, load_config())
+    return identify(row, recog, cfg)
+
+
+def test_esxi_auth_daemon_is_infra_mgmt(ctx):
+    row = {"port": 902, "product": "VMware Authentication Daemon", "data": "220 VMware Authentication Daemon Version 1.10"}
+    assert _id(ctx, row).device_class == DeviceClass.INFRA_MGMT
+
+
+def test_goanywhere_title_is_infra_mgmt(ctx):
+    row = {"port": 443, "http": {"title": "GoAnywhere Web Client - Login", "server": "Apache"}}
+    assert _id(ctx, row).device_class == DeviceClass.INFRA_MGMT
+
+
+def test_synology_is_nas(ctx):
+    row = {"port": 5001, "http": {"title": "office - Synology DiskStation", "server": "nginx"}}
+    assert _id(ctx, row).device_class == DeviceClass.NAS
+
+
+def test_company_suffix_plc_is_not_ot(ctx):
+    row = {"port": 443, "product": "Pace Micro Technology plc", "http": {"title": "Router", "server": "x"}}
+    assert _id(ctx, row).device_class != DeviceClass.OT

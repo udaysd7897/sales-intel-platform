@@ -10,7 +10,8 @@ from salesintel.config import Config
 from salesintel.models import DeviceClass, Enrichment, Identity, Signal
 
 EXPOSURE_CLASSES = {DeviceClass.OT, DeviceClass.EDGE_SECURITY, DeviceClass.REMOTE_ACCESS,
-                    DeviceClass.DATABASE, DeviceClass.CCTV, DeviceClass.COLLABORATION}
+                    DeviceClass.DATABASE, DeviceClass.CCTV, DeviceClass.COLLABORATION,
+                    DeviceClass.INFRA_MGMT, DeviceClass.NAS}
 DEFAULT_PAGE = re.compile(r"IIS Windows Server|Apache2 .* Default Page|Welcome to nginx|Test Page for the Apache|"
                           r"It works!", re.I)
 LEGACY_TLS = ("SSLv2", "SSLv3", "TLSv1", "TLSv1.1")
@@ -80,7 +81,8 @@ def row_signals(row: dict, ident: Identity, enr: Enrichment, cfg: Config) -> dic
     if enr.kev_family:
         add("kev_family", True, f"{ident.vendor} {ident.product} (version hidden) has CISA KEV history")
     if enr.eol:
-        add("eol", True, f"{ident.os or ident.product} end of life {enr.eol_date or ''} (endoflife.date)".strip())
+        add("eol", True, f"{enr.eol_subject or ident.os or ident.product} end of life {enr.eol_date or ''} "
+                         f"(endoflife.date)".strip())
     # a web page's Last-Modified is when someone edited a file, not device firmware: devices only
     if ident.fw_build_date and ts and ident.device_class in FIRMWARE_CLASSES:
         age = round((ts.date() - ident.fw_build_date).days / 365.25, 2)
