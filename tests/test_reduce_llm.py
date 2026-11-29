@@ -136,3 +136,21 @@ def test_wide_name_footprint_is_large(tmp_path):
         fits.append(c.sql("select fit from account_scores where account_key='bigco.com'").fetchall()[0][0])
         c.close()
     assert fits[1] < fits[0]
+
+
+def test_funnel_counts_raw_rows_and_distinct_services(tmp_path):
+    import json as _json
+    import pyarrow as pa, pyarrow.parquet as pq
+    clue = _json.dumps([{"kind": "cert_domain", "value": "dup.com", "strength": "strong", "field": "cn"}])
+    rows = [dict(file_id="t", host_id="8.8.8.1:500/udp", ip="8.8.8.1", port=500, transport="udp",
+                 scan_ts=f"2026-11-27T00:00:{i:02d}", country="US", city="X", asn="AS9", org="X", isp="Y",
+                 vendor=None, product=None, version=None, os=None, device_class="edge_security", fw_build_date=None,
+                 signals="{}", attribution_clues=clue, account_key="dup.com", evidence="{}") for i in range(5)]
+    (tmp_path / "obs").mkdir()
+    pq.write_table(pa.Table.from_pylist(rows), tmp_path / "obs" / "o.parquet")
+    pq.write_table(pa.Table.from_pylist([{"file_id": "t", "reason": "infra", "count": 10, "sample_host_ids": []}]),
+                   tmp_path / "d.parquet")
+    db = tmp_path / "app.duckdb"
+    run_reduce(str(tmp_path / "obs" / "*.parquet"), str(tmp_path / "d.parquet"), FIX / "ref", db, llm=False)
+    f = dict(duckdb.connect(str(db), read_only=True).sql("select stage, count from funnel").fetchall())
+    assert f["rows_in"] == 15 and f["kept_rows"] == 5 and f["kept_services"] == 1

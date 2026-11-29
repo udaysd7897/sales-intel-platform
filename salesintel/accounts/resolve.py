@@ -71,6 +71,8 @@ def _is_provider_key(rows: pd.DataFrame, kinds: Counter) -> bool:
 
 
 def resolve_accounts(con: duckdb.DuckDBPyConnection, obs_glob: str) -> None:
+    con.execute(f"create or replace table obs_stats as select count(*) kept_rows "
+                f"from read_parquet('{obs_glob}', union_by_name=true)")
     # Shodan re-scans a service many times per file: keep the latest row per ip:port/transport
     df = con.execute(f"""select * from read_parquet('{obs_glob}', union_by_name=true)
                          qualify row_number() over (partition by host_id order by scan_ts desc) = 1""").df()

@@ -229,10 +229,11 @@ def _unattributed_scores(con, cfg: Config) -> None:
 def _funnel(con, drops_glob: str) -> None:
     drops = con.execute(f"select reason, sum(count)::bigint c from read_parquet('{drops_glob}') "
                         f"where reason <> 'none' group by 1").fetchall()
-    kept = con.execute("select count(*) from obs").fetchall()[0][0]
-    stages = [("rows_in", kept + sum(c for _, c in drops))]
+    kept = con.execute("select count(*) from obs").fetchall()[0][0]            # distinct services (deduped)
+    kept_rows = con.execute("select kept_rows from obs_stats").fetchall()[0][0]   # rows before dedup
+    stages = [("rows_in", kept_rows + sum(c for _, c in drops))]
     stages += [(f"dropped:{r}", c) for r, c in sorted(drops, key=lambda x: -x[1])]
-    stages += [("kept_services", kept),
+    stages += [("kept_rows", kept_rows), ("kept_services", kept),
                ("attributed_hosts", con.execute("select count(*) from obs o join accounts a using(account_key)")
                 .fetchall()[0][0]),
                ("accounts", con.execute("select count(*) from accounts").fetchall()[0][0]),
