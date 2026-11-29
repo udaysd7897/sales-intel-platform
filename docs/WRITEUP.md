@@ -82,8 +82,8 @@ REDUCE (per account):                resolve accounts (+provider rejection) → 
 | Dropped: infrastructure / honeypot / consumer / residential / sanctioned | 12.48M / 358k / 188k / 171k / 61k |
 | Kept rows → distinct services (Shodan re-scans the same service many times) | 3.65M → 2.81M |
 | Attributed services → accounts | 493k → 232,535 |
-| Accounts with a security need | 104,980 |
-| Unattributed business-like risky services | 290,310 |
+| Accounts with a security need | 99,828 |
+| Unattributed business-like risky services | 231,667 |
 
 - **Throughput:** 20–52k rows/s on an 8-core laptop (5.5–14 minutes per file for the map stage, depending on machine load; the reduce stage takes about 12 minutes).
 - **At 1,000 files a month:** that's ~6.5k rows/s on average, so one 8-core worker has 3–7× headroom.
@@ -92,7 +92,7 @@ REDUCE (per account):                resolve accounts (+provider rejection) → 
   observations rather than re-reading raw files.
 
 ## 5. How I know it works
-- **Tests:** 215 tests, including a **golden regression set built from real pilot rows**. Each is an exact
+- **Tests:** 232 tests, including a **golden regression set built from real pilot rows**. Each is an exact
   expected outcome: e.g. "Cloudflare → infra", "fake Sophos → honeypot", "FortiGate on cable → kept", "Newark Fire
   Dept → newarkohio.net with a ransomware KEV".
 - **Independent agent audit of the top 50, iterated.** Each audit is a fresh agent that sees only the evidence.
@@ -103,16 +103,19 @@ REDUCE (per account):                resolve accounts (+provider rejection) → 
   | 1 | 28 | 14 | CVE-2021-40438 was in 34/50 top accounts; it is now limited to vanilla Apache 2.4.7–2.4.48. Unverifiable and client-side CVEs are dropped |
   | 2 | 31 | 14 | Exposure needs protocol evidence; more CVE preconditions |
   | 3 | 32 | 13 | Plateau on rule tweaks, so I commissioned an independent review instead (next bullet) |
-  | 4 | **34** | **15** | After the review fixes. Clear SMB/mid-market fit rose from 15/50 to 18/50 |
+  | 4 | 34 | 15 | After the independent review fixes (next bullet) |
+  | 5 | **38** | **17** | Providers (ISP-named domains, research networks, "customers" netnames) demoted; DoS-only and user-enumeration CVEs and KEVs on firmware built after the CISA listing no longer count; bare ports and version-hidden runtimes earn no points |
 
-  - **Remaining rules from round 4:**
-    - **ISPs, national research networks and IT-service firms still pass as customers.** This affects 6 of the
-      top 50.
-    - **Denial-of-service-only and version-guessed CVEs still score as exploitable.** This affects 6.
-    - **Bare ports still count as exposure.** Examples are a VPN key-exchange port or an unlabelled industrial
-      port. This affects 4.
-  - **Size is better but not solved.** Many good accounts are still too big for an SMB vendor (for example a UN
-    agency, Yale and national ministries). The firmographics join in §7 is still the real fix.
+  - **Remaining rules from round 5:**
+    - **Providers attributed only by reverse DNS.** Hosting firms and datacentres attributed this way still
+      appear (7 of the top 50). The fix is to require a certificate or NTLM match on every scoring host.
+    - **KEV on a front-end appliance.** CVEs for SharePoint still score on F5 and NetScaler front ends. I kept
+      this on purpose: a load balancer may really be serving SharePoint.
+    - **Low-severity-only accounts.** Some accounts have no single high-severity finding and still rank (3).
+  - **Size is still the main weakness.** The auditors' "clear SMB/mid-market fit" count moved 15 → 18 → 13 across
+    rounds 3–5. It is a judgement call that varies between fresh auditors, and many good accounts are
+    universities, the UN or large enterprises. The scan cannot see headcount, so the firmographics join in §7
+    remains the real fix.
 - **Independent review (round between audits 3 and 4).** Two fresh agents ran at maximum reasoning effort. Each
   had to measure every claim over all 16.9M rows and show real examples. One looked for wrong logic, the other for
   unused signals (`exploration/review/`). I fixed the high-impact findings test-first and reran the full file:
@@ -175,9 +178,7 @@ REDUCE (per account):                resolve accounts (+provider rejection) → 
   attribute, while companies behind CDNs are invisible to any internet scan. Filter by sector to target SMBs.
 - **Version-matched CVEs.** Even with relevance rules, distro backports can't be fully known from banners.
 - **Not yet handled:**
-  - ISPs, research networks and IT-service firms whose reverse-DNS zones lack ISP words (6 of the round-4 top 50).
-  - DoS-only CVEs.
-  - Bare VPN/industrial ports counted as exposure.
+  - Hosting and datacentre providers attributed by reverse DNS alone (7 of the round-5 top 50).
   - The certificate registration number in extended-validation (EV) certificates, which would be an exact
     firmographics join key.
   - The FortiGate model as a size tier.
