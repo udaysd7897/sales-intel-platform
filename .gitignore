@@ -14,3 +14,7 @@ __pycache__/
 !data/labels/
 data/labels/*
 !data/labels/labels.csv
+# the app database is shipped with the repo so the hosted app can read it
+!data/out/
+data/out/*
+!data/out/app.duckdb
