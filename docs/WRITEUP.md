@@ -79,20 +79,20 @@ REDUCE (per account):                resolve accounts (+provider rejection) → 
 | Stage | Count |
 |---|---|
 | Rows in | 16,901,680 (673 unparseable) |
-| Dropped: infrastructure / honeypot / residential / sanctioned / consumer | 11.97M / 941k / 112k / 61k / 23k |
-| Kept services | 3.79M |
-| Attributed hosts → accounts | 702k → 234,435 |
-| Accounts with a security need | 118,519 |
-| Unattributed business-like risky hosts | 790,426 |
+| Dropped: infrastructure / honeypot / consumer / residential / sanctioned | 12.48M / 358k / 188k / 171k / 61k |
+| Kept rows → distinct services (Shodan re-scans the same service many times) | 3.65M → 2.81M |
+| Attributed services → accounts | 493k → 232,535 |
+| Accounts with a security need | 104,980 |
+| Unattributed business-like risky services | 290,310 |
 
-- **Throughput:** 20–47k rows/s on an 8-core laptop (6–14 minutes per file, depending on machine load).
+- **Throughput:** 20–52k rows/s on an 8-core laptop (5.5–14 minutes per file for the map stage, depending on machine load; the reduce stage takes about 12 minutes).
 - **At 1,000 files a month:** that's ~6.5k rows/s on average, so one 8-core worker has 3–7× headroom.
 - **In production,** files sit in object storage and a queue feeds N stateless map workers running this code.
   Observations land in a warehouse, the reference snapshot refreshes daily, and scores are recomputed from
   observations rather than re-reading raw files.
 
 ## 5. How I know it works
-- **Tests:** 176 tests, including a **golden regression set built from real pilot rows**. Each is an exact
+- **Tests:** 215 tests, including a **golden regression set built from real pilot rows**. Each is an exact
   expected outcome: e.g. "Cloudflare → infra", "fake Sophos → honeypot", "FortiGate on cable → kept", "Newark Fire
   Dept → newarkohio.net with a ransomware KEV".
 - **Independent agent audit of the top 50, iterated.** Each audit is a fresh agent that sees only the evidence.
@@ -102,24 +102,48 @@ REDUCE (per account):                resolve accounts (+provider rejection) → 
   |---|---|---|---|
   | 1 | 28 | 14 | CVE-2021-40438 was in 34/50 top accounts; it is now limited to vanilla Apache 2.4.7–2.4.48. Unverifiable and client-side CVEs are dropped |
   | 2 | 31 | 14 | Exposure needs protocol evidence; more CVE preconditions |
-  | 3 | 32 | 13 | Plateau. Remaining issues need data the scan doesn't have (see below) |
+  | 3 | 32 | 13 | Plateau on rule tweaks, so I commissioned an independent review instead (next bullet) |
+  | 4 | **34** | **15** | After the review fixes. Clear SMB/mid-market fit rose from 15/50 to 18/50 |
 
-  The round-3 auditor judged **15/50 a clear SMB/mid-market fit and 25/50 too large** (national governments, big
-  universities, enterprises). Company size isn't visible in scan data. That is the strongest argument for the
-  firmographics join in §7. Its other remaining rules: DoS-only and client-side KEV CVEs, RHEL backport builds, and
-  ISPs/research networks/MSPs treated as customers.
+  - **Remaining rules from round 4:**
+    - **ISPs, national research networks and IT-service firms still pass as customers.** This affects 6 of the
+      top 50.
+    - **Denial-of-service-only and version-guessed CVEs still score as exploitable.** This affects 6.
+    - **Bare ports still count as exposure.** Examples are a VPN key-exchange port or an unlabelled industrial
+      port. This affects 4.
+  - **Size is better but not solved.** Many good accounts are still too big for an SMB vendor (for example a UN
+    agency, Yale and national ministries). The firmographics join in §7 is still the real fix.
+- **Independent review (round between audits 3 and 4).** Two fresh agents ran at maximum reasoning effort. Each
+  had to measure every claim over all 16.9M rows and show real examples. One looked for wrong logic, the other for
+  unused signals (`exploration/review/`). I fixed the high-impact findings test-first and reran the full file:
+  - **Logic fixes:**
+    - Network operators' names were counted as "owns its network", and duplicate scans inflated host counts.
+    - Web-page edit dates were read as device firmware age.
+    - Browser-side jQuery CVEs and distro-patched CVEs were scored as exploitable.
+    - The honeypot rule compared vendor names with product names (OpenSSH vs OpenBSD).
+    - Home routers on the ISP-management port (TR-069) were kept.
+  - **New signals:**
+    - End-of-life OS releases read from package versions ("Apache/2.4.6 (CentOS)" means CentOS 7). This also
+      removed a false "Ubuntu end of life" flag on about 8,000 accounts.
+    - Exchange server version and its end-of-support date, and older Windows Server releases.
+    - Ransomware-target infrastructure (VMware hosts, server management boards, MOVEit/GoAnywhere, remote-support
+      tools, NAS boxes).
+    - Sector from the certificate's organisation name.
+    - **A size measure:** the count of distinct DNS names a domain has across *all* rows, including CDN and cloud
+      rows the pipeline otherwise drops.
+  - **Effect:** the median top-50 account fell from 18 hosts to 10, and 23 of the top 50 changed.
 - **Blind labels:** a uniform random sample of 200 rows from the full file (`data/labels/labels.csv`). It was
   labelled by agents that never saw pipeline code or output. The project owner approved the labels as a set
   without editing individual rows, so treat them as agent labels with a light human check.
 
-  | Class | Precision | Recall | Rows |
+  | Class | Precision before → after review | Recall before → after review | Rows |
   |---|---|---|---|
-  | infra (dropped as noise) | 0.91 | 0.92 | 146 |
-  | business | 0.77 | 0.40 | 25 |
-  | home | 0.80 | 0.36 | 11 |
-  | honeypot | 0.43 | 1.00 | 3 |
-  | other | 0.32 | 0.60 | 15 |
-  | **Overall accuracy** | | **0.80** | 200 |
+  | infra (dropped as noise) | 0.91 → 0.91 | 0.92 → 0.95 | 146 |
+  | business | 0.77 → 0.77 | 0.40 → 0.40 | 25 |
+  | home | 0.80 → 0.89 | 0.36 → 0.73 | 11 |
+  | honeypot | 0.43 → **1.00** | 1.00 → 1.00 | 3 |
+  | other | 0.32 → 0.38 | 0.60 → 0.60 | 15 |
+  | **Overall accuracy** | | **0.80 → 0.84** | 200 |
 
   - **Owner attribution:** whenever the pipeline names an owner, it is correct (precision 1.00 on the 15 rows with
     a known owner), but it names one for only a third of them (coverage 0.33).
@@ -131,8 +155,8 @@ REDUCE (per account):                resolve accounts (+provider rejection) → 
     - **5 were kept but not attributed** (marked "other"). Examples are business fibre lines with SSH or no banner.
       They sit in the unattributed pool, which is where the next steps in §7 (certificate transparency, passive
       DNS) would help.
-  - **Honeypot over-flagging:** 4 infra rows were flagged as honeypots, which costs nothing because both are
-    dropped. Every true honeypot was caught (3 of 3).
+  - **Honeypots:** before the review, 4 infra rows were flagged as honeypots. The cause was the vendor-vs-product
+    comparison. After the fix, all 3 true honeypots are caught with no false alarms.
   - **Small numbers:** business figures rest on 25 rows. The next measurement step is a larger labelled sample
     drawn from the rows the pipeline kept.
 - **LLM accuracy and cost:**
@@ -150,8 +174,15 @@ REDUCE (per account):                resolve accounts (+provider rejection) → 
 - **Coverage bias.** Organisations with their own IP space and certificates (universities, government) are easy to
   attribute, while companies behind CDNs are invisible to any internet scan. Filter by sector to target SMBs.
 - **Version-matched CVEs.** Even with relevance rules, distro backports can't be fully known from banners.
-- **Not yet handled:** managed-service and IT-services firms are not yet separated from their customers. EOL can
-  rest on Shodan OS guesses.
+- **Not yet handled:**
+  - ISPs, research networks and IT-service firms whose reverse-DNS zones lack ISP words (6 of the round-4 top 50).
+  - DoS-only CVEs.
+  - Bare VPN/industrial ports counted as exposure.
+  - The certificate registration number in extended-validation (EV) certificates, which would be an exact
+    firmographics join key.
+  - The FortiGate model as a size tier.
+
+  All are measured in `exploration/review/`.
 
 ## 7. Next steps
 - Attribution for the unattributed pool via certificate-transparency logs and passive DNS.
