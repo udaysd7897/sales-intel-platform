@@ -175,3 +175,23 @@ def test_account_on_customer_netnames_is_provider(tmp_path):
     run_reduce(str(tmp_path / "obs" / "*.parquet"), str(tmp_path / "d.parquet"), FIX / "ref", db, llm=False)
     c = duckdb.connect(str(db), read_only=True)
     assert c.sql("select sector from accounts where account_key='ask4.example'").fetchall() == [("telecom",)]
+
+
+def test_provider_rule_overrides_llm_sector(tmp_path):
+    import json as _json
+    import pyarrow as pa, pyarrow.parquet as pq
+    clue = _json.dumps([{"kind": "cert_domain", "value": "cesnet.cz", "strength": "strong", "field": "cn"}])
+    sig = _json.dumps({"exposure_class": {"value": "database", "evidence": "mysql"}})
+    row = dict(file_id="t", host_id="9.2.2.2:3306/tcp", ip="9.2.2.2", port=3306, transport="tcp",
+               scan_ts="2026-11-27T00:00:00", country="CZ", city="X", asn="AS2852", org="CESNET", isp="CESNET",
+               vendor=None, product=None, version=None, os=None, device_class="database", fw_build_date=None,
+               signals=sig, attribution_clues=clue, account_key="cesnet.cz", evidence="{}")
+    (tmp_path / "obs").mkdir()
+    pq.write_table(pa.Table.from_pylist([row]), tmp_path / "obs" / "o.parquet")
+    pq.write_table(pa.Table.from_pylist([{"file_id": "t", "reason": "infra", "count": 1, "sample_host_ids": []}]),
+                   tmp_path / "d.parquet")
+    db = tmp_path / "app.duckdb"
+    run_reduce(str(tmp_path / "obs" / "*.parquet"), str(tmp_path / "d.parquet"), FIX / "ref", db, llm=True,
+               llm_client=SimpleNamespace(messages=Fake()), llm_store=tmp_path / "s.duckdb")   # Fake says healthcare
+    c = duckdb.connect(str(db), read_only=True)
+    assert c.sql("select sector from accounts where account_key='cesnet.cz'").fetchall() == [("telecom",)]

@@ -160,6 +160,9 @@ def run_reduce(obs_glob: str, drops_glob: str, ref_dir: Path, out_db: Path, llm:
         Ledger(con)
 
     not_biz = {k for k, g in names.items() if g.get("is_business") is False}
+    for key in accounts["account_key"]:   # network-operator evidence beats an LLM sector guess
+        if rule_sector(key) == "telecom":
+            sectors[key] = "telecom"
     # hosts on netnames like "<ISP> customers in <city>" belong to the ISP's subscribers: the account is the ISP
     share = hosts.assign(_c=hosts["org"].fillna("").str.contains(CUSTOMER_NETNAME)).groupby("account_key")["_c"].mean()
     for key in share[share >= 0.25].index:
