@@ -48,6 +48,7 @@ class Identity:
     shodan_product: str | None = None
     sources: tuple[str, ...] = ()
     recog_terms: frozenset[str] = frozenset()   # normalised vendor/product/family words
+    class_by_port: bool = False   # device class inferred from the port number alone
 
 
 @dataclass(frozen=True)

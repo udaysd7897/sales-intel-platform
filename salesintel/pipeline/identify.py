@@ -60,17 +60,18 @@ def _build_date(row: dict, today: date) -> date | None:
     return None
 
 
-def _device_class(haystack: str, port, cfg: Config) -> DeviceClass:
+def _device_class(haystack: str, port, cfg: Config) -> tuple[DeviceClass, bool]:
+    """(class, inferred_from_port_only)."""
     dc = cfg.device_classes
     kw = dict(dc.get("keywords", {}))
     kw["consumer"] = sorted(cfg.lists.get("consumer_markers", ()))
     for cls in dc.get("order", []):
         if any(k in haystack for k in kw.get(cls, [])):
-            return DeviceClass(cls)
+            return DeviceClass(cls), False
     for cls, ports in dc.get("ports", {}).items():
         if port in ports:
-            return DeviceClass(cls)
-    return DeviceClass.UNKNOWN
+            return DeviceClass(cls), True
+    return DeviceClass.UNKNOWN, False
 
 
 def identify(row: dict, recog, cfg: Config) -> Identity:
@@ -112,10 +113,11 @@ def identify(row: dict, recog, cfg: Config) -> Identity:
         http.get("server"), m.get("hw.device"), m.get("hw.product"), header_names,
         fav and fav.get("device_class"),
     ) if x).lower()
+    by_port = False
     if fav and fav.get("device_class"):
         device_class = DeviceClass(fav["device_class"])
     else:
-        device_class = _device_class(haystack, row.get("port"), cfg)
+        device_class, by_port = _device_class(haystack, row.get("port"), cfg)
         protocol_only = (DeviceClass.DATABASE, DeviceClass.REMOTE_ACCESS)
         if (device_class in protocol_only and http
                 and row.get("port") not in cfg.device_classes.get("ports", {}).get(device_class.value, [])):
@@ -126,5 +128,5 @@ def identify(row: dict, recog, cfg: Config) -> Identity:
     return Identity(
         vendor=vendor, product=product, version=version, os=os_name, device_class=device_class,
         fw_build_date=_build_date(row, today), recog_vendors=recog_vendors,
-        shodan_product=shodan_product, sources=tuple(sources), recog_terms=recog_terms,
+        shodan_product=shodan_product, sources=tuple(sources), recog_terms=recog_terms, class_by_port=by_port,
     )

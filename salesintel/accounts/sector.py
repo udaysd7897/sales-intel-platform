@@ -5,15 +5,28 @@ Applied to every account so the priority-sector Fit bonus does not depend on whi
 from __future__ import annotations
 
 import re
+from functools import lru_cache
 
 EDU = re.compile(r"(\.edu|\.edu\.[a-z]{2}|\.ac\.[a-z]{2})$")
 GOV = re.compile(r"(\.gov|\.gov\.[a-z]{2}|\.gob\.[a-z]{2}|\.gouv\.[a-z]{2}|\.mil|\.mil\.[a-z]{2}|\.jus\.br|\.leg\.br)$")
+
+
+ISP_LABEL = re.compile(r"^isp|isp$|internet|fib(er|re)|broadband|telecom|telco|wireless", re.I)
+
+
+@lru_cache(maxsize=1)
+def _research_networks() -> frozenset[str]:
+    from salesintel.config import load_config
+    return load_config().lists.get("research_networks", frozenset())
 
 
 def rule_sector(account_key: str) -> str | None:
     k = (account_key or "").strip().lower()
     if " " in k or "." not in k:
         return None
+    # network operators (audit round 4: ISPs and research networks ranked as customers)
+    if k in _research_networks() or ISP_LABEL.search(k.split(".")[0]):
+        return "telecom"
     if EDU.search(k):
         return "education"
     if GOV.search(k):

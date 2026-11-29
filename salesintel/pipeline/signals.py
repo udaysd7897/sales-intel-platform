@@ -64,7 +64,7 @@ def row_signals(row: dict, ident: Identity, enr: Enrichment, cfg: Config) -> dic
     cert = ssl.get("cert") or {}
     ts = _ts(row)
 
-    if ident.device_class in EXPOSURE_CLASSES:
+    if ident.device_class in EXPOSURE_CLASSES and not ident.class_by_port:   # a bare port is not a product
         add("exposure_class", ident.device_class.value,
             f"{ident.vendor or ''} {ident.product or ''} on port {row.get('port')} ({', '.join(ident.sources) or 'banner'})".strip())
 

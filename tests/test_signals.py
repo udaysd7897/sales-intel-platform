@@ -106,3 +106,38 @@ def test_esxi_exposed_is_exposure_signal(ctx):
     ident = identify(row, ref.recog, cfg)
     s = row_signals(row, ident, enr.enrich(row, ident, scan_date(row)), cfg)
     assert s["exposure_class"].value == "infra_mgmt"
+
+
+def _sig_row(ctx, row):
+    ref, cfg, enr = ctx
+    ident = identify(row, ref.recog, cfg)
+    return ident, row_signals(row, ident, enr.enrich(row, ident, scan_date(row)), cfg)
+
+
+def test_bare_ike_port_is_not_exposure(ctx):
+    ident, s = _sig_row(ctx, {"ip_str": "1.2.3.4", "port": 500, "transport": "udp", "timestamp": "2026-11-27T00:00:00",
+                              "data": "VPN (IKE)\n\nInitiator SPI: 0a1b\nResponder SPI: 0000\n",
+                              "_shodan": {"module": "ike"}})
+    assert ident.device_class == "edge_security" and "exposure_class" not in s
+
+
+def test_unlabelled_ot_port_is_not_exposure(ctx):
+    ident, s = _sig_row(ctx, {"ip_str": "1.2.3.4", "port": 1911, "timestamp": "2026-11-27T00:00:00",
+                              "data": "\x00\x01garbage", "_shodan": {"module": "fox"}})
+    assert "exposure_class" not in s
+
+
+def test_named_ot_product_on_port_is_exposure(ctx):
+    ident, s = _sig_row(ctx, {"ip_str": "1.2.3.4", "port": 1911, "timestamp": "2026-11-27T00:00:00",
+                              "product": "Niagara Fox", "data": "fox a 0 -1 fox hello", "_shodan": {"module": "fox"}})
+    assert s["exposure_class"].value == "ot"
+
+
+def test_kev_family_only_for_appliances(ctx):
+    from salesintel.models import DeviceClass, Identity
+    ref, _, enr = ctx
+    e = next(v for v in ref.kev.values() if v.vendor == "Fortinet")
+    web = Identity(e.vendor.lower(), e.product, None, None, DeviceClass.WEB)
+    edge = Identity(e.vendor.lower(), e.product, None, None, DeviceClass.EDGE_SECURITY)
+    assert enr.enrich({"port": 80}, web, scan_date({})).kev_family is False
+    assert enr.enrich({"port": 443}, edge, scan_date({})).kev_family is True

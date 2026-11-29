@@ -19,6 +19,7 @@ from salesintel.accounts.score import FitEvidence, HostView, score_account, talk
 from salesintel.config import Config, load_config
 from salesintel.models import Signal
 
+CUSTOMER_NETNAME = r"(?i)customers?|clients?|subscribers?|residential"
 BUSINESS_DEVICE = {"edge_security", "ot", "collaboration", "database", "infra_mgmt"}
 HOST_COLS = ["host_id", "ip", "port", "transport", "country", "city", "asn", "org", "vendor", "product", "version",
              "os", "device_class", "fw_build_date", "signals", "evidence"]
@@ -159,6 +160,10 @@ def run_reduce(obs_glob: str, drops_glob: str, ref_dir: Path, out_db: Path, llm:
         Ledger(con)
 
     not_biz = {k for k, g in names.items() if g.get("is_business") is False}
+    # hosts on netnames like "<ISP> customers in <city>" belong to the ISP's subscribers: the account is the ISP
+    share = hosts.assign(_c=hosts["org"].fillna("").str.contains(CUSTOMER_NETNAME)).groupby("account_key")["_c"].mean()
+    for key in share[share >= 0.25].index:
+        sectors[key] = "telecom"
     scores = pd.DataFrame(_score_all(accounts, hosts, sectors, cfg, not_biz, wide),
                           columns=["account_key", "need", "fit", "rank_score", "confidence", "reasons_json",
                                    "talking_points_json"])

@@ -204,3 +204,38 @@ def test_exchange_2016_build_is_eol(ctx):
 def test_exchange_se_build_not_eol(ctx):
     e = _eol(ctx, product="Exchange Server", extra={"microsoft_exchange": {"build_number": "15.2.2562.17"}})
     assert not e.eol
+
+
+def _cve(ctx, summary, cve="CVE-2099-0001", kev=False, ident=None, row_extra=None):
+    _, _, enr = ctx
+    row = {"port": 443, "http": {"server": "Apache/2.4.43 (Win64)"},
+           "vulns": {cve: {"epss": 0.9, "kev": kev, "summary": summary}}, **(row_extra or {})}
+    return finding(enr.enrich(row, ident or Identity("apache", "HTTPD", "2.4.43", None, DeviceClass.WEB), SCAN), cve)
+
+
+def test_dos_only_cve_not_exploitable(ctx):
+    f = _cve(ctx, "The HTTP/2 protocol allows a denial of service (server resource consumption) because request "
+                  "cancellation can reset many streams quickly.")
+    assert f.relevant is False and f.suppressed_by == "dos_only"
+
+
+def test_user_enumeration_cve_not_exploitable(ctx):
+    f = _cve(ctx, "OpenSSH through 7.7 is prone to a user enumeration vulnerability due to not delaying bailout.")
+    assert f.relevant is False and f.suppressed_by == "info_only"
+
+
+def test_rce_cve_with_dos_wording_still_relevant(ctx):
+    f = _cve(ctx, "A buffer overflow allows remote attackers to cause a denial of service or execute arbitrary code.")
+    assert f.relevant is True
+
+
+def test_kev_suppressed_when_firmware_built_after_kev_listing(ctx):
+    from datetime import date as _d
+    ref, _, enr = ctx
+    cve = next(iter(ref.kev))
+    added = ref.kev[cve].date_added
+    ident = Identity(ref.kev[cve].vendor.lower(), ref.kev[cve].product, None, None, DeviceClass.EDGE_SECURITY,
+                     fw_build_date=_d(added.year + 1, 1, 1))
+    row = {"port": 443, "vulns": {cve: {"epss": 0.9, "kev": True, "summary": "remote code execution"}}}
+    f = finding(enr.enrich(row, ident, SCAN), cve)
+    assert f.relevant is False and f.suppressed_by == "build_after_fix"

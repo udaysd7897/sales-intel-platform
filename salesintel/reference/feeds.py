@@ -17,13 +17,14 @@ class KevEntry:
     vendor: str
     product: str
     ransomware: bool
+    date_added: date | None = None
 
 
 def load_kev(path: Path) -> dict[str, KevEntry]:
     data = json.loads(Path(path).read_text())
     return {
         v["cveID"]: KevEntry(v.get("vendorProject", ""), v.get("product", ""),
-                             v.get("knownRansomwareCampaignUse") == "Known")
+                             v.get("knownRansomwareCampaignUse") == "Known", _as_date(v.get("dateAdded")))
         for v in data.get("vulnerabilities", [])
     }
 

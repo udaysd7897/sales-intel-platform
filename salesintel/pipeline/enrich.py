@@ -45,6 +45,24 @@ def _server(row: dict) -> str:
 SSH_DISTRO = re.compile(r"^SSH-[\d.]+-OpenSSH_\S+ (Ubuntu|Debian|Raspbian|FreeBSD)", re.I)
 
 
+DOS_WORDS = re.compile(r"denial[- ]of[- ]service|\bdos\b|resource (consumption|exhaustion)|\bcrash|"
+                       r"infinite loop|excessive (cpu|memory)", re.I)
+COMPROMISE_WORDS = re.compile(r"execut|bypass|escalat|inject|traversal|arbitrary (file|code|command)|"
+                              r"disclos|read (arbitrary|sensitive)|write|xss|cross-site|ssrf|takeover|"
+                              r"authenticat|privilege|overflow|memory (leak|disclosure)|smuggl|spoof|hijack", re.I)
+INFO_ONLY = re.compile(r"user(name)? enumeration|enumerate (valid )?user", re.I)
+FIRMWARE_CLASSES = {"edge_security", "ot", "cctv", "network", "collaboration", "infra_mgmt"}
+
+
+def _impact(summary: str) -> str | None:
+    """'dos_only' / 'info_only' when Shodan's CVE summary describes no compromise path, else None."""
+    if INFO_ONLY.search(summary) and not COMPROMISE_WORDS.search(INFO_ONLY.sub("", summary)):
+        return "info_only"
+    if DOS_WORDS.search(summary) and not COMPROMISE_WORDS.search(summary):
+        return "dos_only"
+    return None
+
+
 def _exchange_cycle(build: str) -> str | None:
     """Exchange build -> product cycle: 15.0 = 2013, 15.1 = 2016, 15.2 < 2562 = 2019, 15.2.2562+ = SE."""
     parts = [int(x) for x in re.findall(r"\d+", build)[:3]]
@@ -129,6 +147,8 @@ class Enricher:
     def _kev_family(self, ident: Identity) -> bool:
         if ident.version or not ident.vendor or not ident.product:
             return False
+        if ident.device_class.value not in FIRMWARE_CLASSES | {"nas"}:   # appliances hide versions; runtimes don't count
+            return False
         prod = _tokens(ident.product)
         return any(prod & toks for toks in self._kev_by_vendor.get(ident.vendor.lower(), []))
 
@@ -139,7 +159,14 @@ class Enricher:
         epss = self.ref.epss.get(cve, (v.get("epss") or 0.0, None))[0]
         relevant, suppressed = True, None
         rule = self.rules.get(cve)
-        if rule:
+        impact = _impact(v.get("summary") or "")
+        built = ident.fw_build_date
+        if impact:   # a crash or a username leak is not a compromise path
+            relevant, suppressed = False, impact
+        elif (kev_entry and kev_entry.date_added and built and ident.device_class.value in FIRMWARE_CLASSES
+              and built > kev_entry.date_added):
+            relevant, suppressed = False, "build_after_fix"   # firmware built after CISA listed it: likely patched
+        elif rule:
             if not _precondition_holds(rule["require"], row, ident):
                 relevant, suppressed = False, rule["require"]
         elif kev_entry and not (_tokens(kev_entry.product) & terms):

@@ -27,3 +27,11 @@ from salesintel.accounts.sector import cert_org_sector
 ])
 def test_cert_org_sector(orgs, expected):
     assert cert_org_sector(orgs) == expected
+
+
+@pytest.mark.parametrize("key,expected", [
+    ("cesnet.cz", "telecom"), ("ternet.or.tz", "telecom"), ("sproutfiberinternet.com", "telecom"),
+    ("myisp.co.ke", "telecom"), ("acmebroadband.net", "telecom"), ("uni-bonn.de", None), ("stevenson.edu", "education"),
+])
+def test_provider_sector_from_key(key, expected):
+    assert rule_sector(key) == expected

@@ -154,3 +154,24 @@ def test_funnel_counts_raw_rows_and_distinct_services(tmp_path):
     run_reduce(str(tmp_path / "obs" / "*.parquet"), str(tmp_path / "d.parquet"), FIX / "ref", db, llm=False)
     f = dict(duckdb.connect(str(db), read_only=True).sql("select stage, count from funnel").fetchall())
     assert f["rows_in"] == 15 and f["kept_rows"] == 5 and f["kept_services"] == 1
+
+
+def test_account_on_customer_netnames_is_provider(tmp_path):
+    import json as _json
+    import pyarrow as pa, pyarrow.parquet as pq
+    clue = _json.dumps([{"kind": "rdns_domain", "value": "ask4.example", "strength": "medium", "field": "hostnames"},
+                        {"kind": "cert_domain", "value": "ask4.example", "strength": "strong", "field": "cn"}])
+    sig = _json.dumps({"exposure_class": {"value": "cctv", "evidence": "dvr"}})
+    rows = [dict(file_id="t", host_id=f"9.1.1.{i}:80/tcp", ip=f"9.1.1.{i}", port=80, transport="tcp",
+                 scan_ts="2026-11-27T00:00:00", country="GB", city="X", asn="AS9",
+                 org="Ask4 customers in Leeds" if i < 3 else "Ask4", isp="ASK4", vendor=None, product=None,
+                 version=None, os=None, device_class="cctv", fw_build_date=None, signals=sig,
+                 attribution_clues=clue, account_key="ask4.example", evidence="{}") for i in range(4)]
+    (tmp_path / "obs").mkdir()
+    pq.write_table(pa.Table.from_pylist(rows), tmp_path / "obs" / "o.parquet")
+    pq.write_table(pa.Table.from_pylist([{"file_id": "t", "reason": "infra", "count": 1, "sample_host_ids": []}]),
+                   tmp_path / "d.parquet")
+    db = tmp_path / "app.duckdb"
+    run_reduce(str(tmp_path / "obs" / "*.parquet"), str(tmp_path / "d.parquet"), FIX / "ref", db, llm=False)
+    c = duckdb.connect(str(db), read_only=True)
+    assert c.sql("select sector from accounts where account_key='ask4.example'").fetchall() == [("telecom",)]
