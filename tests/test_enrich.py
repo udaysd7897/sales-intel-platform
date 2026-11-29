@@ -141,3 +141,29 @@ def test_php_cgi_needs_windows(ctx):
 
 def test_nginx_resolver_never(ctx):
     assert _apache(ctx, "nginx/1.18.0", cve="CVE-2021-23017").relevant is False
+
+
+def test_jquery_11022_not_relevant(ctx):
+    assert _apache(ctx, "nginx", cve="CVE-2020-11022").relevant is False
+
+
+def _non_kev(ctx, server, cve="CVE-2021-99999"):
+    _, _, enr = ctx
+    row = {"port": 80, "http": {"server": server, "headers": {"server": server}}, "vulns": {cve: {"epss": 0.9}}}
+    return finding(enr.enrich(row, Identity("apache", "HTTPD", None, None, DeviceClass.WEB), SCAN), cve)
+
+
+def test_non_kev_cve_suppressed_on_distro_build(ctx):
+    f = _non_kev(ctx, "Apache/2.4.37 (Red Hat Enterprise Linux)")
+    assert f.relevant is False and f.suppressed_by == "distro_backport"
+
+
+def test_non_kev_cve_suppressed_on_distro_ssh_banner(ctx):
+    _, _, enr = ctx
+    row = {"port": 22, "data": "SSH-2.0-OpenSSH_8.2p1 Ubuntu-4ubuntu0.5", "vulns": {"CVE-2021-99998": {"epss": 0.7}}}
+    ident = Identity("openbsd", "OpenSSH", "8.2p1", "Ubuntu", DeviceClass.UNKNOWN)
+    assert finding(enr.enrich(row, ident, SCAN), "CVE-2021-99998").relevant is False
+
+
+def test_non_kev_cve_kept_on_vanilla_build(ctx):
+    assert _non_kev(ctx, "Apache/2.4.43 (Win64)").relevant is True

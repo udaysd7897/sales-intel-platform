@@ -111,3 +111,12 @@ def test_footprint_threshold_is_30_hosts():
 def test_llm_not_business_zero_fit():
     fit = FitEvidence(True, True, True, True, True, True, not_business=True)
     assert score_account([host(1, "web")], fit, CFG).fit == 0
+
+
+def test_large_footprint_counts_distinct_ips_not_rows():
+    import pandas as pd
+    from salesintel.accounts.reduce_run import _fit_evidence
+    from salesintel.config import load_config
+    rows = pd.DataFrame({"attribution_clues": ["[]"] * 40, "device_class": ["web"] * 40,
+                         "ip": ["1.2.3.4"] * 40})
+    assert _fit_evidence("acme.com", rows, None, load_config()).large_footprint is False

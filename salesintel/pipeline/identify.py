@@ -12,6 +12,10 @@ ETAG_TS = re.compile(r'^(?:W/)?"?[0-9a-fA-F]+-([0-9a-fA-F]{8})"?$')
 MIN_BUILD = date(2005, 1, 1)
 
 
+def _norm(word: str) -> str:
+    return re.sub(r"[^a-z0-9]", "", word.lower())
+
+
 def scan_date(row: dict) -> date:
     ts = row.get("timestamp")
     try:
@@ -98,6 +102,9 @@ def identify(row: dict, recog, cfg: Config) -> Identity:
 
     recog_vendors = frozenset(
         v.split()[0].lower() for k, v in m.items() if k.endswith(".vendor") and isinstance(v, str) and v)
+    recog_terms = frozenset(
+        w for k, v in m.items() if k.endswith((".vendor", ".product", ".family")) and isinstance(v, str)
+        for w in (_norm(x) for x in v.split()) if w)
 
     header_names = " ".join((http.get("headers") or {}).keys())
     haystack = " ".join(str(x) for x in (
@@ -119,5 +126,5 @@ def identify(row: dict, recog, cfg: Config) -> Identity:
     return Identity(
         vendor=vendor, product=product, version=version, os=os_name, device_class=device_class,
         fw_build_date=_build_date(row, today), recog_vendors=recog_vendors,
-        shodan_product=shodan_product, sources=tuple(sources),
+        shodan_product=shodan_product, sources=tuple(sources), recog_terms=recog_terms,
     )

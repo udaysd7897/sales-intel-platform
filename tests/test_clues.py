@@ -92,3 +92,15 @@ def test_openssl_placeholder_org_not_a_clue():
            "ssl": {"cert": {"subject": {"O": "Internet Widgits Pty Ltd", "CN": "box.selfhost.co"},
                             "issuer": {"CN": "ca", "O": "Some CA"}}}}
     assert not [c for c in extract_clues(row, load_config()) if c.kind in ("cert_org", "cert_domain")]
+
+
+def test_telco_org_assignment_is_not_customer_clue():
+    row = {"org": "British Telecommunications Limited", "isp": "BT", "asn": "AS2856", "ip_str": "81.1.1.1"}
+    assert not any(c.kind == "org_assignment" for c in extract_clues(row, load_config()))
+
+
+def test_listed_provider_org_is_not_own_asn():
+    cfg = load_config()
+    cfg.lists["provider_orgs"] = frozenset({"videotron ltee"})
+    row = {"org": "Videotron Ltee", "isp": "Videotron Ltee", "asn": "AS5769", "ip_str": "24.1.1.1"}
+    assert not any(c.kind in ("own_asn", "org_assignment") for c in extract_clues(row, cfg))

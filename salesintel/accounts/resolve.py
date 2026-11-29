@@ -37,6 +37,26 @@ def _support(key: str, clues: list[dict]) -> tuple[set[str], set[str], list[str]
     return strong, medium, orgs
 
 
+NETWORK_KINDS = ("own_asn", "org_assignment")
+PROVIDER_MIN_ACCOUNTS = 20
+
+
+def _network_values(df: pd.DataFrame) -> set[str]:
+    """org/ASN names seen on hosts of >= PROVIDER_MIN_ACCOUNTS distinct account keys: networks, not owners."""
+    keys: dict[str, set] = {}
+    for key, cl in zip(df["account_key"], df["_clues"]):
+        if key is None or key != key:
+            continue
+        for c in cl:
+            if c["kind"] in NETWORK_KINDS:
+                keys.setdefault(c["value"], set()).add(key)
+    return {v for v, ks in keys.items() if len(ks) >= PROVIDER_MIN_ACCOUNTS}
+
+
+def provider_networks(con: duckdb.DuckDBPyConnection) -> set[str]:
+    return {r[0] for r in con.execute("select value from provider_networks").fetchall()}
+
+
 def _is_provider_key(rows: pd.DataFrame, kinds: Counter) -> bool:
     if rows["asn"].nunique() > MAX_ASNS_PER_ACCOUNT:
         return True
@@ -50,9 +70,19 @@ def _is_provider_key(rows: pd.DataFrame, kinds: Counter) -> bool:
 
 
 def resolve_accounts(con: duckdb.DuckDBPyConnection, obs_glob: str) -> None:
-    con.execute(f"create or replace table obs as select * from read_parquet('{obs_glob}', union_by_name=true)")
-    df = con.execute("select * from obs").df()
+    # Shodan re-scans a service many times per file: keep the latest row per ip:port/transport
+    df = con.execute(f"""select * from read_parquet('{obs_glob}', union_by_name=true)
+                         qualify row_number() over (partition by host_id order by scan_ts desc) = 1""").df()
     df["_clues"] = df["attribution_clues"].map(_clues)
+    providers = _network_values(df)
+    if providers:   # network names shared by many accounts are providers, not owners: strip those clues
+        df["_clues"] = df["_clues"].map(lambda cl: [c for c in cl if not (
+            c["kind"] in NETWORK_KINDS and c["value"] in providers)])
+        df["attribution_clues"] = df["_clues"].map(json.dumps)
+    con.register("_prov", pd.DataFrame({"value": sorted(providers)}, dtype="object"))
+    con.execute("create or replace table provider_networks as select * from _prov")
+    con.register("_obs_df", df.drop(columns=["_clues"]))
+    con.execute("create or replace table obs as select * from _obs_df")
 
     accounts, rejected = [], set()
     for key, rows in df[df["account_key"].notna()].groupby("account_key"):

@@ -52,7 +52,7 @@ def _fit_evidence(key: str, rows: pd.DataFrame, sector: str | None, cfg: Config,
         business_device=bool(set(rows["device_class"]) & BUSINESS_DEVICE),
         attributed_domain="." in key and " " not in key,
         priority_sector=bool(sector) and sector in cfg.scoring["sectors"]["priority"],
-        large_footprint=len(rows) > cfg.scoring["fit"]["large_footprint_hosts"],
+        large_footprint=rows["ip"].nunique() > cfg.scoring["fit"]["large_footprint_hosts"],
         provider_sector=bool(sector) and sector in cfg.scoring["fit"].get("provider_sectors", []),
         not_business=not_business,
     )

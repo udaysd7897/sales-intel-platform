@@ -86,3 +86,14 @@ def test_every_signal_has_evidence(ctx, pilot_rows):
         ident = identify(row, ref.recog, cfg)
         for s in row_signals(row, ident, enr.enrich(row, ident, scan_date(row)), cfg).values():
             assert s.evidence and len(s.evidence) <= 300
+
+
+def test_last_modified_on_web_page_is_not_firmware_age(ctx):
+    ref, cfg, enr = ctx
+    row = {"ip_str": "1.2.3.4", "port": 443, "timestamp": "2026-11-27T00:00:00",
+           "http": {"title": "IIS Windows Server", "server": "Microsoft-IIS/10.0",
+                    "headers": {"last-modified": "Mon, 25 Jan 2016 10:00:00 GMT"}}}
+    ident = identify(row, ref.recog, cfg)
+    assert ident.device_class == "web"
+    s = row_signals(row, ident, enr.enrich(row, ident, ident.fw_build_date or __import__("datetime").date(2026, 11, 27)), cfg)
+    assert "firmware_age_years" not in s

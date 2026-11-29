@@ -47,3 +47,36 @@ note = "PHP-CGI argument injection only on Windows"
 [rules."CVE-2021-23017"]
 require = "never"
 note = "nginx resolver bug needs the resolver directive: not verifiable passively"
+
+# ---- added from the independent logic review (2026-11-29) ----
+[rules."CVE-2020-11022"]
+require = "never"
+note = "jQuery client-side XSS (twin of 11023)"
+
+[rules."CVE-2019-11358"]
+require = "never"
+note = "jQuery prototype pollution: client-side"
+
+[rules."CVE-2015-9251"]
+require = "never"
+note = "jQuery client-side XSS"
+
+[rules."CVE-2012-6708"]
+require = "never"
+note = "jQuery client-side XSS"
+
+[rules."CVE-2020-7656"]
+require = "never"
+note = "jQuery client-side XSS"
+
+[rules."CVE-2019-6111"]
+require = "never"
+note = "scp CLIENT flaw: not exploitable against an exposed sshd"
+
+[rules."CVE-2016-0742"]
+require = "never"
+note = "nginx resolver flaw: needs the resolver directive, invisible from outside (same as CVE-2021-23017)"
+
+[rules."CVE-2021-44790"]
+require = "never"
+note = "Apache mod_lua multipart parser: needs mod_lua with r:parsebody, which cannot be seen passively"

@@ -42,6 +42,13 @@ def _server(row: dict) -> str:
     return http.get("server") or (http.get("headers") or {}).get("server") or ""
 
 
+SSH_DISTRO = re.compile(r"^SSH-[\d.]+-OpenSSH_\S+ (Ubuntu|Debian|Raspbian|FreeBSD)", re.I)
+
+
+def _distro_build(row: dict) -> bool:
+    return bool(DISTRO_BUILD.search(_server(row)) or SSH_DISTRO.search(row.get("data") or ""))
+
+
 def _precondition_holds(cond: str, row: dict, ident: Identity) -> bool:
     if ";" in cond:
         return all(_precondition_holds(c.strip(), row, ident) for c in cond.split(";"))
@@ -110,6 +117,9 @@ class Enricher:
                 relevant, suppressed = False, rule["require"]
         elif kev_entry and not (_tokens(kev_entry.product) & terms):
             relevant, suppressed = False, "product_mismatch"
+        elif not kev and _distro_build(row):
+            # version-matched guess on a distro package: distros backport fixes without bumping the version
+            relevant, suppressed = False, "distro_backport"
         return CveFinding(cve=cve, cvss=v.get("cvss"), epss=float(epss or 0.0), kev=kev,
                           ransomware=bool(ransomware), relevant=relevant, suppressed_by=suppressed)
 

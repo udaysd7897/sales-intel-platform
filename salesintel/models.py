@@ -45,6 +45,7 @@ class Identity:
     recog_vendors: frozenset[str] = frozenset()
     shodan_product: str | None = None
     sources: tuple[str, ...] = ()
+    recog_terms: frozenset[str] = frozenset()   # normalised vendor/product/family words
 
 
 @dataclass(frozen=True)

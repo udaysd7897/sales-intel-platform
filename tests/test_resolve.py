@@ -64,3 +64,28 @@ def test_key_spanning_many_asns_rejected(tmp_path):
     c = duckdb.connect()
     resolve_accounts(c, _obs(tmp_path, rows))
     assert c.sql("select count(*) from accounts").fetchall() == [(0,)]
+
+
+def test_duplicate_rows_collapsed_to_one_service(tmp_path):
+    clue = json.dumps([{"kind": "cert_domain", "value": "acme.com", "strength": "strong", "field": "ssl"}])
+    rows = [dict(host_id="1.2.3.4:500/udp", ip="1.2.3.4", port=500, transport="udp", asn="AS1", org="Acme",
+                 isp="Acme", device_class="edge_security", attribution_clues=clue, account_key="acme.com",
+                 scan_ts=f"2026-11-27T00:00:{i:02d}") for i in range(31)]
+    c = duckdb.connect()
+    resolve_accounts(c, _obs(tmp_path, rows))
+    assert c.sql("select n_hosts from accounts where account_key='acme.com'").fetchall() == [(1,)]
+    assert c.sql("select count(*) from account_hosts where account_key='acme.com'").fetchall() == [(1,)]
+
+
+def test_network_org_shared_by_many_accounts_is_not_customer_clue(tmp_path):
+    from salesintel.accounts.resolve import provider_networks
+    rows = []
+    for i in range(25):
+        clues = json.dumps([{"kind": "cert_domain", "value": f"co{i}.com", "strength": "strong", "field": "ssl"},
+                            {"kind": "own_asn", "value": "Videotron Ltee", "strength": "medium", "field": "org"}])
+        rows.append(dict(host_id=f"9.9.{i}.1:443/tcp", ip=f"9.9.{i}.1", asn="AS5769", org="Videotron Ltee",
+                         isp="Videotron Ltee", device_class="web", attribution_clues=clues, account_key=f"co{i}.com"))
+    c = duckdb.connect()
+    resolve_accounts(c, _obs(tmp_path, rows))
+    assert "Videotron Ltee" in provider_networks(c)
+    assert '"own_asn"' not in c.sql("select clues_json from accounts where account_key='co3.com'").fetchall()[0][0]

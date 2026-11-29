@@ -122,10 +122,11 @@ def extract_clues(row: dict, cfg: Config) -> list[Clue]:
         if d and not _provider_ptr(host, ip, cfg):
             out.append(Clue("rdns_domain", d, "medium", "hostnames"))
     org, isp = (row.get("org") or "").strip(), (row.get("isp") or "").strip()
-    if org and org != isp and not GENERIC_ORG.search(org) and not HOSTING_WORDS.search(org):
-        out.append(Clue("org_assignment", org, "medium", "org"))
-    if org and org == isp and not ISP_WORDS.search(org) and not HOSTING_WORDS.search(org) and not GENERIC_ORG.search(org):
-        out.append(Clue("own_asn", org, "medium", "org=isp"))
+    # a network operator's name is never the customer (spec: own ASN that is not an ISP / hosting reseller)
+    network_org = (not org or ISP_WORDS.search(org) or HOSTING_WORDS.search(org) or GENERIC_ORG.search(org)
+                   or org.lower() in cfg.lists.get("provider_orgs", frozenset()))
+    if not network_org:
+        out.append(Clue("org_assignment" if org != isp else "own_asn", org, "medium", "org" if org != isp else "org=isp"))
     nb = row.get("netbios") or {}
     for name in (nb.get("names") or []) if isinstance(nb, dict) else []:
         val = name.get("name") if isinstance(name, dict) else name

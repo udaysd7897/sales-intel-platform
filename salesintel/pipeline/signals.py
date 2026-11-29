@@ -19,6 +19,9 @@ IP_IN_TEXT = re.compile(r"\b(10\.\d+\.\d+\.\d+|192\.168\.\d+\.\d+|172\.(1[6-9]|2
 MAX_EVIDENCE = 300
 
 
+FIRMWARE_CLASSES = {"edge_security", "ot", "cctv", "network", "collaboration"}
+
+
 def _ev(text: str) -> str:
     return text[:MAX_EVIDENCE]
 
@@ -78,7 +81,8 @@ def row_signals(row: dict, ident: Identity, enr: Enrichment, cfg: Config) -> dic
         add("kev_family", True, f"{ident.vendor} {ident.product} (version hidden) has CISA KEV history")
     if enr.eol:
         add("eol", True, f"{ident.os or ident.product} end of life {enr.eol_date or ''} (endoflife.date)".strip())
-    if ident.fw_build_date and ts:
+    # a web page's Last-Modified is when someone edited a file, not device firmware: devices only
+    if ident.fw_build_date and ts and ident.device_class in FIRMWARE_CLASSES:
         age = round((ts.date() - ident.fw_build_date).days / 365.25, 2)
         add("firmware_age_years", age, f"build/last-modified {ident.fw_build_date.isoformat()} (etag/last-modified)")
 
