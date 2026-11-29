@@ -19,6 +19,7 @@ PLAYS: dict[str, str] = {
     "EOL server software": "reasons_json like '%\"eol\"%'",
     "Remote access exposed": "reasons_json like '%exposure:remote_access%'",
     "Database exposed": "reasons_json like '%exposure:database%'",
+    "Ransomware-target infrastructure exposed": "reasons_json ~ '.*exposure:(infra_mgmt|nas).*'",
 }
 
 SIGNAL_FILTERS = {
@@ -27,6 +28,7 @@ SIGNAL_FILTERS = {
     "CCTV recorder": "exposure:cctv", "Remote access": "exposure:remote_access",
     "Database": "exposure:database", "End-of-life software": "\"eol\"", "Old firmware": "firmware_age",
     "Factory/self-signed cert": "cert_factory_or_self_signed", "Certificate expiring": "cert_expiring",
+    "Hypervisor / server mgmt / file transfer": "exposure:infra_mgmt", "NAS exposed": "exposure:nas",
 }
 
 _BASE = """

@@ -76,3 +76,9 @@ def test_app_db_is_compact(con):
                       "llm_ledger", "llm_cache"}
     assert "signals" not in set(con.execute("select * from account_hosts limit 0").df().columns)
     assert con.execute("select count(*) from account_scores where need = 0").fetchall() == [(0,)]
+
+
+def test_ransomware_target_infra_play_and_filter_exist():
+    assert "Ransomware-target infrastructure exposed" in q.PLAYS
+    assert q.SIGNAL_FILTERS["Hypervisor / server mgmt / file transfer"] == "exposure:infra_mgmt"
+    assert q.SIGNAL_FILTERS["NAS exposed"] == "exposure:nas"
