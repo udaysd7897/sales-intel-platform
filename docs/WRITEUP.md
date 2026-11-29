@@ -108,8 +108,33 @@ REDUCE (per account):                resolve accounts (+provider rejection) → 
   universities, enterprises). Company size isn't visible in scan data. That is the strongest argument for the
   firmographics join in §7. Its other remaining rules: DoS-only and client-side KEV CVEs, RHEL backport builds, and
   ISPs/research networks/MSPs treated as customers.
-- **Blind labels:** a uniform random sample of 200 rows from the full file. It was labelled by agents that never
-  saw pipeline code or output, then reviewed by a human. ⏳ (filter precision/recall, attribution precision/coverage)
+- **Blind labels:** a uniform random sample of 200 rows from the full file (`data/labels/labels.csv`). It was
+  labelled by agents that never saw pipeline code or output. The project owner approved the labels as a set
+  without editing individual rows, so treat them as agent labels with a light human check.
+
+  | Class | Precision | Recall | Rows |
+  |---|---|---|---|
+  | infra (dropped as noise) | 0.91 | 0.92 | 146 |
+  | business | 0.77 | 0.40 | 25 |
+  | home | 0.80 | 0.36 | 11 |
+  | honeypot | 0.43 | 1.00 | 3 |
+  | other | 0.32 | 0.60 | 15 |
+  | **Overall accuracy** | | **0.80** | 200 |
+
+  - **Owner attribution:** whenever the pipeline names an owner, it is correct (precision 1.00 on the 15 rows with
+    a known owner), but it names one for only a third of them (coverage 0.33).
+  - **Missed businesses (15 of 25):**
+    - **8 are sites behind a CDN or accelerator** (Cloudflare, Akamai, AWS Global Accelerator). The IP and its
+      security posture belong to the CDN edge, not the company, so dropping them is deliberate. The company's own
+      origin server isn't in the scan.
+    - **2 are large enterprises on their own network** (Apple, Fiserv). They are not SMB/mid-market targets.
+    - **5 were kept but not attributed** (marked "other"). Examples are business fibre lines with SSH or no banner.
+      They sit in the unattributed pool, which is where the next steps in §7 (certificate transparency, passive
+      DNS) would help.
+  - **Honeypot over-flagging:** 4 infra rows were flagged as honeypots, which costs nothing because both are
+    dropped. Every true honeypot was caught (3 of 3).
+  - **Small numbers:** business figures rest on 25 rows. The next measurement step is a larger labelled sample
+    drawn from the rows the pipeline kept.
 - **LLM accuracy and cost:**
   - **Model and budget:** `claude-opus-5-5`, once per account, cached, with a hard $20 cap enforced from the ledger.
   - **Cost:** about **$0.006 per account** (≈ $6 per 1,000 accounts); measured spend is $2.31 for 381 names.
